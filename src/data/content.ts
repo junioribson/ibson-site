@@ -214,8 +214,18 @@ export const linkedinPosts = {
   profileUrl: "https://www.linkedin.com/in/ibson-junior/recent-activity/all/",
   // Posts reais do LinkedIn, do mais recente para o mais antigo (lidos da página de
   // atividades). Atualizar a cada 3-4 dias pelo mesmo fluxo (navegador logado).
-  // Última atualização: 2026-10-30.
+  // Última atualização: 2026-11-21.
   posts: [
+    {
+      image: "/assets/posts/ibson-junior-post-seja-bom-nunca-deixe-de-aprender.webp",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7528130022407102464/",
+      alt: "Arte de post de Ibson Junior no LinkedIn: seja bom no que você faz. Mas nunca tão bom que deixe de aprender com os outros.",
+    },
+    {
+      image: "/assets/posts/ibson-junior-post-cargo-diz-o-que-voce-faz.webp",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7523438184295464960/",
+      alt: "Arte de post de Ibson Junior no LinkedIn: o cargo diz o que você faz. A forma como trata as pessoas diz quem você é.",
+    },
     {
       image: "/assets/posts/ibson-junior-post-encerro-um-ciclo.webp",
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7521631571658006530/",
@@ -245,16 +255,6 @@ export const linkedinPosts = {
       image: "/assets/posts/ibson-junior-post-obvio-tambem-foi-aprendido.webp",
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7509578849328861184/",
       alt: "Arte de post de Ibson Junior no LinkedIn: ter aprendido antes não torna menor quem está aprendendo agora.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-quem-nao-estava-na-sala.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7508265209631813632/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: uma decisão precisa fazer sentido também para quem não estava na sala.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-conteudo-sem-criterio-escala-ruido.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7507042121762279425/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: conteúdo sem critério não escala relevância. Escala ruído.",
     },
   ] as Array<{ image: string; url: string; alt: string }>,
 };

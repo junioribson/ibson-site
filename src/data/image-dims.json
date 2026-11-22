@@ -11,6 +11,10 @@
     1916,
     821
   ],
+  "/assets/artigos/ibson-junior-artigo-audiencia.webp": [
+    1536,
+    800
+  ],
   "/assets/artigos/ibson-junior-artigo-cerebro.webp": [
     800,
     450
@@ -28,10 +32,6 @@
     1024
   ],
   "/assets/artigos/ibson-junior-artigo-entrega.webp": [
-    1536,
-    800
-  ],
-  "/assets/artigos/ibson-junior-artigo-audiencia.webp": [
     1536,
     800
   ],
@@ -54,6 +54,22 @@
   "/assets/artigos/ibson-junior-artigo-oceano.webp": [
     1200,
     627
+  ],
+  "/assets/artigos/inline/ibson-junior-audiencia-encontrado-procurado.webp": [
+    1536,
+    1024
+  ],
+  "/assets/artigos/inline/ibson-junior-audiencia-plataformas-dependencia-algoritmo.webp": [
+    1536,
+    1024
+  ],
+  "/assets/artigos/inline/ibson-junior-audiencia-porta-relacao-continuidade.webp": [
+    1536,
+    1024
+  ],
+  "/assets/artigos/inline/ibson-junior-audiencia-relacao-acesso-capacidade-alternativas.webp": [
+    1536,
+    1024
   ],
   "/assets/artigos/inline/ibson-junior-cerebro-podre-brainrot-corporativo-infografico.webp": [
     744,
@@ -215,11 +231,11 @@
     1672,
     941
   ],
-  "/assets/posts/ibson-junior-post-cargos-diferentes-respeito-igual.webp": [
+  "/assets/posts/ibson-junior-post-cargo-diz-o-que-voce-faz.webp": [
     1024,
     1280
   ],
-  "/assets/posts/ibson-junior-post-conteudo-sem-criterio-escala-ruido.webp": [
+  "/assets/posts/ibson-junior-post-cargos-diferentes-respeito-igual.webp": [
     1024,
     1280
   ],
@@ -235,7 +251,7 @@
     1024,
     1280
   ],
-  "/assets/posts/ibson-junior-post-quem-nao-estava-na-sala.webp": [
+  "/assets/posts/ibson-junior-post-seja-bom-nunca-deixe-de-aprender.webp": [
     1024,
     1280
   ],
@@ -254,21 +270,5 @@
   "/assets/retratos/ibson-junior-retrato.webp": [
     1330,
     1400
-  ],
-  "/assets/artigos/inline/ibson-junior-audiencia-porta-relacao-continuidade.webp": [
-    1536,
-    1024
-  ],
-  "/assets/artigos/inline/ibson-junior-audiencia-relacao-acesso-capacidade-alternativas.webp": [
-    1536,
-    1024
-  ],
-  "/assets/artigos/inline/ibson-junior-audiencia-encontrado-procurado.webp": [
-    1536,
-    1024
-  ],
-  "/assets/artigos/inline/ibson-junior-audiencia-plataformas-dependencia-algoritmo.webp": [
-    1536,
-    1024
   ]
 }

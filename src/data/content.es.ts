@@ -209,8 +209,18 @@ export const linkedinPosts = {
   profileUrl: "https://www.linkedin.com/in/ibson-junior/recent-activity/all/",
   // Publicaciones reales de LinkedIn, de la más reciente a la más antigua (leídas de la página
   // de actividad). Actualizar cada 3-4 días con el mismo flujo (navegador con sesión iniciada).
-  // Última actualización: 2026-10-30.
+  // Última actualización: 2026-11-21.
   posts: [
+    {
+      image: "/assets/posts/ibson-junior-post-seja-bom-nunca-deixe-de-aprender.webp",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7528130022407102464/",
+      alt: "Arte de publicación de Ibson Junior en LinkedIn: sé bueno en lo que haces. Pero nunca tan bueno que dejes de aprender de los demás.",
+    },
+    {
+      image: "/assets/posts/ibson-junior-post-cargo-diz-o-que-voce-faz.webp",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7523438184295464960/",
+      alt: "Arte de publicación de Ibson Junior en LinkedIn: el cargo dice lo que haces. La forma en que tratas a las personas dice quién eres.",
+    },
     {
       image: "/assets/posts/ibson-junior-post-encerro-um-ciclo.webp",
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7521631571658006530/",
@@ -240,16 +250,6 @@ export const linkedinPosts = {
       image: "/assets/posts/ibson-junior-post-obvio-tambem-foi-aprendido.webp",
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7509578849328861184/",
       alt: "Arte de publicación de Ibson Junior en LinkedIn: haber aprendido antes no hace menor a quien está aprendiendo ahora.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-quem-nao-estava-na-sala.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7508265209631813632/",
-      alt: "Arte de publicación de Ibson Junior en LinkedIn: una decisión también necesita tener sentido para quien no estaba en la sala.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-conteudo-sem-criterio-escala-ruido.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7507042121762279425/",
-      alt: "Arte de publicación de Ibson Junior en LinkedIn: contenido sin criterio no escala relevancia. Escala ruido.",
     },
   ] as Array<{ image: string; url: string; alt: string }>,
 };

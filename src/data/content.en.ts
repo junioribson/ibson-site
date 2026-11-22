@@ -209,8 +209,18 @@ export const linkedinPosts = {
   profileUrl: "https://www.linkedin.com/in/ibson-junior/recent-activity/all/",
   // Real LinkedIn posts, from most recent to oldest (read from the activity
   // page). Update every 3-4 days through the same flow (logged-in browser).
-  // Last update: 2026-10-30.
+  // Last update: 2026-11-21.
   posts: [
+    {
+      image: "/assets/posts/ibson-junior-post-seja-bom-nunca-deixe-de-aprender.webp",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7528130022407102464/",
+      alt: "Post artwork by Ibson Junior on LinkedIn: be good at what you do. But never so good that you stop learning from others.",
+    },
+    {
+      image: "/assets/posts/ibson-junior-post-cargo-diz-o-que-voce-faz.webp",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7523438184295464960/",
+      alt: "Post artwork by Ibson Junior on LinkedIn: your title says what you do. The way you treat people says who you are.",
+    },
     {
       image: "/assets/posts/ibson-junior-post-encerro-um-ciclo.webp",
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7521631571658006530/",
@@ -240,16 +250,6 @@ export const linkedinPosts = {
       image: "/assets/posts/ibson-junior-post-obvio-tambem-foi-aprendido.webp",
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7509578849328861184/",
       alt: "Post artwork by Ibson Junior on LinkedIn: having learned first does not make the person learning now any smaller.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-quem-nao-estava-na-sala.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7508265209631813632/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: a decision also needs to make sense to those who were not in the room.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-conteudo-sem-criterio-escala-ruido.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7507042121762279425/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: content without criteria does not scale relevance. It scales noise.",
     },
   ] as Array<{ image: string; url: string; alt: string }>,
 };
