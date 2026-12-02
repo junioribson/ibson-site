@@ -1,7 +1,8 @@
 ---
-// Últimos posts no LinkedIn v4: carrossel de verdade, sangrando até a borda da
-// tela, cartões altos com a arte INTEIRA (contain), degradê e dica sobrepostos,
-// setas, barra de progresso e arrasto. A arte continua hospedada no site.
+// LINKEDIN v5: parede de cartazes em carrossel. Cada cartaz tem leve inclinação
+// alternada e profundidade (sombra macia); ao passar o mouse ele se endireita e
+// sobe. Arte sempre inteira (contain), abre o post no LinkedIn. Setas, barra,
+// arrasto e teclado (home.ts).
 import { getContent, imgDims } from "../../i18n/utils";
 import { t } from "../../i18n/ui";
 import { splitLast } from "./util";
@@ -11,24 +12,24 @@ const posts = lk.posts.slice(0, 8);
 const [head, last] = splitLast(lk.title);
 ---
 
-<section class="hl" id="linkedin">
+<section class="hl hz-ch" id="linkedin">
   <div class="hx-wrap">
     <div class="hl-head">
-      <div class="reveal">
+      <div data-rise>
         <div class="hx-kick">LinkedIn</div>
         <h2 class="hx-h2 hl-h2" id="hl-title">{head} <span class="hx-em">{last}</span></h2>
       </div>
-      <a class="hx-btn hx-btn-line hl-all reveal" href={lk.profileUrl} target="_blank" rel="noopener">{ui.postsSeeAll}</a>
+      <a class="hx-btn hx-btn-line hl-all" href={lk.profileUrl} target="_blank" rel="noopener">{ui.postsSeeAll}</a>
     </div>
-    <p class="hl-sub reveal">{lk.subtitle}</p>
+    <p class="hl-sub" data-rise>{lk.subtitle}</p>
   </div>
 
-  <div class="hx-car hl-car reveal" data-hx-car data-hx-loop>
-    <button class="hx-arrow hl-prev" data-hx-prev aria-label={ui.galleryPrev} type="button">‹</button>
+  <div class="hx-car hl-car" data-hx-car data-hx-loop>
+    <button class="hx-arrow hl-prev" id="hl-prev" data-hx-prev aria-label={ui.galleryPrev} type="button">‹</button>
     <div class="hx-track hl-track" data-hx-track tabindex="0" role="region" aria-labelledby="hl-title">
       {
-        posts.map((p) => (
-          <a class="hl-card" href={p.url} target="_blank" rel="noopener" aria-label={ui.postsCardAria}>
+        posts.map((p, i) => (
+          <a class="hl-card" style={`--r:${[-2.2, 1.6, -1, 2.4, -1.8, 1.2, -2.6, 1.8][i % 8]}deg`} href={p.url} target="_blank" rel="noopener" aria-label={ui.postsCardAria}>
             <span class="hl-frame">
               <img class="hl-img" src={p.image} {...imgDims(p.image)} alt={p.alt} loading="lazy" draggable="false" />
             </span>
@@ -37,46 +38,41 @@ const [head, last] = splitLast(lk.title);
         ))
       }
     </div>
-    <button class="hx-arrow hl-next" data-hx-next aria-label={ui.galleryNext} type="button" data-profile={lk.profileUrl}>›</button>
+    <button class="hx-arrow hl-next" id="hl-next" data-hx-next aria-label={ui.galleryNext} type="button" data-profile={lk.profileUrl}>›</button>
     <div class="hx-car-bar hl-bar" aria-hidden="true"><i data-hx-bar></i></div>
   </div>
 </section>
 
 <style>
-  .hl { padding: clamp(90px, 11vw, 160px) 0 clamp(70px, 8vw, 120px); }
+  .hl { overflow: clip; }
   .hl-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
   .hl-h2 { margin-top: 22px; }
-  .hl-sub { margin-top: 18px; font-size: 17px; line-height: 1.65; color: var(--hx-soft); max-width: 60ch; }
+  .hl-sub { margin-top: 20px; font-size: 17px; line-height: 1.65; color: var(--soft); max-width: 60ch; }
   .hl-car {
-    margin-top: clamp(34px, 4vw, 56px);
+    margin-top: clamp(30px, 4vw, 56px);
     display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "track track track" "bar prev next";
     column-gap: 10px; row-gap: 8px;
   }
-  .hl-track { grid-area: track; --car-pad: var(--pad); --car-gap: 18px; }
+  .hl-track { grid-area: track; --car-pad: var(--pad); --car-gap: clamp(18px, 2.4vw, 34px); padding-top: 34px; padding-bottom: 54px; perspective: 1200px; }
   .hl-prev { grid-area: prev; }
   .hl-next { grid-area: next; margin-right: var(--pad); }
   .hl-bar { grid-area: bar; align-self: center; margin-left: var(--pad); margin-right: 14px; }
   .hl-card {
-    position: relative; width: clamp(250px, 24vw, 340px); border-radius: var(--hx-r-md); overflow: hidden;
-    background: var(--hx-brown); box-shadow: var(--hx-shadow);
-    transition: transform 0.5s var(--hx-e), box-shadow 0.5s;
+    position: relative; width: clamp(240px, 22vw, 320px); padding: 12px 12px 14px; border-radius: 6px;
+    background: var(--card); box-shadow: 0 34px 60px -34px rgba(28, 14, 4, 0.5), 0 2px 6px rgba(28, 14, 4, 0.06);
+    transform: rotate(var(--r)); transition: transform 0.7s var(--e), box-shadow 0.7s;
   }
-  .hl-card:hover { transform: translateY(-6px); }
-  .hl-frame { display: block; aspect-ratio: 4 / 5; position: relative; background: radial-gradient(100% 80% at 50% 0%, #2a1709, #140a04); }
-  .hl-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform 0.9s var(--hx-e); user-select: none; }
-  .hl-card:hover .hl-img { transform: scale(1.04); }
+  .hl-card:hover, .hl-card:focus-visible { transform: rotate(0deg) translateY(-14px) scale(1.03); box-shadow: var(--shadow); z-index: 2; }
+  .hl-frame { display: block; aspect-ratio: 4 / 5; position: relative; background: var(--bg-2); border-radius: 3px; overflow: hidden; }
+  .hl-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; }
   .hl-hint {
-    position: absolute; left: 14px; bottom: 14px; z-index: 1;
-    display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px;
-    background: rgba(20, 10, 4, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(217, 188, 133, 0.35);
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: #F6F0E4;
-    opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.45s var(--hx-e);
+    display: inline-flex; align-items: center; min-height: 32px; margin-top: 12px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--dim);
+    transition: color 0.3s;
   }
-  .hl-card:hover .hl-hint, .hl-card:focus-visible .hl-hint { opacity: 1; transform: none; }
-  @media (hover: none) { .hl-hint { opacity: 1; transform: none; } }
+  .hl-card:hover .hl-hint { color: var(--accent); }
   @media (max-width: 620px) {
-    .hl-card { width: 74vw; }
+    .hl-card { width: 70vw; }
     .hl-all { width: 100%; }
   }
 </style>

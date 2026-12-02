@@ -148,6 +148,7 @@ const breadcrumb = isHome
        peso 800 do hero (elemento LCP) e 400 do corpo. */}
     <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-800-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-400-latin.woff2" crossorigin />
+    {["/", "/es/", "/en/"].includes(Astro.url.pathname) && <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-400.woff2" crossorigin />}
 
     {
       GA_MEASUREMENT_ID && (

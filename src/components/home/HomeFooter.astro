@@ -1,9 +1,10 @@
 ---
-// Rodapé v4 da home: continua o painel do Contato (marrom quase preto), CTA em
-// tipografia grande, colunas finas e a assinatura gigante "IBSON JUNIOR" em
-// contorno dourado (decorativa, aria-hidden). Páginas internas usam o Footer.
+// Rodapé v5 da home: lâmina lavanda clara (ameixa no tema escuro), CTA em serifa,
+// colunas finas, logomarca branca oficial num selo ameixa e a marca IJ grande
+// como marca-d'água (decorativa, aria-hidden). Páginas internas usam o Footer.
 import Logo from "../Logo.astro";
 import Icon from "../Icon.astro";
+import MarcaIJ from "./MarcaIJ.astro";
 import { getContent, localizePath, normalizeLocale } from "../../i18n/utils";
 import { t } from "../../i18n/ui";
 const locale = normalizeLocale(Astro.currentLocale);
@@ -47,7 +48,7 @@ const EMAIL = "contato@ibsonjunior.com.br";
           <a class="hfoot-l" href={contato}>{ui.footerTalkMentoring}</a>
         </div>
       </div>
-      <div class="hfoot-mark" aria-hidden="true">{footer.name.toUpperCase()}</div>
+      <MarcaIJ mode="line" class="hfoot-ij" stroke={1} />
       <div class="hfoot-base">
         <span>{ui.footerRights}</span>
         <a class="hfoot-priv" href={localizePath("/politica-de-privacidade", locale)}>{ui.privacyPolicy}</a>
@@ -58,42 +59,39 @@ const EMAIL = "contato@ibsonjunior.com.br";
 </footer>
 
 <style>
-  .hfoot { background: var(--hx-bg); color: var(--hx-d-soft); padding: 0 var(--hx-inset) var(--hx-inset); }
+  .hfoot { background: var(--bg); color: var(--soft); padding: 0; position: relative; z-index: 1; }
   .hfoot-panel {
-    position: relative; overflow: hidden; border-radius: 0 0 var(--hx-r) var(--hx-r);
-    background: linear-gradient(180deg, #0d0603, #080402);
-    border-top: 1px solid rgba(217, 188, 133, 0.18);
-    padding: clamp(60px, 7vw, 100px) 0 28px;
+    position: relative; overflow: hidden;
+    background: radial-gradient(60% 80% at 100% 0%, var(--lav-1), transparent 60%), var(--tint-lav);
+    border-top: 1px solid var(--gold);
+    padding: clamp(64px, 7vw, 110px) 0 28px;
   }
-  .hfoot-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
-  .hfoot-cta { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; padding-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--hx-d-line); }
-  .hfoot-cta-t { font-weight: 800; font-size: clamp(30px, 4vw, 60px); line-height: 1.02; letter-spacing: -0.045em; color: var(--hx-d-ink); max-width: 20ch; }
-  .hfoot-cta-btn { display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 12px 0 30px; border-radius: 999px; font-weight: 800; font-size: 16px; color: #1C0E04; background: linear-gradient(120deg, #f2dcb0, #D9BC85 45%, #B0925E); box-shadow: 0 18px 40px -16px rgba(217, 188, 133, 0.7); transition: transform 0.35s var(--hx-e); }
-  .hfoot-cta-btn:hover { transform: translateY(-2px); }
-  .hfoot-cta-ar { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #1C0E04; color: var(--hx-gold-hi); transition: transform 0.4s var(--hx-e); }
-  .hfoot-cta-btn:hover .hfoot-cta-ar { transform: rotate(-45deg); }
-  .hfoot-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(30px, 5vw, 80px); padding: clamp(44px, 5vw, 70px) 0 20px; }
-  .hfoot-brand :global(.hfoot-logo) { width: 46px; height: 46px; object-fit: contain; margin-bottom: 18px; }
-  .hfoot-brand b { display: block; font-weight: 800; font-size: 16px; letter-spacing: 0.08em; color: var(--hx-d-ink); }
-  .hfoot-s { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hx-gold-hi); line-height: 1.6; }
-  .hfoot-brand p { margin-top: 16px; font-size: 15px; line-height: 1.6; color: var(--hx-d-soft); max-width: 40ch; }
-  .hfoot-mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 700; color: var(--hx-d-ink); border-bottom: 1px solid var(--hx-gold); }
-  .hfoot-h { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--hx-d-dim); margin-bottom: 14px; }
+  .hfoot-wrap { position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
+  .hfoot-panel :global(.hfoot-ij) { position: absolute; z-index: 0; width: min(64vw, 820px); height: auto; right: -8%; bottom: -24%; color: var(--plum); opacity: 0.12; pointer-events: none; }
+  :global(:root[data-theme="dark"]) .hfoot-panel :global(.hfoot-ij) { color: var(--lav-2); opacity: 0.1; }
+  .hfoot-cta { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; padding-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--line); }
+  .hfoot-cta-t { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.6vw, 72px); line-height: 1; letter-spacing: -0.015em; color: var(--ink); max-width: 18ch; }
+  .hfoot-cta-btn { display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 12px 0 30px; border-radius: 999px; font-weight: 700; font-size: 16px; color: #fff; background: var(--plum); box-shadow: 0 18px 36px -18px rgba(60, 9, 108, 0.7); transition: transform 0.4s var(--e), background-color 0.3s; }
+  .hfoot-cta-btn:hover { transform: translateY(-2px); background: var(--plum-hi); }
+  :global(:root[data-theme="dark"]) .hfoot-cta-btn { background: var(--lav-2); color: var(--plum-deep); }
+  .hfoot-cta-ar { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); transition: transform 0.4s var(--e); }
+  .hfoot-cta-btn:hover .hfoot-cta-ar { transform: translateX(4px); }
+  .hfoot-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(30px, 5vw, 80px); padding: clamp(40px, 5vw, 64px) 0; }
+  .hfoot-brand :global(.hfoot-logo) { width: 58px; height: 58px; object-fit: contain; margin-bottom: 18px; padding: 11px; border-radius: 50%; background: var(--plum); }
+  .hfoot-brand b { display: block; font-weight: 800; font-size: 15px; letter-spacing: 0.1em; color: var(--ink); }
+  .hfoot-s { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-txt); }
+  .hfoot-brand p { margin-top: 16px; font-size: 15px; line-height: 1.6; color: var(--soft); max-width: 40ch; }
+  .hfoot-mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--gold); }
+  .hfoot-h { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-txt); margin-bottom: 14px; }
   .hfoot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
-  .hfoot-links a, .hfoot-l { display: flex; align-items: center; min-height: 40px; font-size: 15px; color: var(--hx-d-soft); transition: color 0.25s; }
-  .hfoot-links a:hover, .hfoot-l:hover, .hfoot-mail:hover { color: var(--hx-gold-hi); }
+  .hfoot-links a, .hfoot-l { display: flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--soft); transition: color 0.3s; }
+  .hfoot-links a:hover, .hfoot-l:hover, .hfoot-mail:hover { color: var(--accent); }
   .hfoot-social { display: flex; gap: 8px; margin-bottom: 8px; }
-  .hfoot-social a { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hx-d-line); color: var(--hx-d-ink); transition: background 0.25s, color 0.25s; }
-  .hfoot-social a:hover { background: var(--hx-gold-hi); color: #1C0E04; }
-  .hfoot-mark {
-    margin-top: clamp(20px, 3vw, 40px); font-weight: 800; font-size: clamp(40px, 11.2vw, 196px); line-height: 0.8; letter-spacing: -0.06em; white-space: nowrap; text-align: center;
-    color: transparent; -webkit-text-stroke: 1px rgba(217, 188, 133, 0.42);
-    background: linear-gradient(180deg, rgba(217, 188, 133, 0.16), transparent 80%); -webkit-background-clip: text; background-clip: text;
-    user-select: none; overflow: hidden;
-  }
-  .hfoot-base { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hx-d-line); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hx-d-dim); }
+  .hfoot-social a { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); transition: background-color 0.3s, color 0.3s; }
+  .hfoot-social a:hover { background: var(--plum); color: #fff; border-color: var(--plum); }
+  .hfoot-base { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--dim); }
   .hfoot-priv { display: inline-flex; align-items: center; min-height: 44px; }
-  .hfoot-priv:hover { color: var(--hx-gold-hi); }
+  .hfoot-priv:hover { color: var(--accent); }
   @media (max-width: 900px) { .hfoot-top { grid-template-columns: 1fr 1fr; } .hfoot-brand { grid-column: 1 / -1; } }
   @media (max-width: 560px) {
     .hfoot-wrap { padding: 0 20px; }

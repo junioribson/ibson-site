@@ -1,108 +1,93 @@
 ---
-// Depoimentos v4: duas faixas em marquee lento, em sentidos opostos, com cartões
-// de citação. A cópia que fecha o laço do marquee é aria-hidden (decorativa).
-// Pausa no hover/foco; sob prefers-reduced-motion a faixa para e vira rolagem.
+// DEPOIMENTOS v5: uma citação grande por vez, em serifa, com troca suave (máscara
+// e opacidade) e controles anterior/próximo (home.ts). Todas as citações ficam no
+// HTML. Sem JS ou com movimento reduzido: faixa rolável com todas as citações.
+// Os botões recebem nome acessível dos botões do carrossel do LinkedIn
+// (aria-labelledby), sem criar rótulos novos.
 import { testimonials, LINKEDIN_PROFILE } from "../../data/testimonials";
 import { t } from "../../i18n/ui";
 import { normalizeLocale } from "../../i18n/utils";
 import Icon from "../Icon.astro";
 import { splitLast } from "./util";
 const ui = t(normalizeLocale(Astro.currentLocale));
-const half = Math.ceil(testimonials.length / 2);
-const rows = [testimonials.slice(0, half), testimonials.slice(half)];
 const [head, last] = splitLast(ui.depoTitle);
+import MarcaIJ from "./MarcaIJ.astro";
 ---
 
-<section class="hd" id="depoimentos">
+<section class="hd hz-ch" id="depoimentos">
   <div class="hx-wrap hd-head">
-    <div class="reveal">
-      <div class="hx-kick">{ui.kickerDepoimentos}</div>
-      <h2 class="hx-h2 hd-h2">{head} <span class="hx-em">{last}</span></h2>
+    <div>
+      <div class="hx-kick" data-rise>{ui.kickerDepoimentos}</div>
+      <h2 class="hx-h2 hd-h2" id="hd-title" data-mask>{head} <span class="hx-em">{last}</span></h2>
     </div>
-    <p class="hd-note reveal"><Icon name="linkedin" class="hd-li" /> {ui.depoNote}</p>
+    <p class="hd-note" data-rise><Icon name="linkedin" class="hd-li" /> {ui.depoNote}</p>
   </div>
-
-  <div class="hd-rows">
-    {
-      rows.map((row, r) => (
-        <div class:list={["hd-row", { "is-rev": r === 1 }]} tabindex="0">
-          <div class="hd-track">
-            {[false, true].map((dup) => (
-              <div class="hd-set" aria-hidden={dup ? "true" : undefined}>
-                {row.map((d) => (
-                  <figure class="hd-card">
-                    <div class="hd-top">
-                      <span class:list={["hd-tag", d.kind === "rec" ? "is-rec" : "is-comment"]}>
-                        {d.kind === "rec" ? ui.depoRec : ui.depoComment}
-                      </span>
-                      <span class="hd-via"><Icon name="linkedin" class="hd-li" /> LinkedIn</span>
-                    </div>
-                    <blockquote>{d.quote}</blockquote>
-                    <figcaption>
-                      <span class="hd-name">{d.name}</span>
-                      <span class="hd-role">{d.headline}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      ))
-    }
-  </div>
-
   <div class="hx-wrap">
-    <a class="hx-btn hx-btn-ink hd-all reveal" href={LINKEDIN_PROFILE} target="_blank" rel="noopener">
+    <div class="hd-stage" data-hd>
+      <MarcaIJ mode="fill" class="hd-seal" />
+      <div class="hd-list" data-hd-list tabindex="0" role="region" aria-labelledby="hd-title" aria-live="polite">
+        {
+          testimonials.map((d, i) => (
+            <figure class:list={["hd-card", { "is-on": i === 0 }]} data-hd-item>
+              <div class="hd-top">
+                <span class:list={["hd-tag", d.kind === "rec" ? "is-rec" : "is-comment"]}>
+                  {d.kind === "rec" ? ui.depoRec : ui.depoComment}
+                </span>
+                <span class="hd-via"><Icon name="linkedin" class="hd-li" /> LinkedIn</span>
+              </div>
+              <blockquote>{d.quote}</blockquote>
+              <figcaption>
+                <span class="hd-name">{d.name}</span>
+                <span class="hd-role">{d.headline}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <div class="hd-ctrl">
+        <button class="hx-arrow" type="button" data-hd-prev aria-labelledby="hl-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <span class="hd-count" aria-hidden="true"><b data-hd-i>01</b><i></i><span>{String(testimonials.length).padStart(2, "0")}</span></span>
+        <button class="hx-arrow" type="button" data-hd-next aria-labelledby="hl-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+    </div>
+    <a class="hx-btn hx-btn-ink hd-all" href={LINKEDIN_PROFILE} target="_blank" rel="noopener">
       {ui.depoCta} <span aria-hidden="true">↗</span>
     </a>
   </div>
 </section>
 
 <style>
-  .hd { padding: clamp(90px, 11vw, 150px) 0 clamp(90px, 11vw, 150px); overflow: hidden; }
   .hd-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: end; }
   .hd-h2 { margin-top: 22px; }
-  .hd-note { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.6; color: var(--hx-soft); max-width: 46ch; justify-self: end; }
-  .hd-note :global(.hd-li) { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 3px; color: var(--hx-accent); }
-  .hd-rows { margin-top: clamp(40px, 5vw, 70px); display: flex; flex-direction: column; gap: 18px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-  .hd-row { overflow: hidden; outline-offset: -2px; }
-  .hd-row:focus-visible { outline: 2px solid var(--hx-gold); }
-  .hd-track { display: flex; width: max-content; animation: hd-marq 90s linear infinite; }
-  .hd-row.is-rev .hd-track { animation-direction: reverse; animation-duration: 100s; }
-  .hd-row:hover .hd-track, .hd-row:focus-within .hd-track { animation-play-state: paused; }
-  .hd-set { display: flex; gap: 18px; padding-right: 18px; align-items: stretch; }
-  @keyframes hd-marq { to { transform: translateX(-50%); } }
-  .hd-card {
-    width: clamp(300px, 30vw, 420px); margin: 0; display: flex; flex-direction: column; gap: 16px;
-    padding: 26px 26px 24px; border-radius: var(--hx-r-md);
-    background: var(--hx-paper); border: 1px solid var(--hx-line-2); box-shadow: var(--hx-shadow);
-    position: relative; overflow: hidden;
-  }
-  .hd-card::before { content: "\201C"; position: absolute; right: 18px; top: -18px; font-size: 120px; font-weight: 800; line-height: 1; color: var(--hx-gold); opacity: 0.22; pointer-events: none; }
-  .hd-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .hd-tag { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
-  .hd-tag.is-rec { background: var(--hx-brown); color: var(--hx-gold-hi); }
-  .hd-tag.is-comment { border: 1px solid var(--hx-line); color: var(--hx-soft); }
-  :root:not([data-theme="light"]) .hd-tag.is-rec { background: var(--hx-gold-hi); color: #1C0E04; }
-  .hd-via { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--hx-dim); }
+  .hd-note { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.6; color: var(--soft); max-width: 46ch; justify-self: end; }
+  .hd-note :global(.hd-li) { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 3px; color: var(--accent); }
+  .hd-stage { position: relative; margin-top: clamp(48px, 6vw, 88px); padding: clamp(36px, 5vw, 72px) clamp(24px, 6vw, 96px); border-radius: var(--hx-r); background: var(--tint-lav); overflow: hidden; }
+  .hd-stage :global(.hd-seal) { position: absolute; width: 34px; height: auto; left: clamp(24px, 6vw, 96px); top: clamp(24px, 3vw, 40px); color: var(--gold); }
+  .hd-list { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 30px 0 10px; }
+  .hd-card { flex: 0 0 min(88%, 760px); scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; gap: 22px; }
+  .hd-top { display: flex; align-items: center; gap: 16px; }
+  .hd-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-txt); }
+  .hd-via { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--dim); }
   .hd-via :global(.hd-li) { width: 14px; height: 14px; }
-  .hd-card blockquote { font-size: 15.5px; line-height: 1.6; color: var(--hx-ink); flex: 1; }
-  .hd-card figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid var(--hx-line); }
-  .hd-name { font-weight: 800; font-size: 15px; color: var(--hx-ink); }
-  .hd-role { font-family: var(--font-mono); font-size: 10.5px; line-height: 1.5; color: var(--hx-dim); }
-  .hd-all { margin-top: clamp(36px, 4vw, 56px); }
+  .hd-card blockquote { font-family: var(--serif); font-size: clamp(26px, 2.8vw, 46px); line-height: 1.18; letter-spacing: -0.005em; color: var(--ink); max-width: 34ch; text-wrap: pretty; }
+  .hd-card blockquote::before { content: "\201C"; color: var(--accent); }
+  .hd-card blockquote::after { content: "\201D"; color: var(--accent); }
+  .hd-card figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px solid var(--gold); max-width: 520px; }
+  .hd-name { font-weight: 800; font-size: 15.5px; color: var(--ink); }
+  .hd-role { font-family: var(--font-mono); font-size: 11px; line-height: 1.55; color: var(--dim); }
+  .hd-ctrl { display: none; align-items: center; gap: 16px; margin-top: 34px; }
+  .hd-count { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--dim); }
+  .hd-count b { font-weight: 400; color: var(--accent); }
+  .hd-count i { width: 40px; height: 1px; background: var(--gold); }
+  .hd-all { margin-top: clamp(32px, 4vw, 48px); }
+  :global(.hd-js) .hd-ctrl { display: flex; }
+  :global(.hd-js) .hd-list { display: grid; overflow: visible; }
+  :global(.hd-js) .hd-card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(18px); clip-path: inset(0 0 100% 0); transition: opacity 0.6s var(--e), transform 0.9s var(--e), clip-path 0.9s var(--e), visibility 0s 0.9s; }
+  :global(.hd-js) .hd-card:global(.is-on) { opacity: 1; visibility: visible; transform: none; clip-path: inset(0 0 -10% 0); transition: opacity 0.7s var(--e) 0.15s, transform 0.9s var(--e) 0.15s, clip-path 1s var(--e) 0.15s, visibility 0s; }
   @media (max-width: 760px) {
     .hd-head { grid-template-columns: 1fr; gap: 16px; }
     .hd-note { justify-self: start; }
-    .hd-card { width: 82vw; padding: 22px 20px; }
     .hd-all { width: 100%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hd-rows { -webkit-mask-image: none; mask-image: none; }
-    .hd-row { overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad); }
-    .hd-track { animation: none; }
-    .hd-set[aria-hidden="true"] { display: none; }
-    .hd-card { scroll-snap-align: start; }
+    .hd-stage { border-radius: var(--hx-r-md); }
   }
 </style>

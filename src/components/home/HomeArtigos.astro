@@ -1,8 +1,8 @@
 ---
-// Artigos v4: painel escuro marrom. No desktop, bento editorial (o mais recente
-// grande, com a capa real e o título sobre degradê; os outros dois em linha).
-// Abaixo de 900px vira carrossel (scroll-snap + arrasto). Mesmos dados e textos
-// do ArticleCard compartilhado, que segue intacto na biblioteca /artigos.
+// PENSAMENTO v5: Artigos como índice editorial. No desktop, lista grande em serifa;
+// ao passar o mouse (ou focar) uma linha, a capa real do artigo aparece na coluna
+// de prévia (CSS puro; a primeira capa fica visível por padrão). Abaixo de 900px
+// vira carrossel de cartões com a capa no topo (scroll-snap + arrasto).
 import { getCollection } from "astro:content";
 import { getContent, localizePath, normalizeLocale, articlesCollection, imgDims } from "../../i18n/utils";
 import { t } from "../../i18n/ui";
@@ -17,118 +17,108 @@ const latest = (await getCollection(articlesCollection(locale)))
 const [head, last] = splitLast(articles.title);
 ---
 
-<section class="hr" id="artigos">
-  <div class="hx-panel hr-panel">
-    <div class="hx-trigrid" style="--tgx:100%;--tgy:100%" aria-hidden="true"></div>
-    <div class="hx-wrap">
-      <div class="hr-head">
-        <div class="reveal">
-          <div class="hx-kick" id="hr-k">{ui.artigosKicker}</div>
-          <h2 class="hx-h2 hr-h2">{head} <span class="hx-em">{last}</span></h2>
-        </div>
-        <div class="hr-meta reveal">{ui.artigosLatest}</div>
+<section class="hr hz-ch" id="artigos">
+  <div class="hx-wrap">
+    <div class="hr-head">
+      <div>
+        <div class="hx-kick" id="hr-k" data-rise>{ui.artigosKicker}</div>
+        <h2 class="hx-h2 hr-h2" data-mask>{head} <span class="hx-em">{last}</span></h2>
       </div>
-      <p class="hr-intro reveal">{articles.intro}</p>
+      <div class="hr-meta" data-rise>{ui.artigosLatest}</div>
     </div>
-
-    <div class="hx-car hr-car reveal" data-hx-car>
-      <div class="hx-track hr-track" data-hx-track tabindex="0" role="region" aria-labelledby="hr-k">
-        {
-          latest.map((a, i) => (
-            <a class:list={["hr-card", { "is-feat": i === 0 }]} href={localizePath(`/artigos/${a.id}`, locale)}>
-              <div class="hr-cover">
-                <img loading="lazy" src={a.data.cover} {...imgDims(a.data.cover)} alt={`Artigo de Ibson Junior: ${a.data.title}`} draggable="false" />
+    <p class="hr-intro" data-rise>{articles.intro}</p>
+  </div>
+  <div class="hx-car hr-car" data-hx-car>
+    <div class="hx-track hr-track" data-hx-track tabindex="0" role="region" aria-labelledby="hr-k">
+      {
+        latest.map((a, i) => (
+          <a class:list={["hr-card", { "is-feat": i === 0 }]} href={localizePath(`/artigos/${a.id}`, locale)} style={`--i:${i}`}>
+            <div class="hr-cover">
+              <img loading="lazy" src={a.data.cover} {...imgDims(a.data.cover)} alt={`Artigo de Ibson Junior: ${a.data.title}`} draggable="false" />
+            </div>
+            <div class="hr-body">
+              <span class="hr-idx" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <div class="hr-m">
+                <span class="hr-cat">{a.data.category}</span>
+                <span class="hr-time">{a.data.readingTime}</span>
               </div>
-              <div class="hr-body">
-                <div class="hr-m">
-                  <span class="hr-cat">{a.data.category}</span>
-                  <span class="hr-time">{a.data.readingTime}</span>
-                </div>
-                <h3>{a.data.title}</h3>
-                <span class="hr-foot">
-                  <span class="hr-read">{ui.readArticle}</span>
-                </span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
-      <div class="hx-wrap hr-ui-w">
-        <div class="hx-car-ui" aria-hidden="true">
-          <div class="hx-car-bar"><i data-hx-bar></i></div>
-          <div class="hx-arrows">
-            <button class="hx-arrow" data-hx-prev type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" /></svg></button>
-            <button class="hx-arrow" data-hx-next type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7" /></svg></button>
-          </div>
+              <h3>{a.data.title}</h3>
+              <span class="hr-foot">
+                <span class="hr-read">{ui.readArticle}</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+    <div class="hx-wrap hr-ui-w">
+      <div class="hx-car-ui" aria-hidden="true">
+        <div class="hx-car-bar"><i data-hx-bar></i></div>
+        <div class="hx-arrows">
+          <button class="hx-arrow" data-hx-prev type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button class="hx-arrow" data-hx-next type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7" /></svg></button>
         </div>
       </div>
     </div>
-
-    <div class="hx-wrap">
-      <div class="hr-all reveal">
-        <a class="hx-btn hx-btn-gold" href={localizePath("/artigos", locale)}>{ui.artigosSeeAll} <span>→</span></a>
-      </div>
+  </div>
+  <div class="hx-wrap">
+    <div class="hr-all">
+      <a class="hx-btn hx-btn-gold" href={localizePath("/artigos", locale)}>{ui.artigosSeeAll} <span>→</span></a>
     </div>
   </div>
 </section>
 
 <style>
-  .hr-panel { padding: clamp(80px, 9vw, 140px) 0 clamp(56px, 6vw, 90px); }
   .hr-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
   .hr-h2 { margin-top: 22px; }
-  .hr-meta { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(217, 188, 133, 0.35); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hx-gold-hi); }
-  .hr-intro { margin-top: 20px; font-size: 17px; line-height: 1.65; color: var(--hx-d-soft); max-width: 62ch; }
-  .hr-car { margin-top: clamp(36px, 4vw, 56px); }
+  .hr-meta { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); padding-bottom: 12px; border-bottom: 1px solid var(--gold); }
+  .hr-intro { margin-top: 22px; font-size: 17px; line-height: 1.65; color: var(--soft); max-width: 62ch; }
+  .hr-car { margin-top: clamp(40px, 5vw, 72px); }
 
-  /* Desktop: bento editorial */
-  .hr-track {
-    max-width: var(--maxw); margin: 0 auto; padding: 0 var(--hx-g) 6px;
-    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 16px;
-    overflow: visible; cursor: auto;
-  }
-  .hr-ui-w { display: none; }
-  .hr-card {
-    position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); overflow: hidden;
-    border-radius: var(--hx-r-md); background: rgba(246, 240, 228, 0.05); border: 1px solid var(--hx-d-line);
-    transition: transform 0.5s var(--hx-e), border-color 0.3s, background 0.3s;
-  }
-  .hr-card:hover { transform: translateY(-5px); border-color: rgba(217, 188, 133, 0.45); background: rgba(246, 240, 228, 0.08); }
-  .hr-cover { position: relative; overflow: hidden; min-height: 220px; }
-  .hr-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--hx-e); user-select: none; }
-  .hr-card:hover .hr-cover img { transform: scale(1.06); }
-  .hr-body { display: flex; flex-direction: column; gap: 14px; padding: 24px 24px 22px; }
-  .hr-m { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
-  .hr-cat { color: var(--hx-gold-hi); }
-  .hr-time { color: var(--hx-d-dim); }
-  .hr-body h3 { font-weight: 800; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.25; letter-spacing: -0.02em; color: var(--hx-d-ink); }
-  .hr-foot { margin-top: auto; }
-  .hr-read { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--hx-d-ink); }
-  .hr-read::after { content: ""; width: 28px; height: 1.5px; background: var(--hx-gold); transition: width 0.4s var(--hx-e); }
-  .hr-card:hover .hr-read::after { width: 48px; }
-
-  .hr-card.is-feat { grid-row: span 2; grid-template-columns: 1fr; grid-template-rows: 1fr; min-height: 560px; }
-  .hr-card.is-feat .hr-cover { position: absolute; inset: 0; }
-  .hr-card.is-feat .hr-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 4, 0) 30%, rgba(20, 10, 4, 0.92) 85%); }
-  .hr-card.is-feat .hr-body { position: relative; align-self: end; padding: 34px; }
-  .hr-card.is-feat .hr-body h3 { font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -0.035em; line-height: 1.12; max-width: 24ch; }
-  .hr-card.is-feat .hr-foot { margin-top: 6px; }
-
-  .hr-all { margin-top: clamp(32px, 4vw, 52px); }
-
-  /* Tablet e mobile: carrossel */
-  @media (max-width: 900px) {
+  /* Desktop: índice editorial com prévia da capa */
+  @media (min-width: 901px) {
     .hr-track {
-      display: flex; max-width: none; margin: 0; padding: 6px var(--pad) 26px; gap: 14px;
-      overflow-x: auto; cursor: grab;
+      position: relative; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--hx-g);
+      display: block; overflow: visible; cursor: auto; border-top: 1px solid var(--gold);
     }
-    .hr-ui-w { display: block; }
-    .hr-card, .hr-card.is-feat { width: min(78vw, 380px); grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
-    .hr-card.is-feat .hr-cover { position: relative; }
-    .hr-card.is-feat .hr-cover::after { display: none; }
-    .hr-card.is-feat .hr-body { padding: 22px; align-self: stretch; }
-    .hr-card.is-feat .hr-body h3 { font-size: 19px; }
-    .hr-cover { aspect-ratio: 16 / 10; min-height: 0; }
-    .hr-body { padding: 22px; }
+    .hr-ui-w { display: none; }
+    .hr-card { display: block; position: static; padding-right: 42%; }
+    .hr-body { display: grid; grid-template-columns: 70px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 20px; padding: 34px 0; border-bottom: 1px solid var(--line); transition: padding 0.6s var(--e); }
+    .hr-idx { grid-row: 1 / span 3; font-family: var(--serif); font-style: italic; font-size: 44px; line-height: 1; color: var(--gold); }
+    .hr-m { grid-column: 2; }
+    .hr-body h3 { grid-column: 2; margin-top: 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.9vw, 46px); line-height: 1.08; letter-spacing: -0.01em; color: var(--ink); transition: color 0.4s; }
+    .hr-foot { grid-column: 2; margin-top: 14px; }
+    .hr-card:hover .hr-body, .hr-card:focus-visible .hr-body { padding-left: 18px; }
+    .hr-card:hover h3, .hr-card:focus-visible h3 { color: var(--accent); }
+    .hr-cover {
+      position: absolute; right: var(--hx-g); top: 34px; width: calc(38% - var(--hx-g)); aspect-ratio: 4 / 3;
+      border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); background: var(--bg-2);
+      opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(16px);
+      transition: opacity 0.5s var(--e), clip-path 0.8s var(--e), transform 0.8s var(--e);
+      pointer-events: none;
+    }
+    .hr-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .hr-track:not(:hover):not(:focus-within) .hr-card.is-feat .hr-cover,
+    .hr-card:hover .hr-cover, .hr-card:focus-visible .hr-cover { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+  }
+  .hr-m { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hr-cat { color: var(--accent); }
+  .hr-time { color: var(--dim); }
+  .hr-read { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--ink); }
+  .hr-read::after { content: ""; width: 28px; height: 1px; background: var(--gold); transition: transform 0.5s var(--e); transform-origin: left; }
+  .hr-card:hover .hr-read::after { transform: scaleX(1.8); }
+  .hr-all { margin-top: clamp(36px, 4vw, 56px); }
+
+  /* Tablet e celular: carrossel */
+  @media (max-width: 900px) {
+    .hr-track { --car-pad: var(--pad); --car-gap: 14px; }
+    .hr-card { width: min(78vw, 380px); border-radius: var(--hx-r-md); overflow: hidden; background: var(--card); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+    .hr-cover { aspect-ratio: 16 / 10; overflow: hidden; }
+    .hr-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .hr-idx { display: none; }
+    .hr-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .hr-body h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.12; color: var(--ink); }
+    .hr-foot { margin-top: auto; }
     .hr-all .hx-btn { width: 100%; }
   }
 </style>

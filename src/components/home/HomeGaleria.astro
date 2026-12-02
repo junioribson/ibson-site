@@ -1,6 +1,6 @@
 ---
-// Últimos acontecimentos: galeria limpa e responsiva de aparições recentes.
-// Grade uniforme (mesma proporção), sem legendas. Atualizável: basta trocar/
+// GALERIA v5: fita editorial com tamanhos variados (grande, médio, pequeno),
+// legenda numerada em fio dourado (decorativa), arrasto e ampliação ao clicar. Atualizável: basta trocar/
 // acrescentar caminhos em `fotos` (arquivos em /assets/eventos).
 import { normalizeLocale, imgDims } from "../../i18n/utils";
 import { t } from "../../i18n/ui";
@@ -17,21 +17,22 @@ const fotos: string[] = [
   "/assets/eventos/board-conselheiros.webp",
   "/assets/eventos/board-grupo.webp",
 ];
+// Fita editorial: tamanhos variados em sequência (grande, pequeno, médio).
+const SIZES = ["l", "s", "m", "s"];
 ---
 
-<section class="hg" id="acontecimentos">
+<section class="hg hz-ch" id="acontecimentos">
   <div class="hx-wrap hg-head">
-    <div class="hx-kick reveal" id="hg-k">{ui.kickerGaleria}</div>
-    <p class="hg-intro reveal">{galIntro}</p>
+    <div class="hx-kick" data-rise id="hg-k">{ui.kickerGaleria}</div>
+    <p class="hg-intro" data-mask>{galIntro}</p>
   </div>
-  <div class="hx-car hg-car reveal" data-hx-car>
+  <div class="hx-car hg-car" data-hx-car>
     <div class="hx-track hg-track" data-hx-track tabindex="0" role="region" aria-labelledby="hg-k">
       {
         fotos.map((src, i) => (
-          <figure class="hg-card">
-            <img loading="lazy" src={src} {...imgDims(src)} alt={ui.galleryAlt} draggable="false" />
-            <span class="hg-shade" aria-hidden="true"></span>
-            <span class="hg-idx" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <figure class:list={["hg-card", `hg-${SIZES[i % SIZES.length]}`]}>
+            <span class="hg-ph"><img loading="lazy" src={src} {...imgDims(src)} alt={ui.galleryAlt} draggable="false" /></span>
+            <span class="hg-cap" aria-hidden="true"><b>{String(i + 1).padStart(2, "0")}</b><i></i>{String(fotos.length).padStart(2, "0")}</span>
           </figure>
         ))
       }
@@ -40,13 +41,12 @@ const fotos: string[] = [
       <div class="hx-car-ui" aria-hidden="true">
         <div class="hx-car-bar"><i data-hx-bar></i></div>
         <div class="hx-arrows">
-          <button class="hx-arrow" data-hx-prev type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" /></svg></button>
-          <button class="hx-arrow" data-hx-next type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7" /></svg></button>
+          <button class="hx-arrow" data-hx-prev type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button class="hx-arrow" data-hx-next type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7" /></svg></button>
         </div>
       </div>
     </div>
   </div>
-
   {/* Lightbox (expandir a foto na própria página). Ativado só no desktop via JS. */}
   <div class="lightbox" id="gal-lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
     <button class="lb-close" type="button" aria-label={ui.galleryClose}>✕</button>
@@ -57,29 +57,29 @@ const fotos: string[] = [
 </section>
 
 <style>
-  .hg { padding: clamp(90px, 11vw, 150px) 0 clamp(70px, 8vw, 110px); }
-  .hg-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
-  .hg-intro { font-weight: 700; font-size: clamp(22px, 2.6vw, 38px); line-height: 1.22; letter-spacing: -0.03em; color: var(--hx-ink); max-width: 34ch; text-wrap: balance; }
-  .hg-car { margin-top: clamp(36px, 4vw, 60px); }
-  .hg-track { --car-pad: var(--pad); --car-gap: 18px; }
-  .hg-card {
-    position: relative; width: clamp(280px, 42vw, 620px); aspect-ratio: 4 / 3; overflow: hidden; margin: 0;
-    border-radius: var(--hx-r-md); background: #2a1709; box-shadow: var(--hx-shadow);
-    clip-path: polygon(0 0, calc(100% - 64px) 0, 100% 64px, 100% 100%, 0 100%);
-  }
-  .hg-card:nth-child(even) { clip-path: polygon(0 0, 100% 0, 100% 100%, 64px 100%, 0 calc(100% - 64px)); }
-  .hg-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--hx-e), filter 0.6s; user-select: none; }
-  .hg-card:hover img { transform: scale(1.06); }
-  .hg-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(20, 10, 4, 0.55)), linear-gradient(135deg, rgba(60, 9, 108, 0.22), transparent 50%); pointer-events: none; }
-  .hg-idx { position: absolute; left: 22px; bottom: 18px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; color: #F6F0E4; display: inline-flex; align-items: center; gap: 10px; }
-  .hg-idx::before { content: ""; width: 12px; height: 11px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: var(--hx-gold-hi); }
-  .hg-card:focus-visible { outline: 3px solid var(--hx-gold); outline-offset: -3px; }
+  .hg-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; }
+  .hg-head .hx-kick { grid-column: 1 / span 3; padding-top: 14px; }
+  .hg-intro { grid-column: 4 / span 9; font-family: var(--serif); font-size: clamp(30px, 3.6vw, 56px); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); max-width: 26ch; text-wrap: balance; }
+  .hg-car { margin-top: clamp(40px, 5vw, 72px); }
+  .hg-track { --car-pad: var(--pad); --car-gap: clamp(16px, 2vw, 28px); align-items: flex-start; }
+  .hg-card { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .hg-ph { display: block; position: relative; overflow: hidden; border-radius: 6px; background: var(--sand); box-shadow: var(--shadow-sm); }
+  .hg-l .hg-ph { width: clamp(300px, 44vw, 680px); aspect-ratio: 4 / 3; }
+  .hg-m .hg-ph { width: clamp(240px, 30vw, 460px); aspect-ratio: 4 / 5; margin-top: 60px; }
+  .hg-s .hg-ph { width: clamp(200px, 22vw, 330px); aspect-ratio: 1; margin-top: 120px; }
+  .hg-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--e); user-select: none; }
+  .hg-card:hover img { transform: scale(1.05); }
+  .hg-cap { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--dim); }
+  .hg-cap b { font-weight: 400; color: var(--accent); }
+  .hg-cap i { width: 40px; height: 1px; background: var(--gold); }
+  .hg-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   @media (max-width: 760px) {
-    .hg-head { grid-template-columns: 1fr; gap: 18px; }
-    .hg-card { width: 82vw; clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%); }
-    .hg-card:nth-child(even) { clip-path: polygon(0 0, 100% 0, 100% 100%, 40px 100%, 0 calc(100% - 40px)); }
+    .hg-head .hx-kick, .hg-intro { grid-column: 1 / -1; }
+    .hg-intro { margin-top: 18px; }
+    .hg-l .hg-ph { width: 82vw; }
+    .hg-m .hg-ph { width: 64vw; margin-top: 40px; }
+    .hg-s .hg-ph { width: 52vw; margin-top: 80px; }
   }
-
   /* Lightbox: só no desktop (>1100px) a foto vira clicável e expansível. */
   .lightbox { display: none; }
   @media (min-width: 1101px) {

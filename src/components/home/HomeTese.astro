@@ -1,58 +1,72 @@
 ---
-// Tese: manifesto em tipografia grande sobre creme, com a palavra final em destaque,
-// texto em coluna editorial e o fechamento num cartão com pico dourado.
+// TESE v5: o único grande bloco ameixa da página. Seção fixa na tela (sticky
+// nativo): as quatro frases da tese ficam todas no HTML e trocam no mesmo lugar
+// conforme a rolagem (home.ts calcula o progresso e marca a frase ativa).
+// Sem JS, no celular ou com movimento reduzido: as frases ficam empilhadas,
+// em leitura normal.
 import { getContent } from "../../i18n/utils";
 import { splitLast } from "./util";
+import MarcaIJ from "./MarcaIJ.astro";
 const { thesis } = getContent(Astro.currentLocale);
 const [head, last] = splitLast(thesis.title);
 const [lead, ...rest] = thesis.body;
+const total = 2 + rest.length + 1;
 ---
 
-<section class="ht" id="tese">
-  <svg class="ht-deco" viewBox="0 0 600 520" fill="none" aria-hidden="true">
-    <path d="M300 10 L590 510 L10 510 Z" stroke="var(--hx-gold)" stroke-opacity=".35" />
-    <path d="M300 130 L520 510 L80 510 Z" stroke="var(--hx-gold)" stroke-opacity=".22" />
-    <path d="M300 250 L450 510 L150 510 Z" stroke="var(--hx-gold)" stroke-opacity=".14" />
-    <circle cx="300" cy="10" r="4" fill="var(--hx-gold)" />
-  </svg>
-  <div class="hx-wrap ht-grid">
-    <div class="ht-left reveal">
-      <div class="hx-kick">{thesis.kicker}</div>
-      <blockquote class="ht-q">{head} <span class="hx-em">{last}</span></blockquote>
-    </div>
-    <div class="ht-body reveal">
-      <p class="ht-lead">{lead}</p>
-      {rest.map((p) => <p>{p}</p>)}
-      <p class="ht-close">{thesis.closing}</p>
+<section class="ht hz-plum hz-curtain" id="tese" data-ht style={`--n:${total}`}>
+  <div class="ht-stage">
+    <MarcaIJ mode="line" class="hz-water ht-water" stroke={1} />
+    <div class="hx-wrap ht-in">
+      <div class="ht-side">
+        <div class="hx-kick">{thesis.kicker}</div>
+        <ol class="ht-dots" aria-hidden="true">
+          {Array.from({ length: total }).map(() => <li><i></i></li>)}
+        </ol>
+      </div>
+      <div class="ht-phrases">
+        <blockquote class="ht-f ht-q is-on" data-ht-f>{head} <span class="hx-em">{last}</span></blockquote>
+        <p class="ht-f ht-lead" data-ht-f>{lead}</p>
+        {rest.map((p) => <p class="ht-f ht-body" data-ht-f>{p}</p>)}
+        <p class="ht-f ht-close" data-ht-f>{thesis.closing}</p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .ht { padding: clamp(96px, 12vw, 180px) 0 clamp(80px, 10vw, 150px); overflow: hidden; }
-  .ht-deco { position: absolute; right: -6%; top: 6%; width: min(48vw, 640px); height: auto; pointer-events: none; }
-  .ht-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 100px); align-items: end; }
-  .ht-q {
-    margin-top: 28px; font-weight: 800; font-size: clamp(40px, 5.6vw, 92px); line-height: 0.98; letter-spacing: -0.05em;
-    color: var(--hx-ink); text-wrap: balance;
+  .ht { position: relative; overflow: clip; }
+  .ht-stage { position: relative; padding: clamp(100px, 12vw, 170px) 0; }
+  .ht :global(.ht-water) { position: absolute; width: min(70vw, 980px); height: auto; right: -12%; top: 50%; transform: translateY(-50%); }
+  .ht-in { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); }
+  .ht-side { grid-column: 1 / span 3; }
+  .ht-dots { display: none; list-style: none; margin-top: 40px; gap: 10px; flex-direction: column; }
+  .ht-dots li { width: 2px; height: 34px; background: var(--d-line); position: relative; overflow: hidden; }
+  .ht-dots i { position: absolute; inset: 0; background: var(--gold-hi); transform: scaleY(0); transform-origin: top; transition: transform 0.6s var(--e); }
+  .ht-phrases { grid-column: 4 / span 9; display: flex; flex-direction: column; gap: 36px; }
+  .ht-f { color: var(--d-ink); max-width: 30ch; text-wrap: pretty; }
+  .ht-q { font-family: var(--serif); font-size: clamp(46px, 6.6vw, 112px); line-height: 0.98; letter-spacing: -0.02em; max-width: 14ch; }
+  .ht-lead, .ht-body, .ht-close { font-family: var(--serif); font-size: clamp(28px, 3.2vw, 52px); line-height: 1.12; letter-spacing: -0.01em; }
+  .ht-body { font-size: clamp(24px, 2.4vw, 40px); max-width: 38ch; color: var(--d-soft); }
+  .ht-close { font-style: italic; color: var(--gold-hi); }
+
+  /* Modo fixo (desktop, com JS e movimento permitido) */
+  :global(.ht-pin).ht { height: calc(var(--n) * 85vh + 100vh); }
+  :global(.ht-pin) .ht-stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding: 0; }
+  :global(.ht-pin) .ht-in { width: 100%; }
+  :global(.ht-pin) .ht-dots { display: flex; }
+  :global(.ht-pin) .ht-phrases { display: grid; }
+  :global(.ht-pin) .ht-f {
+    grid-area: 1 / 1; align-self: center; opacity: 0;
+    clip-path: inset(0 0 100% 0); transform: translateY(40px);
+    transition: opacity 0.7s var(--e), clip-path 1s var(--e), transform 1s var(--e);
   }
-  .ht-q .hx-em { font-style: normal; position: relative; white-space: nowrap; }
-  .ht-q .hx-em::after { content: ""; position: absolute; left: 0; right: 0.1em; bottom: 0.02em; height: 0.09em; background: linear-gradient(90deg, var(--hx-gold), transparent); }
-  .ht-body p { font-size: 17px; line-height: 1.75; color: var(--hx-soft); margin-top: 18px; max-width: 54ch; }
-  .ht-body .ht-lead { margin-top: 0; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; color: var(--hx-ink); font-weight: 600; letter-spacing: -0.01em; }
-  .ht-body .ht-close {
-    position: relative; margin-top: 32px; padding: 26px 28px 26px 64px;
-    border-radius: var(--hx-r-md); background: var(--hx-paper); box-shadow: var(--hx-shadow);
-    color: var(--hx-ink); font-weight: 700; font-size: 17px; line-height: 1.55;
-  }
-  .ht-body .ht-close::before { content: ""; position: absolute; left: 26px; top: 30px; width: 18px; height: 16px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, var(--hx-gold-hi), var(--hx-gold)); }
+  :global(.ht-pin) .ht-f:global(.is-on) { opacity: 1; clip-path: inset(0 0 -10% 0); transform: none; }
+  :global(.ht-pin) .ht-f:global(.is-past) { opacity: 0; clip-path: inset(0 0 0 0); transform: translateY(-40px); }
+  :global(.ht-pin) .ht-dots li:global(.is-on) i { transform: scaleY(1); }
+
   @media (max-width: 900px) {
-    .ht-grid { grid-template-columns: 1fr; }
-    .ht-deco { width: 80vw; right: -30%; top: 2%; opacity: 0.7; }
-  }
-  @media (max-width: 620px) {
-    .ht-q .hx-em { white-space: normal; }
-    .ht-body .ht-close { padding: 22px 20px 22px 52px; }
-    .ht-body .ht-close::before { left: 20px; top: 27px; }
+    .ht-side, .ht-phrases { grid-column: 1 / -1; }
+    .ht-phrases { margin-top: 32px; }
+    .ht :global(.ht-water) { width: 120vw; right: -50%; top: 18%; }
   }
 </style>

@@ -1,7 +1,7 @@
 ---
 // Corpo da home (Nav + seções + Footer). Os componentes leem Astro.currentLocale,
 // então as 3 páginas (/, /es/, /en/) reaproveitam este mesmo conteúdo.
-// HOME v4 ("Pico"): seções redesenhadas em src/components/home/*, estilos em
+// HOME v5 ("Revista de autor"): capítulos em src/components/home/*, estilos em
 // src/styles/home.css e interações em src/scripts/home.ts. As páginas internas
 // seguem com Nav/Footer e os componentes antigos, sem alteração visual.
 import "../styles/home.css";
@@ -32,8 +32,8 @@ const ui = t(locale);
 
 <HomeNav />
 <main id="top" class="hx">
-  <!-- Arco emocional: reconhecimento, tensão, autoridade, prova,
-       profundidade, aplicação, conversão. O wrapper .hx-flow evita que regras
+  <!-- Revista de autor em capítulos: abertura, tese, trajetória, escala, cultura,
+       pensamento, repertório e prova, convite. O wrapper .hx-flow evita que regras
        antigas do tipo "main > section" alcancem as seções novas. -->
   <div class="hx-flow">
     <HomeHero />
@@ -41,13 +41,15 @@ const ui = t(locale);
     <HomeSobre />
     <HomeCredenciais />
     <HomeArquitetura />
-    <HomeLinkedin />
     <HomeCases />
     <HomeProliferArte />
     <HomeGaleria />
+    <HomeLinkedin />
     <HomeArtigos />
+    <HomeVideos />
     <HomeRepertorio />
-    <div class="hx-duo">
+    <HomeDepoimentos />
+    <div class="hx-invites">
       <HomeTeaser
         id="mentoria"
         variant="map"
@@ -67,8 +69,6 @@ const ui = t(locale);
         label={ui.lpSeeTalks}
       />
     </div>
-    <HomeVideos />
-    <HomeDepoimentos />
     <HomeContato />
   </div>
 </main>
