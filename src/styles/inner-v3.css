@@ -159,3 +159,43 @@ body[data-o3] .shead .rule, .shead .rule { background: var(--line-strong); opaci
 .btn-fill, .btn-violet, .hx-btn-fill, .nav-cta { background: var(--accent); color: var(--on-accent); }
 .btn-fill:hover, .btn-violet:hover { background: var(--roxo-200); color: #0B0A0C; }
 :root[data-theme="light"] .btn-fill:hover, :root[data-theme="light"] .btn-violet:hover { background: #2A0650; color: #fff; }
+
+/* ===== Acabamento v3 das páginas internas (sem brilhos, sem orbes, cantos pequenos) ===== */
+:root .orb, :root .prs-orb, :root .lp-grid-lines, :root .fglow { display: none; }
+:root :is(.lp-shead-dot, .prs-dot, .dot) { background: var(--accent); box-shadow: none; }
+/* Botões: retangulares, mono caixa-alta, cor sólida da paleta (como .btn da home v3) */
+:root body :is(.lp-btn, .id-cta-btn, .art-cta-btn, .prs-copy, .btn-fill, .btn-ghost, .btn-outline) {
+  border-radius: 2px; box-shadow: none; filter: none;
+  font-family: var(--f-mono); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+  min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+}
+:root body :is(.lp-btn-primary, .id-cta-btn, .art-cta-btn) { background: var(--accent); color: var(--on-accent); border: 0; }
+:root body :is(.lp-btn-primary, .id-cta-btn, .art-cta-btn):hover { background: var(--roxo-200); color: #0B0A0C; transform: none; box-shadow: none; }
+:root[data-theme="light"] body :is(.lp-btn-primary, .id-cta-btn, .art-cta-btn):hover { background: #2A0650; color: #fff; }
+:root body .lp-btn-ghost { background: transparent; color: var(--heading); border: 1px solid var(--line-strong); }
+:root body .lp-btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: none; }
+/* WhatsApp: mantém a identidade, sem brilho; texto escuro para contraste AA */
+:root body .lp-btn-wa { background: #25D366; color: #0B0A0C; box-shadow: none; }
+:root body .lp-btn-wa:hover { background: #1EBE5B; transform: none; box-shadow: none; }
+.wh-btn::after, .lp-btn::after, .art-cta-btn::after { display: none; }
+/* Cartões: cantos pequenos, sem sombra roxa */
+:root body :is(.artcard, .feat, .id-cta, .art-cta, .mt-card, .lp-tema, .depo-card, .prs-card, .pcard) { border-radius: 6px; box-shadow: none; }
+:root body :is(.art-cta, .id-cta) { background: var(--panel); border: 1px solid var(--line); }
+/* Fecho das landing pages: faixa sólida roxa da marca nos dois temas */
+:root body .lp-final { background: #3C096C; }
+:root body .lp-final :is(h2, .lp-final-t) { color: #fff; }
+:root body .lp-final .lp-final-note { color: #EDE6F7; }
+:root body .lp-final .lp-btn-primary { background: #fff; color: #3C096C; }
+:root body .lp-final .lp-btn-primary:hover { background: #DCCFF2; color: #1A0530; }
+/* Links de voltar e auxiliares: alvo de toque confortável */
+:root body :is(.lib-back, .art-back, .lp-back, .id-back, .prs-back, .hub-back, .priv-back, .art-more, .art-share, .depo-all, .prs-dl) {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+:root body .lp-scroll { display: none; }
+:root body :is(.lp-shead-dot, .prs-dot) { background: var(--accent) !important; box-shadow: none !important; }
+:root body .shead .lbl, :root[data-theme="light"] body .shead .lbl { background: none !important; -webkit-text-fill-color: currentColor; color: var(--accent); }
+/* Rodapé e links do cabeçalho de imprensa: alvos de 44px */
+.v3f__nav a, .v3f__lin a, .prs-hero-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.v3f__nav a { min-width: 44px; justify-content: center; }
+.v3f__lang a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+:root body .lp-tema-idx { background: #0B0A0C; color: #fff; border-radius: 2px; }
