@@ -4,6 +4,16 @@
 > ou sessão sem perder contexto. Atualizar ao fim de cada frente concluída.
 > Idioma de trabalho: sempre pt-BR. Regras completas em `CLAUDE.md`.
 
+## HOME v3 (dez/2026)  ✅ aprovada pelo Ibson
+
+- As homes `/`, `/es/` e `/en/` renderizam `src/components/v3/HomeV3.astro` dentro de `src/layouts/BaseCore.astro` (o mesmo `<head>` de SEO de sempre, sem o CSS global do site). As demais páginas seguem com `Base.astro`, que agora é só BaseCore + o CSS global.
+- Textos nos 3 idiomas: `src/data/home-v3.ts` (tradução editorial; nada de travessão). Artigos do carrossel vêm das coleções de cada idioma (os 6 mais recentes).
+- Estilo: `src/styles/home-v3.css` (escuro é o desenho base; o claro fica em `[data-theme="light"]` no fim do arquivo). Motion: `src/scripts/home-v3.ts` (GSAP + ScrollTrigger + SplitText + Lenis via npm).
+- Tema: sem escolha salva, segue `prefers-color-scheme`; o botão grava em `localStorage.theme` (mesma chave das páginas internas).
+- Âncoras antigas preservadas: `/#sobre`, `/#cases`, `/#artigos`, `/#mentoria`, `/#palestras`, `/#videos`, `/#contato`. O link "Vídeos" saiu do menu (a home v3 não tem seção de vídeos).
+- Imagens em `public/assets/home-v3/`, fontes OFL em `public/fonts/v3/`.
+- A seção "Últimos posts no LinkedIn" (Frente 2) não faz parte da home v3; os dados continuam em `src/data`, mas não aparecem na home.
+
 ## A missão (visão geral)
 Melhorar o posicionamento do Ibson Junior no Google e firmar a autoridade do nome
 (vencer a disputa de nome com um jogador homônimo) construindo **3 frentes novas**:

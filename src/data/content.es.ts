@@ -49,7 +49,6 @@ export const nav = {
     { href: "/#artigos", label: "Artículos", id: "artigos" },
     { href: "/mentoria", label: "Mentoría", id: "mentoria" },
     { href: "/palestras", label: "Charlas", id: "palestras" },
-    { href: "/#videos", label: "Vídeos", id: "videos" },
     { href: "/#contato", label: "Contacto", id: "contato" },
   ],
   cta: { href: "/#contato", label: "¿Nos conectamos?" },
