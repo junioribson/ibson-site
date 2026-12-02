@@ -33,9 +33,9 @@ const pt: HomeV3 = {
   num: {
     h2: "Resultado que dá para auditar.",
     items: [
-      { v: { conta: "115", pre: "+", suf: " bi", txt: "+115 bi" }, l: "impressões entre redes sociais e sites, somando 18 anos" },
-      { v: { conta: "1", pre: "+", suf: " bi", txt: "+1 bi" }, l: "sessões em um ano no site do Bolavip Brasil, recorde da operação" },
-      { v: { conta: "2", txt: "2" }, l: "operações digitais construídas e vendidas" },
+      { v: { conta: "100", pre: "~", suf: " bi", txt: "~100 bi" }, l: "de impressões em redes sociais em quase uma década (audiências gerenciadas, não seguidores próprios)" },
+      { v: { conta: "1", pre: "+", suf: " bi", txt: "+1 bi" }, l: "de sessões em 2022 só no Bolavip Brasil" },
+      { v: { conta: "2", txt: "2" }, l: "operações digitais construídas e vendidas, que alcançaram mais de 120 milhões de pessoas" },
       { v: { conta: "18", suf: " anos", txt: "18 anos" }, l: "de cultura, comunidade, conteúdo e audiência" },
     ],
     marq: ["Cultura", "Audiência", "Liderança", "Decisão"],
@@ -65,9 +65,8 @@ const pt: HomeV3 = {
     wolf: {
       p: "Pessoas se conectam primeiro por interesse, linguagem e pertencimento. Dessa leitura nasceu um ecossistema de comunidades com alcance nacional, fundado por Ibson e vendido em 2025.",
       pills: [
-        { b: "+160 mi", span: "seguidores na rede", num: { conta: "160", pre: "+", suf: " mi", txt: "+160 mi" } },
-        { b: "+15 bi", span: "impressões", num: { conta: "15", pre: "+", suf: " bi", txt: "+15 bi" } },
-        { b: "785 mi", span: "de alcance por mês", num: { conta: "785", suf: " mi", txt: "785 mi" } },
+        { b: "+120 mi", span: "pessoas alcançadas pelas duas operações construídas e vendidas", num: { conta: "120", pre: "+", suf: " mi", txt: "+120 mi" } },
+        { b: "2025", span: "ano da venda da operação" },
       ],
       link: "Ver a WolfLife",
     },
@@ -80,14 +79,14 @@ const pt: HomeV3 = {
     },
     fut: {
       p: "Cofundador, CEO e CSO. Da construção à venda de uma operação brasileira de mídia esportiva digital, noticiada pelo Yahoo Finance. A origem de um ciclo de nove anos.",
-      pills: [{ b: "CEO e CSO", span: "cofundador da operação" }, { b: "879 mi", span: "de impressões em junho de 2026", num: { conta: "879", suf: " mi", txt: "879 mi" } }],
+      pills: [{ b: "CEO e CSO", span: "cofundador da operação" }, { b: "+1 bi", span: "sessões em 2022 só no Bolavip Brasil", num: { conta: "1", pre: "+", suf: " bi", txt: "+1 bi" } }],
       link: "Ver a notícia no Yahoo Finance",
     },
     pro: {
       p: "Antes de algoritmo e economia da atenção virarem termos comuns, uma pergunta: como fazer a arte circular para além dos espaços tradicionais? Desde 2008, a comunidade responde.",
       pills: [
         { b: "1,5 mi+", span: "pessoas na comunidade", num: { conta: "1.5", suf: " mi+", txt: "1,5 mi+" } },
-        { b: "30 mi+", span: "de alcance por mês", num: { conta: "30", suf: " mi+", txt: "30 mi+" } },
+        { b: "Desde 2008", span: "18 anos de comunidade" },
       ],
       link: "Conhecer a ProliferArte",
       anel: "ARTE EM CIRCULAÇÃO · DESDE 2008 · COMUNIDADE · CULTURA · AUDIÊNCIA · ",
@@ -126,9 +125,9 @@ const en: HomeV3 = {
   num: {
     h2: "Results you can audit.",
     items: [
-      { v: { conta: "115", pre: "+", suf: "B", txt: "+115B" }, l: "impressions across social networks and websites over 18 years" },
-      { v: { conta: "1", pre: "+", suf: "B", txt: "+1B" }, l: "sessions in a single year on the Bolavip Brasil website, a record for the operation" },
-      { v: { conta: "2", txt: "2" }, l: "digital operations built and sold" },
+      { v: { conta: "100", pre: "~", suf: "B", txt: "~100B" }, l: "social media impressions in almost a decade (managed audiences, not his own followers)" },
+      { v: { conta: "1", pre: "+", suf: "B", txt: "+1B" }, l: "sessions in 2022 on Bolavip Brasil alone" },
+      { v: { conta: "2", txt: "2" }, l: "digital operations built and sold, which reached more than 120 million people" },
       { v: { conta: "18", suf: " years", txt: "18 years" }, l: "of culture, community, content and audience" },
     ],
     marq: ["Culture", "Audience", "Leadership", "Decision"],
@@ -158,9 +157,8 @@ const en: HomeV3 = {
     wolf: {
       p: "People connect first through interest, language and belonging. That insight gave rise to an ecosystem of communities with national reach, founded by Ibson and sold in 2025.",
       pills: [
-        { b: "+160M", span: "followers across the network", num: { conta: "160", pre: "+", suf: "M", txt: "+160M" } },
-        { b: "+15B", span: "impressions", num: { conta: "15", pre: "+", suf: "B", txt: "+15B" } },
-        { b: "785M", span: "monthly reach", num: { conta: "785", suf: "M", txt: "785M" } },
+        { b: "+120M", span: "people reached by the two operations built and sold", num: { conta: "120", pre: "+", suf: "M", txt: "+120M" } },
+        { b: "2025", span: "year the operation was sold" },
       ],
       link: "Visit WolfLife",
     },
@@ -173,14 +171,14 @@ const en: HomeV3 = {
     },
     fut: {
       p: "Co-founder, CEO and CSO. From building to selling a Brazilian digital sports media operation, covered by Yahoo Finance. The start of a nine-year cycle.",
-      pills: [{ b: "CEO and CSO", span: "co-founder of the operation" }, { b: "879M", span: "impressions in June 2026", num: { conta: "879", suf: "M", txt: "879M" } }],
+      pills: [{ b: "CEO and CSO", span: "co-founder of the operation" }, { b: "+1B", span: "sessions in 2022 on Bolavip Brasil alone", num: { conta: "1", pre: "+", suf: "B", txt: "+1B" } }],
       link: "Read the story on Yahoo Finance",
     },
     pro: {
       p: "Before algorithms and the attention economy became everyday words, there was a question: how do you get art to circulate beyond traditional spaces? Since 2008, the community has been answering it.",
       pills: [
         { b: "1.5M+", span: "people in the community", num: { conta: "1.5", suf: "M+", txt: "1.5M+" } },
-        { b: "30M+", span: "monthly reach", num: { conta: "30", suf: "M+", txt: "30M+" } },
+        { b: "Since 2008", span: "18 years of community" },
       ],
       link: "Discover ProliferArte",
       anel: "ART IN CIRCULATION · SINCE 2008 · COMMUNITY · CULTURE · AUDIENCE · ",
@@ -219,9 +217,9 @@ const es: HomeV3 = {
   num: {
     h2: "Resultados que se pueden auditar.",
     items: [
-      { v: { conta: "115", pre: "+", suf: " mil M", txt: "+115 mil M" }, l: "impresiones en redes sociales y sitios, sumando 18 años" },
-      { v: { conta: "1", pre: "+", suf: " mil M", txt: "+1 mil M" }, l: "sesiones en un año en el sitio de Bolavip Brasil, récord de la operación" },
-      { v: { conta: "2", txt: "2" }, l: "operaciones digitales construidas y vendidas" },
+      { v: { conta: "100", pre: "~", suf: " mil M", txt: "~100 mil M" }, l: "de impresiones en redes sociales en casi una década (audiencias gestionadas, no seguidores propios)" },
+      { v: { conta: "1", pre: "+", suf: " mil M", txt: "+1 mil M" }, l: "de sesiones en 2022 solo en Bolavip Brasil" },
+      { v: { conta: "2", txt: "2" }, l: "operaciones digitales construidas y vendidas, que alcanzaron a más de 120 millones de personas" },
       { v: { conta: "18", suf: " años", txt: "18 años" }, l: "de cultura, comunidad, contenido y audiencia" },
     ],
     marq: ["Cultura", "Audiencia", "Liderazgo", "Decisión"],
@@ -251,9 +249,8 @@ const es: HomeV3 = {
     wolf: {
       p: "Las personas se conectan primero por interés, lenguaje y pertenencia. De esa lectura nació un ecosistema de comunidades con alcance nacional, fundado por Ibson y vendido en 2025.",
       pills: [
-        { b: "+160 M", span: "seguidores en la red", num: { conta: "160", pre: "+", suf: " M", txt: "+160 M" } },
-        { b: "+15 mil M", span: "impresiones", num: { conta: "15", pre: "+", suf: " mil M", txt: "+15 mil M" } },
-        { b: "785 M", span: "de alcance mensual", num: { conta: "785", suf: " M", txt: "785 M" } },
+        { b: "+120 M", span: "personas alcanzadas por las dos operaciones construidas y vendidas", num: { conta: "120", pre: "+", suf: " M", txt: "+120 M" } },
+        { b: "2025", span: "año de la venta de la operación" },
       ],
       link: "Ver WolfLife",
     },
@@ -266,14 +263,14 @@ const es: HomeV3 = {
     },
     fut: {
       p: "Cofundador, CEO y CSO. De la construcción a la venta de una operación brasileña de medios deportivos digitales, publicada por Yahoo Finanzas. El origen de un ciclo de nueve años.",
-      pills: [{ b: "CEO y CSO", span: "cofundador de la operación" }, { b: "879 M", span: "de impresiones en junio de 2026", num: { conta: "879", suf: " M", txt: "879 M" } }],
+      pills: [{ b: "CEO y CSO", span: "cofundador de la operación" }, { b: "+1 mil M", span: "sesiones en 2022 solo en Bolavip Brasil", num: { conta: "1", pre: "+", suf: " mil M", txt: "+1 mil M" } }],
       link: "Ver la noticia en Yahoo Finanzas",
     },
     pro: {
       p: "Antes de que algoritmo y economía de la atención fueran términos comunes, hubo una pregunta: ¿cómo hacer que el arte circule más allá de los espacios tradicionales? Desde 2008, la comunidad responde.",
       pills: [
         { b: "1,5 M+", span: "personas en la comunidad", num: { conta: "1.5", suf: " M+", txt: "1,5 M+" } },
-        { b: "30 M+", span: "de alcance mensual", num: { conta: "30", suf: " M+", txt: "30 M+" } },
+        { b: "Desde 2008", span: "18 años de comunidad" },
       ],
       link: "Conocer ProliferArte",
       anel: "ARTE EN CIRCULACIÓN · DESDE 2008 · COMUNIDAD · CULTURA · AUDIENCIA · ",
