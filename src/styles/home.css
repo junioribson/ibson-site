@@ -290,3 +290,8 @@
 
 /* Capítulo dos convites */
 .hx-invites { padding: clamp(40px, 6vw, 96px) 0 0; }
+
+/* Celular: as chamadas do hero não ficam sob o botão flutuante do WhatsApp */
+@media (max-width: 600px) {
+  .hh-cta { padding-right: 72px; }
+}
