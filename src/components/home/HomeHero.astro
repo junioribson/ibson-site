@@ -98,9 +98,8 @@ const ui = t(Astro.currentLocale);
   @keyframes hh-slide { to { transform: none; } }
 
   @media (max-width: 1100px) {
-    .hh-text { grid-column: 1 / span 9; }
-    .hh-art { grid-column: 7 / span 6; grid-row: 1; opacity: 0.5; }
-    .hh-text { grid-row: 1; }
+    .hh-text { grid-column: 1 / span 8; grid-row: 1; }
+    .hh-art { grid-column: 9 / span 4; grid-row: 1; align-self: start; margin-top: 40px; }
   }
   @media (max-width: 760px) {
     .hh { padding-top: 104px; min-height: 0; }

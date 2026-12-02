@@ -193,7 +193,8 @@ document.querySelectorAll<HTMLElement>("[data-hd]").forEach((hd) => {
   const items = [...hd.querySelectorAll<HTMLElement>("[data-hd-item]")];
   const idx = hd.querySelector<HTMLElement>("[data-hd-i]");
   const list = hd.querySelector<HTMLElement>("[data-hd-list]");
-  if (items.length < 2) return;
+  // Com movimento reduzido fica a faixa rolável com todas as citações visíveis.
+  if (items.length < 2 || reduce) return;
   root.classList.add("hd-js");
   let i = 0;
   const go = (n: number) => {
