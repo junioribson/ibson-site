@@ -1,0 +1,360 @@
+---
+// Home v3 (aprovada em 2026-12). Markup do protótipo v3 com textos nos 3 idiomas,
+// tema claro/escuro, seletor de idioma, carrossel de artigos real e formulário.
+import "../../styles/home-v3.css";
+import { getCollection } from "astro:content";
+import { HOME_V3 } from "../../data/home-v3";
+import { getContent, normalizeLocale, localizePath, articlesCollection, imgDims, LANGS } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+import { waLink } from "../../data/whatsapp";
+
+const locale = normalizeLocale(Astro.currentLocale);
+const h = HOME_V3[locale];
+const ui = t(locale);
+const { contact } = getContent(locale);
+const L = (p: string) => localizePath(p, locale);
+const IMG = "/assets/home-v3/";
+const LINKEDIN = "https://www.linkedin.com/in/ibson-junior/";
+const EMAIL = "contato@ibsonjunior.com.br";
+
+const artigos = (await getCollection(articlesCollection(locale)))
+  .sort((a, b) => b.data.dateISO.localeCompare(a.data.dateISO))
+  .slice(0, 6);
+const total = String(artigos.length).padStart(2, "0");
+const langs = LANGS.map((l) => ({ ...l, href: l.code === "pt" ? "/" : `/${l.code}/` }));
+const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => ({ "data-conta": n.conta, "data-pre": n.pre, "data-suf": n.suf });
+---
+
+<script is:inline>
+  // Sem preloader e sem motion pesado quando o usuário pede menos movimento.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sem-pre','reduz');
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ij" viewBox="0 0 754 662"><path fill="currentColor" d="M72.2 661.8 L0 662 L270 192.3 L293 155.8 L364 282.5 L144.5 661.5Z M462.1 661.3 L170 660.1 L241.8 536.5 L534.1 536 L535.2 533 L462 405.1 L417.2 473 L348 348.2 L461.3 155.9 L754.1 660.2Z M378 250 L306 123.7 L378.8 0 L450.3 123.5Z"/></symbol>
+  <symbol id="faisca" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></symbol>
+  <symbol id="onda" viewBox="0 0 60 14"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" d="M3 8Q10 0 17 7T31 7T45 7T57 7"/></symbol>
+  <symbol id="seta" viewBox="0 0 90 60"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M4 50C20 8 56 4 80 30M66 24L81 31L70 44"/></symbol>
+  <symbol id="rabisco" viewBox="0 0 120 70"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" d="M12 38C6 16 44 4 76 8C108 12 118 34 98 50C72 66 22 62 14 42C11 34 18 26 30 24"/></symbol>
+  <symbol id="sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="lua" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></symbol>
+</svg>
+
+<div class="pre" aria-hidden="true">
+  <canvas id="preCanvas"></canvas>
+  <div class="pre__info"><span class="pre__cont"><span id="preN">000</span></span></div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span>{locale === "en" ? "view" : "ver"}</span></div>
+
+<header class="nav" id="nav">
+  <a class="nav__marca" href="#top" aria-label={h.nav.brand}><svg viewBox="0 0 754 662" aria-hidden="true"><use href="#ij"/></svg><span class="nav__nome">Ibson Junior</span></a>
+  <nav class="nav__links" aria-label={h.nav.main}>
+    <a href="#trajetoria">{h.nav.journey}</a><a href="#cases">{h.nav.cases}</a><a href="#ideias">{h.nav.ideas}</a><a href={L("/mentoria")}>{h.nav.mentoring}</a><a href={L("/palestras")}>{h.nav.talks}</a>
+  </nav>
+  <div class="nav__util">
+    <nav class="idiomas" aria-label={h.nav.lang}>
+      {langs.map((l) => (<a href={l.href} hreflang={l.htmlLang} lang={l.htmlLang} aria-current={l.code === locale ? "page" : undefined} title={l.label}>{l.short}</a>))}
+    </nav>
+    <button class="tema" type="button" data-tema data-para-claro={h.nav.toLight} data-para-escuro={h.nav.toDark} aria-label={h.nav.themeLabel} title={h.nav.themeLabel}>
+      <svg class="tema__sol" aria-hidden="true"><use href="#sol"/></svg><svg class="tema__lua" aria-hidden="true"><use href="#lua"/></svg>
+    </button>
+  </div>
+  <a class="btn btn--claro" href="#contato">{h.nav.cta} <span class="seta">→</span></a>
+  <button class="nav__burger" type="button" aria-label={h.nav.menuOpen} aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <ol>
+    <li><a href="#trajetoria">{h.nav.journey}</a></li>
+    <li><a href="#territorios">{h.nav.territories}</a></li>
+    <li><a href="#cases">{h.nav.cases}</a></li>
+    <li><a href="#ideias">{h.nav.ideas}</a></li>
+    <li><a href="#portas">{h.nav.mentoringTalks}</a></li>
+    <li><a href="#contato">{h.nav.contact}</a></li>
+  </ol>
+  <div class="menu__pe rot">
+    <nav class="idiomas idiomas--menu" aria-label={h.nav.lang}>
+      {langs.map((l) => (<a href={l.href} hreflang={l.htmlLang} lang={l.htmlLang} aria-current={l.code === locale ? "page" : undefined}>{l.label}</a>))}
+    </nav>
+    <span>@Ibson-Junior</span>
+  </div>
+</div>
+
+<aside class="prog" aria-hidden="true"><div class="prog__trilho"><div class="prog__barra"></div></div></aside>
+
+<main id="top">
+<section class="hero" data-cap="abertura">
+  <canvas class="hero__campo" id="campo" aria-hidden="true"></canvas>
+  <div class="hero__grade"></div>
+  <div class="hero__txt">
+    <p class="hero__eb rot">{h.hero.eb}</p>
+    <h1 class="disp" data-linhas>{h.hero.h1a} <em>{h.hero.h1em}</em></h1>
+    <p class="hero__sub lead" data-sobe>{h.hero.sub} <b>{h.hero.subB}</b>{h.hero.subC}</p>
+    <div class="hero__ctas" data-sobe>
+      <a class="btn btn--claro" href="#trajetoria">{h.hero.cta1} <span class="seta">→</span></a>
+      <a class="btn btn--linha" href="#contato">{h.hero.cta2} <span class="seta">→</span></a>
+    </div>
+    <div class="hero__vis">
+      <div class="hero__tri" id="heroTri"><svg viewBox="0 0 754 662" aria-hidden="true"><use href="#ij"/></svg></div>
+      <div class="hero__foto" id="heroFoto">
+        <canvas id="heroPontos" aria-hidden="true"></canvas>
+        <img id="heroImg" src={`${IMG}ibson-preto-pb-contorno-lilas.webp`} alt={h.hero.alt} width="915" height="1600" fetchpriority="high" />
+      </div>
+      <div class="hero__etq" id="heroEtq"><b>Ibson Junior</b><span>@Ibson-Junior</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="num" id="numeros" data-cap="numeros">
+  <div class="wrap">
+    <div class="num__topo"><h2 class="h2" data-linhas>{h.num.h2}</h2></div>
+    <div class="num__grade">
+      {h.num.items.map((it) => (<div class="num__item"><span class="num__v" {...fmtN(it.v)}>{it.v.txt}</span><span class="num__l">{it.l}</span></div>))}
+    </div>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="marq__trilho" id="marq">
+    {[0, 1].map(() => h.num.marq.map((w) => (<Fragment><span>{w}</span><svg viewBox="0 0 754 662"><use href="#ij"/></svg></Fragment>)))}
+  </div></div>
+</section>
+
+<section class="traj" id="trajetoria" data-cap="trajetoria">
+  <span id="sobre" class="ancora" aria-hidden="true"></span>
+  <div class="traj__pin">
+    <div>
+      <h2 class="traj__h h2" data-linhas>{h.traj.h2}</h2>
+      <div class="traj__ano" aria-hidden="true"><div class="traj__ano-col" id="anoCol">{h.traj.anos.map((a) => <span>{a}</span>)}</div></div>
+      <div class="traj__caps">
+        {h.traj.caps.map((c, i) => (<div class="traj__cap"><h3 data-ano={h.traj.anos[i]}>{c.h3}</h3><p>{c.p}</p></div>))}
+      </div>
+      <div class="traj__barra" aria-hidden="true"><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div></div>
+    </div>
+    <div class="traj__cartas" id="cartas">
+      <figure class="carta" style="z-index:4"><div class="carta__img"><img src={`${IMG}revista-retrato.webp`} alt={h.traj.alts[0]} loading="lazy" /></div></figure>
+      <figure class="carta" style="z-index:3"><div class="carta__img"><img src={`${IMG}ibson-cinza-real.webp`} alt={h.traj.alts[1]} loading="lazy" style="object-position:50% 20%" /></div></figure>
+      <figure class="carta" style="z-index:2"><div class="carta__img"><img src={`${IMG}ibson-poltrona-real.webp`} alt={h.traj.alts[2]} loading="lazy" style="object-position:50% 30%" /></div></figure>
+      <figure class="carta" style="z-index:1"><div class="carta__img"><img src={`${IMG}board-academy.webp`} alt={h.traj.alts[3]} loading="lazy" /></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="terr" id="territorios" data-cap="territorios">
+  <div class="wrap">
+    <div class="terr__topo">
+      <h2 class="h2" data-linhas>{h.terr.h2}</h2>
+      <p class="corpo" data-sobe>{h.terr.p}</p>
+    </div>
+    <ol class="terr__lista">
+      {h.terr.items.map((it, i) => (
+        <li class="terr__item"><span class="terr__w">{it.w}</span><div class="terr__img"><img src={`${IMG}${["revista-retrato", "ibson-junior-post-visto-por-milhoes", "board-grupo", "board-conselheiros"][i]}.webp`} alt="" loading="lazy" /></div><p class="terr__d">{it.d}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="cases" id="cases" data-cap="cases">
+  <div class="cases__pin" id="casesPin">
+    <article class="cs cs--wolf" data-i="0">
+      <div class="cs__bg" aria-hidden="true"><i class="bl bl1"></i><i class="bl bl2"></i><i class="bl bl3"></i></div>
+      <div class="cs__in">
+        <div class="cs__txt">
+          <h3 class="cs__nome" data-nome>WolfLife</h3>
+          <p class="cs__p">{h.cases.wolf.p}</p>
+          <ul class="cs__pills">{h.cases.wolf.pills.map((p) => (<li><b {...(p.num ? fmtN(p.num) : {})}>{p.b}</b><span>{p.span}</span></li>))}</ul>
+          <a class="cs__lnk" href="https://wolflife.com.br/" target="_blank" rel="noopener">{h.cases.wolf.link} <span>→</span></a>
+        </div>
+        <div class="cs__vis cs__vis--wolf" aria-hidden="true">
+          <span class="onda o1"></span><span class="onda o2"></span><span class="onda o3"></span>
+          <div class="orbita"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="orbita orbita--b"><i></i><i></i><i></i><i></i><i></i></div>
+          <img class="marca" src={`${IMG}wolf-marca.webp`} alt="" width="750" height="720" loading="lazy" />
+        </div>
+      </div>
+    </article>
+
+    <article class="cs cs--tik" data-i="1">
+      <div class="cs__bg" aria-hidden="true"><i class="bl bl1"></i><i class="bl bl2"></i></div>
+      <div class="cs__in">
+        <div class="cs__txt">
+          <h3 class="cs__nome" data-nome>{h.cases.tik.nome}</h3>
+          <p class="cs__p">{h.cases.tik.p}</p>
+          <ul class="cs__pills">{h.cases.tik.pills.map((p) => (<li><b>{p.b}</b><span>{p.span}</span></li>))}</ul>
+        </div>
+        <div class="cs__vis cs__vis--tik">
+          <span class="anel a1" aria-hidden="true"></span><span class="anel a2" aria-hidden="true"></span><span class="anel a3" aria-hidden="true"></span>
+          <div class="mega" aria-hidden="true">{["mc", "mp", "mw"].map((k) => (<span class={`m ${k}`} {...fmtN(h.cases.tik.mega)}>{h.cases.tik.mega.txt}</span>))}</div>
+          <span class="chip ch1" aria-hidden="true"></span><span class="chip ch2" aria-hidden="true"></span><span class="chip ch3" aria-hidden="true"></span>
+          <p class="mega__leg"><span class="sr">{h.cases.tik.mega.txt} </span>{h.cases.tik.leg}</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="cs cs--fut" data-i="2">
+      <svg class="cs__campo" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#0B0A0C" stroke-width="3" opacity=".2"><circle cx="640" cy="310" r="170"/><circle cx="640" cy="310" r="8" fill="#0B0A0C"/><path d="M640 -20V640"/><path d="M1000 130a150 150 0 0 0 -150 180a150 150 0 0 0 150 180" /><rect x="880" y="190" width="160" height="240" rx="40"/><path d="M-20 540C200 420 420 600 640 520"/></g></svg>
+      <div class="cs__in">
+        <div class="cs__txt">
+          <h3 class="cs__nome" data-nome>Futmarketing</h3>
+          <p class="cs__p">{h.cases.fut.p}</p>
+          <ul class="cs__pills">{h.cases.fut.pills.map((p) => (<li><b {...(p.num ? fmtN(p.num) : {})}>{p.b}</b><span>{p.span}</span></li>))}</ul>
+          <a class="cs__lnk" href="https://es-us.finanzas.yahoo.com/noticias/compra-millonaria-gigante-medios-marketing-090600505.html" target="_blank" rel="noopener">{h.cases.fut.link} <span>→</span></a>
+        </div>
+        <div class="cs__vis cs__vis--fut" aria-hidden="true">
+          <div class="disco"></div>
+          <img class="marca" src={`${IMG}fut-marca-lime.webp`} alt="" width="495" height="490" loading="lazy" />
+          <div class="bola"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#0B0A0C" stroke-width="4"/><path fill="#0B0A0C" d="M50 30l17 12-6 20H39l-6-20z"/><path fill="none" stroke="#0B0A0C" stroke-width="4" d="M50 30V4M67 42l26-8M61 62l16 22M39 62L23 84M33 42L7 34"/></svg></div>
+          <span class="sombra"></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="cs cs--pro" data-i="3">
+      <div class="cs__bg" aria-hidden="true"><i class="bl bl1"></i><i class="bl bl2"></i><i class="bl bl3"></i></div>
+      <div class="cs__in">
+        <div class="cs__txt">
+          <h3 class="cs__nome" data-nome>ProliferArte</h3>
+          <p class="cs__p">{h.cases.pro.p}</p>
+          <ul class="cs__pills">{h.cases.pro.pills.map((p) => (<li><b {...(p.num ? fmtN(p.num) : {})}>{p.b}</b><span>{p.span}</span></li>))}</ul>
+          <a class="cs__lnk" href="https://www.facebook.com/ProliferArte/" target="_blank" rel="noopener">{h.cases.pro.link} <span>→</span></a>
+        </div>
+        <div class="cs__vis cs__vis--pro" aria-hidden="true">
+          <svg class="anel-txt" viewBox="0 0 560 560"><defs><path id="anelp" d="M280 280m-236 0a236 236 0 1 1 472 0a236 236 0 1 1 -472 0"/></defs><text><textPath href="#anelp" startOffset="0" textLength="1470" lengthAdjust="spacing">{h.cases.pro.anel}</textPath></text></svg>
+          <div class="capa"><img src={`${IMG}revista-retrato.webp`} alt="" loading="lazy" /></div>
+          <img class="marca" src={`${IMG}pro-marca.webp`} alt="" width="441" height="357" loading="lazy" />
+        </div>
+      </div>
+    </article>
+
+    <div class="cs__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="tese" id="tese" data-cap="tese">
+  <div class="tese__tri" aria-hidden="true"><svg viewBox="0 0 754 662"><use href="#ij"/></svg></div>
+  <div class="wrap">
+    <p class="tese__t" id="teseT">{h.tese.t}</p>
+    <p class="tese__fecho lead"><svg viewBox="0 0 754 662" aria-hidden="true"><use href="#ij"/></svg>{h.tese.fecho}</p>
+  </div>
+</section>
+
+<section class="portas" id="portas" data-cap="portas">
+  <div class="wrap">
+    <div class="portas__topo"><h2 class="h2" data-linhas>{h.portas.h2}</h2></div>
+    <div class="portas__grade">
+      <article class="porta porta--mentoria" id="mentoria" data-cursor>
+        <div class="porta__txt">
+          <h3>{h.portas.mentoria.h3}</h3>
+          <p class="porta__l">{h.portas.mentoria.l}</p>
+          <ul>{h.portas.mentoria.li.map((x) => <li>{x}</li>)}</ul>
+          <a class="btn btn--claro" href={L("/mentoria")}>{h.portas.mentoria.btn} <span class="seta">→</span></a>
+        </div>
+        <div class="porta__arte" data-arte>
+          <svg class="blob" viewBox="0 0 420 400" aria-hidden="true"><path d="M60 240C20 140 80 30 200 20C320 10 400 90 390 200C380 320 290 390 180 380C110 372 80 320 60 240Z"/></svg>
+          <img class="sticker" src={`${IMG}sticker-marrom.webp`} alt={h.portas.mentoria.alt} loading="lazy" width="861" height="1136" />
+          <svg class="dd d1" aria-hidden="true"><use href="#faisca"/></svg><svg class="dd d2" aria-hidden="true"><use href="#onda"/></svg><svg class="dd d3" aria-hidden="true"><use href="#seta"/></svg>
+          <span class="etq">{h.portas.mentoria.etq}</span>
+        </div>
+      </article>
+      <article class="porta porta--palestras" id="palestras" data-cursor>
+        <div class="porta__txt">
+          <h3>{h.portas.palestras.h3}</h3>
+          <p class="porta__l">{h.portas.palestras.l}</p>
+          <ul>{h.portas.palestras.li.map((x) => <li>{x}</li>)}</ul>
+          <a class="btn btn--preto" href={L("/palestras")}>{h.portas.palestras.btn} <span class="seta">→</span></a>
+        </div>
+        <div class="porta__arte" data-arte>
+          <svg class="blob" viewBox="0 0 420 400" aria-hidden="true"><path d="M60 240C20 140 80 30 200 20C320 10 400 90 390 200C380 320 290 390 180 380C110 372 80 320 60 240Z"/></svg>
+          <img class="sticker" src={`${IMG}sticker-navy.webp`} alt={h.portas.palestras.alt} loading="lazy" width="653" height="1136" />
+          <svg class="dd d1" aria-hidden="true"><use href="#faisca"/></svg><svg class="dd d2" aria-hidden="true"><use href="#rabisco"/></svg><svg class="dd d3" aria-hidden="true"><use href="#faisca"/></svg>
+          <span class="etq">{h.portas.palestras.etq}</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ideias" id="ideias" data-cap="ideias">
+  <span id="artigos" class="ancora" aria-hidden="true"></span>
+  <div class="ideias__pin">
+    <div class="wrap"><div class="ideias__topo"><h2 class="h2" data-linhas>{h.ideias.h2}</h2>
+      <div class="ideias__ctrl"><span class="ideias__cont" aria-live="off"><b id="icur">01</b><i>/</i><span id="itot">{total}</span></span>
+        <button class="ideias__bt" id="iprev" type="button" aria-label={h.ideias.prev}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ideias__bt" id="inext" type="button" aria-label={h.ideias.next}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+    <div class="ideias__trilho" id="trilho">
+      {artigos.map((a) => (
+        <a class="art" href={L(`/artigos/${a.id}`)} data-cursor><div class="art__img"><img src={a.data.cover} alt="" loading="lazy" decoding="async" {...imgDims(a.data.cover)} /></div><h3>{a.data.title}</h3><span class="art__go" aria-hidden="true">→</span></a>
+      ))}
+      <div class="art art--fim"><h3>{h.ideias.fim}</h3><div class="art__acoes"><a class="btn btn--claro" href={LINKEDIN} target="_blank" rel="noopener">{h.ideias.seguir} <span class="seta">→</span></a><a class="btn btn--linha" href={L("/artigos")}>{h.ideias.todos} <span class="seta">→</span></a></div></div>
+    </div>
+    <div class="ideias__prog" aria-hidden="true"><i id="iprog"></i></div>
+  </div>
+</section>
+
+<section class="social" id="social" data-cap="social">
+  <span id="videos" class="ancora" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="social__topo"><h2 class="h2" data-linhas>{h.social.h2}</h2><p class="corpo" data-sobe>{h.social.p}</p></div>
+    <div class="deps">
+      {h.social.deps.map((d) => (<figure class="dep" data-sobe><blockquote>{d.q}</blockquote><figcaption><b>{d.nome}</b><span>{d.cargo}</span></figcaption></figure>))}
+    </div>
+    <div class="eventos">
+      {h.social.eventos.map((e, i) => (
+        <figure class={`ev ev${i + 1}`} data-cursor><img src={`${IMG}${["board-academy", "board-conselheiros", "board-livro", "board-grupo"][i]}.webp`} alt={e.alt} loading="lazy" /><figcaption>{e.leg}</figcaption></figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato" data-cap="contato">
+  <div class="wrap">
+    <div class="contato__topo">
+      <h2 class="disp" data-linhas>{h.contato.h2}</h2>
+      <div class="contato__sticker" aria-hidden="true"><img src={`${IMG}sticker-poltrona.webp`} alt="" loading="lazy" width="857" height="1132" /><svg class="dd d1"><use href="#faisca"/></svg><svg class="dd d2"><use href="#onda"/></svg><svg class="dd d3"><use href="#faisca"/></svg></div>
+    </div>
+    <div class="contato__lin">
+      <div>
+        <p class="lead" data-sobe>{h.contato.lead}</p>
+        <div data-sobe><div class="contato__acoes"><a class="btn btn--claro" data-magnetico href={`mailto:${EMAIL}`}>{h.contato.escrever} <span class="seta">→</span></a><a class="btn btn--linha" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn <span class="seta">→</span></a><a class="btn btn--linha" href={waLink(ui.waPrefill)} target="_blank" rel="noopener">{h.contato.whats} <span class="seta">→</span></a></div>
+        <a class="contato__mail" href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+      </div>
+      <form class="form" id="form-contato" data-sobe data-sending={h.contato.sending} data-sending-note={h.contato.sendingNote} data-sent={h.contato.sent} data-success={ui.formSuccess} data-fail={h.contato.fail} data-email={EMAIL}>
+        <input type="hidden" name="access_key" value="ae5d5592-e6e5-4e58-bd78-d24f8240874c" />
+        <input type="hidden" name="idioma" value={locale} />
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+        <div class="form__c"><label for="cf-nome">{ui.formName}</label><input id="cf-nome" name="nome" type="text" autocomplete="name" required /></div>
+        <div class="form__c"><label for="cf-empresa">{ui.formCompany}</label><input id="cf-empresa" name="empresa" type="text" autocomplete="organization" /></div>
+        <div class="form__c"><label for="cf-email">{ui.formEmail}</label><input id="cf-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="form__c"><label for="cf-whats">{ui.formWhats}</label><input id="cf-whats" name="whatsapp" type="tel" autocomplete="tel" /></div>
+        <div class="form__c form__c--todo"><label for="cf-assunto">{ui.formSubject}</label><select id="cf-assunto" name="assunto">{contact.subjects.map((s: string) => <option value={s}>{s}</option>)}</select></div>
+        <div class="form__c form__c--todo"><label for="cf-msg">{ui.formMessage}</label><textarea id="cf-msg" name="mensagem" required></textarea></div>
+        <div class="form__acoes"><button type="submit" class="btn btn--claro">{ui.formSend} <span class="seta">→</span></button><p class="form__nota" aria-live="polite">{contact.support}</p></div>
+      </form>
+    </div>
+  </div>
+  <footer class="rodape">
+    <div class="rodape__arco" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav class="rodape__nav" aria-label={h.rodape.navegar}>
+        <a href={L("/ibson-junior")}>{h.rodape.sobre}</a>
+        <a href={L("/artigos")}>{h.nav.articles}</a>
+        <a href={L("/mentoria")}>{h.nav.mentoring}</a>
+        <a href={L("/palestras")}>{h.nav.talks}</a>
+        <a href={L("/imprensa")}>{ui.footerPress}</a>
+        <a href={L("/politica-de-privacidade")}>{ui.privacyPolicy}</a>
+        <span class="rodape__sep" aria-hidden="true"></span>
+        <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/IbsonJunior" target="_blank" rel="noopener">X</a>
+        <a href="https://www.instagram.com/ibsonjunior.com.br/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <p class="rodape__assin" id="assin" aria-label="@Ibson-Junior">@Ibson-Junior</p>
+      <div class="rodape__lin rot">
+        <span class="rodape__marca"><svg viewBox="0 0 754 662" aria-hidden="true"><use href="#ij"/></svg>Ibson Junior © 2026</span>
+        <span>{h.rodape.cidade}</span>
+        <nav class="idiomas idiomas--rodape" aria-label={h.nav.lang}>{langs.map((l) => (<a href={l.href} hreflang={l.htmlLang} lang={l.htmlLang} aria-current={l.code === locale ? "page" : undefined} title={l.label}>{l.short}</a>))}</nav>
+        <a href="#top">{h.rodape.topo}</a>
+      </div>
+    </div>
+  </footer>
+</section>
+</main>
+
+<script>
+  import "../../scripts/home-v3.ts";
+</script>
