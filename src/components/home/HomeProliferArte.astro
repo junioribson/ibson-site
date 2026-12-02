@@ -1,0 +1,144 @@
+---
+// ProliferArte v4: painel ROXO (o único grande momento roxo da home), contadores
+// em grade de números dourados, estante de publicações em carrossel (capas
+// inteiras, nunca cortadas) e convite ao Facebook num cartão de vidro.
+import { getContent, imgDims, htmlLang } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+import Icon from "../Icon.astro";
+const { cases } = getContent(Astro.currentLocale);
+const ui = t(Astro.currentLocale);
+const p = cases.proliferarte;
+const FACEBOOK = "https://www.facebook.com/ProliferArte/";
+const LANG = htmlLang(Astro.currentLocale);
+const fmtCount = (to = 0, decimals = 0, suffix = "") =>
+  to.toLocaleString(LANG, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+---
+
+<section class="hp" id="proliferarte">
+  <div class="hx-panel hx-panel-purple hp-panel">
+    <div class="hx-trigrid" style="--tgx:10%;--tgy:0%;--tg:rgba(246,240,228,.08)" aria-hidden="true"></div>
+    <div class="hx-wrap">
+      <div class="hp-top">
+        <div class="reveal">
+          <div class="hx-kick">{p.name} · {ui.proliferSince}</div>
+          <h2 class="hx-h2 hp-h2">{ui.proliferH2}</h2>
+        </div>
+        <div class="hp-body reveal">
+          {p.body.map((par) => <p>{par}</p>)}
+        </div>
+      </div>
+
+      <div class="hp-counters stagger">
+        {
+          p.provas.map((s) => (
+            <div class="hp-c">
+              {s.static ? (
+                <div class="hp-n">{s.display}</div>
+              ) : (
+                <div class="hp-n">
+                  <span class="hx-gold-text" data-hx-count>{fmtCount(s.to, s.decimals ?? 0, s.suffix ?? "")}</span>
+                </div>
+              )}
+              <div class="hp-t">{s.label}</div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="hp-shelf reveal">
+        <div class="hp-shelf-lbl" id="hp-pubs">{ui.pubsLabel}</div>
+        <div class="hx-car hp-car" data-hx-car>
+          <div class="hx-track hp-track" data-hx-track tabindex="0" role="region" aria-labelledby="hp-pubs">
+            {
+              p.galeria.map((pub) => (
+                <figure class="hp-pub">
+                  <div class="hp-cover">
+                    <img loading="lazy" src={pub.src} {...imgDims(pub.src)} alt={`Publicação da ProliferArte: ${pub.title}`} draggable="false" />
+                  </div>
+                  <figcaption class="hp-cap"><h3>{pub.title}</h3></figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <div class="hx-car-ui hp-ui" aria-hidden="true">
+            <div class="hx-car-bar"><i data-hx-bar></i></div>
+            <div class="hx-arrows">
+              <button class="hx-arrow" data-hx-prev type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" /></svg></button>
+              <button class="hx-arrow" data-hx-next type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7" /></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hp-fb reveal">
+        <span class="hp-fb-logo-w"><img class="hp-fb-logo" src="/assets/logo/proliferarte.png" alt="ProliferArte" width="220" height="220" loading="lazy" /></span>
+        <div class="hp-fb-text">
+          <h3>{ui.proliferLiveTitle}</h3>
+          <p>{ui.proliferLiveText}</p>
+        </div>
+        <a class="hx-btn hx-btn-gold hp-fb-btn" href={FACEBOOK} target="_blank" rel="noopener">
+          <Icon name="facebook" class="hp-ic" /> {ui.followFacebook}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hp-panel { padding: clamp(80px, 9vw, 140px) 0 clamp(40px, 5vw, 70px); }
+  .hp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 100px); align-items: end; }
+  .hp-h2 { margin-top: 24px; font-size: clamp(34px, 4.6vw, 70px); }
+  .hp-body p { font-size: 16.5px; line-height: 1.75; color: #e3d6ef; margin-top: 14px; }
+  .hp-body p:first-child { margin-top: 0; font-size: 19px; color: #fff; font-weight: 600; line-height: 1.55; }
+
+  .hp-counters { margin-top: clamp(50px, 6vw, 90px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(246, 240, 228, 0.16); border-bottom: 1px solid rgba(246, 240, 228, 0.16); }
+  .hp-c { padding: 34px 28px 30px; border-left: 1px solid rgba(246, 240, 228, 0.12); }
+  .hp-c:nth-child(4) { border-left: 0; padding-left: 0; }
+  .hp-c:nth-child(n + 4) { border-top: 1px solid rgba(246, 240, 228, 0.12); }
+  .hp-c:first-child { border-left: 0; padding-left: 0; }
+  .hp-n { font-weight: 800; font-size: clamp(30px, 5vw, 76px); letter-spacing: -0.05em; line-height: 1; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hp-c:first-child .hp-n { color: var(--hx-gold-hi); }
+  .hp-t { margin-top: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #d4c4e3; line-height: 1.5; }
+
+  .hp-shelf { margin-top: clamp(50px, 6vw, 90px); }
+  .hp-shelf-lbl { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--hx-gold-hi); margin-bottom: 22px; }
+  .hp-track { --car-gap: 18px; }
+  .hp-pub { width: calc((100% - 36px) / 3); min-width: 260px; }
+  .hp-cover {
+    position: relative; aspect-ratio: 1; border-radius: var(--hx-r-md); overflow: hidden; padding: 22px;
+    background: radial-gradient(90% 80% at 50% 20%, #f6efe0, #e3d7c0);
+    display: grid; place-items: center;
+    box-shadow: 0 34px 60px -30px rgba(0, 0, 0, 0.7);
+  }
+  .hp-cover img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(28, 14, 4, 0.35)); transition: transform 0.8s var(--hx-e); user-select: none; }
+  .hp-pub:hover .hp-cover img { transform: translateY(-6px) scale(1.03); }
+  .hp-cap { padding: 16px 4px 0; }
+  .hp-cap h3 { font-weight: 700; font-size: 16px; line-height: 1.35; color: #fff; }
+  .hp-car.is-static .hp-ui { display: none; }
+  .hp-ui { margin-top: 8px; }
+
+  .hp-fb {
+    margin-top: clamp(36px, 4vw, 56px); display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+    padding: 18px 18px 18px 18px; border-radius: 999px;
+    background: rgba(246, 240, 228, 0.07); border: 1px solid rgba(246, 240, 228, 0.16);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .hp-fb-logo-w { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; flex: 0 0 auto; }
+  .hp-fb-logo { width: 48px; height: 48px; object-fit: contain; }
+  .hp-fb-text { flex: 1 1 260px; }
+  .hp-fb-text h3 { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: #fff; }
+  .hp-fb-text p { margin-top: 4px; font-size: 14.5px; color: #e3d6ef; line-height: 1.5; }
+  .hp-fb-btn :global(.hp-ic) { width: 18px; height: 18px; }
+
+  @media (max-width: 860px) { .hp-top { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) {
+    .hp-counters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hp-c { padding: 22px 12px 20px; border-left: 1px solid rgba(246, 240, 228, 0.12) !important; padding-left: 12px !important; border-top: 0; }
+    .hp-c:nth-child(odd) { border-left: 0 !important; padding-left: 0 !important; }
+    .hp-c:nth-child(n + 3) { border-top: 1px solid rgba(246, 240, 228, 0.12); }
+    .hp-n { font-size: clamp(26px, 8.4vw, 36px); }
+    .hp-pub { width: 76vw; min-width: 0; }
+    .hp-fb { border-radius: var(--hx-r-md); padding: 22px; }
+    .hp-fb-btn { width: 100%; }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+// Tese: manifesto em tipografia grande sobre creme, com a palavra final em destaque,
+// texto em coluna editorial e o fechamento num cartão com pico dourado.
+import { getContent } from "../../i18n/utils";
+import { splitLast } from "./util";
+const { thesis } = getContent(Astro.currentLocale);
+const [head, last] = splitLast(thesis.title);
+const [lead, ...rest] = thesis.body;
+---
+
+<section class="ht" id="tese">
+  <svg class="ht-deco" viewBox="0 0 600 520" fill="none" aria-hidden="true">
+    <path d="M300 10 L590 510 L10 510 Z" stroke="var(--hx-gold)" stroke-opacity=".35" />
+    <path d="M300 130 L520 510 L80 510 Z" stroke="var(--hx-gold)" stroke-opacity=".22" />
+    <path d="M300 250 L450 510 L150 510 Z" stroke="var(--hx-gold)" stroke-opacity=".14" />
+    <circle cx="300" cy="10" r="4" fill="var(--hx-gold)" />
+  </svg>
+  <div class="hx-wrap ht-grid">
+    <div class="ht-left reveal">
+      <div class="hx-kick">{thesis.kicker}</div>
+      <blockquote class="ht-q">{head} <span class="hx-em">{last}</span></blockquote>
+    </div>
+    <div class="ht-body reveal">
+      <p class="ht-lead">{lead}</p>
+      {rest.map((p) => <p>{p}</p>)}
+      <p class="ht-close">{thesis.closing}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ht { padding: clamp(96px, 12vw, 180px) 0 clamp(80px, 10vw, 150px); overflow: hidden; }
+  .ht-deco { position: absolute; right: -6%; top: 6%; width: min(48vw, 640px); height: auto; pointer-events: none; }
+  .ht-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 100px); align-items: end; }
+  .ht-q {
+    margin-top: 28px; font-weight: 800; font-size: clamp(40px, 5.6vw, 92px); line-height: 0.98; letter-spacing: -0.05em;
+    color: var(--hx-ink); text-wrap: balance;
+  }
+  .ht-q .hx-em { font-style: normal; position: relative; white-space: nowrap; }
+  .ht-q .hx-em::after { content: ""; position: absolute; left: 0; right: 0.1em; bottom: 0.02em; height: 0.09em; background: linear-gradient(90deg, var(--hx-gold), transparent); }
+  .ht-body p { font-size: 17px; line-height: 1.75; color: var(--hx-soft); margin-top: 18px; max-width: 54ch; }
+  .ht-body .ht-lead { margin-top: 0; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; color: var(--hx-ink); font-weight: 600; letter-spacing: -0.01em; }
+  .ht-body .ht-close {
+    position: relative; margin-top: 32px; padding: 26px 28px 26px 64px;
+    border-radius: var(--hx-r-md); background: var(--hx-paper); box-shadow: var(--hx-shadow);
+    color: var(--hx-ink); font-weight: 700; font-size: 17px; line-height: 1.55;
+  }
+  .ht-body .ht-close::before { content: ""; position: absolute; left: 26px; top: 30px; width: 18px; height: 16px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, var(--hx-gold-hi), var(--hx-gold)); }
+  @media (max-width: 900px) {
+    .ht-grid { grid-template-columns: 1fr; }
+    .ht-deco { width: 80vw; right: -30%; top: 2%; opacity: 0.7; }
+  }
+  @media (max-width: 620px) {
+    .ht-q .hx-em { white-space: normal; }
+    .ht-body .ht-close { padding: 22px 20px 22px 52px; }
+    .ht-body .ht-close::before { left: 20px; top: 27px; }
+  }
+</style>

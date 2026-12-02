@@ -1,23 +1,27 @@
 ---
 // Corpo da home (Nav + seções + Footer). Os componentes leem Astro.currentLocale,
 // então as 3 páginas (/, /es/, /en/) reaproveitam este mesmo conteúdo.
-import Nav from "./Nav.astro";
-import Hero from "./Hero.astro";
-import Tese from "./Tese.astro";
-import Sobre from "./Sobre.astro";
-import Credenciais from "./Credenciais.astro";
-import ArquiteturaAudiencia from "./ArquiteturaAudiencia.astro";
-import LinkedinPosts from "./LinkedinPosts.astro";
-import Cases from "./Cases.astro";
-import ProliferArte from "./ProliferArte.astro";
-import Galeria from "./Galeria.astro";
-import Artigos from "./Artigos.astro";
-import Repertorio from "./Repertorio.astro";
-import LpTeaser from "./LpTeaser.astro";
-import Videos from "./Videos.astro";
-import Depoimentos from "./Depoimentos.astro";
-import Contato from "./Contato.astro";
-import Footer from "./Footer.astro";
+// HOME v4 ("Pico"): seções redesenhadas em src/components/home/*, estilos em
+// src/styles/home.css e interações em src/scripts/home.ts. As páginas internas
+// seguem com Nav/Footer e os componentes antigos, sem alteração visual.
+import "../styles/home.css";
+import HomeNav from "./home/HomeNav.astro";
+import HomeHero from "./home/HomeHero.astro";
+import HomeTese from "./home/HomeTese.astro";
+import HomeSobre from "./home/HomeSobre.astro";
+import HomeCredenciais from "./home/HomeCredenciais.astro";
+import HomeArquitetura from "./home/HomeArquitetura.astro";
+import HomeLinkedin from "./home/HomeLinkedin.astro";
+import HomeCases from "./home/HomeCases.astro";
+import HomeProliferArte from "./home/HomeProliferArte.astro";
+import HomeGaleria from "./home/HomeGaleria.astro";
+import HomeArtigos from "./home/HomeArtigos.astro";
+import HomeRepertorio from "./home/HomeRepertorio.astro";
+import HomeTeaser from "./home/HomeTeaser.astro";
+import HomeVideos from "./home/HomeVideos.astro";
+import HomeDepoimentos from "./home/HomeDepoimentos.astro";
+import HomeContato from "./home/HomeContato.astro";
+import HomeFooter from "./home/HomeFooter.astro";
 import { getContent, localizePath, normalizeLocale } from "../i18n/utils";
 import { t } from "../i18n/ui";
 
@@ -26,39 +30,50 @@ const { talks, mentorship } = getContent(locale);
 const ui = t(locale);
 ---
 
-<Nav />
-<main id="top">
+<HomeNav />
+<main id="top" class="hx">
   <!-- Arco emocional: reconhecimento, tensão, autoridade, prova,
-       profundidade, aplicação, conversão. -->
-  <Hero />
-  <Tese />
-  <Sobre />
-  <Credenciais />
-  <ArquiteturaAudiencia />
-  <LinkedinPosts />
-  <Cases />
-  <ProliferArte />
-  <Galeria />
-  <Artigos />
-  <Repertorio />
-  <LpTeaser
-    id="mentoria"
-    kicker={ui.kickerMentoria}
-    title={mentorship.title}
-    text={mentorship.subtitle}
-    href={localizePath("/mentoria", locale)}
-    label={ui.lpSeeMentoria}
-  />
-  <LpTeaser
-    id="palestras"
-    kicker={ui.kickerPalestras}
-    title={talks.title}
-    text={talks.subtitle}
-    href={localizePath("/palestras", locale)}
-    label={ui.lpSeeTalks}
-  />
-  <Videos />
-  <Depoimentos />
-  <Contato />
+       profundidade, aplicação, conversão. O wrapper .hx-flow evita que regras
+       antigas do tipo "main > section" alcancem as seções novas. -->
+  <div class="hx-flow">
+    <HomeHero />
+    <HomeTese />
+    <HomeSobre />
+    <HomeCredenciais />
+    <HomeArquitetura />
+    <HomeLinkedin />
+    <HomeCases />
+    <HomeProliferArte />
+    <HomeGaleria />
+    <HomeArtigos />
+    <HomeRepertorio />
+    <div class="hx-duo">
+      <HomeTeaser
+        id="mentoria"
+        variant="map"
+        kicker={ui.kickerMentoria}
+        title={mentorship.title}
+        text={mentorship.subtitle}
+        href={localizePath("/mentoria", locale)}
+        label={ui.lpSeeMentoria}
+      />
+      <HomeTeaser
+        id="palestras"
+        variant="night"
+        kicker={ui.kickerPalestras}
+        title={talks.title}
+        text={talks.subtitle}
+        href={localizePath("/palestras", locale)}
+        label={ui.lpSeeTalks}
+      />
+    </div>
+    <HomeVideos />
+    <HomeDepoimentos />
+    <HomeContato />
+  </div>
 </main>
-<Footer />
+<HomeFooter />
+
+<script>
+  import "../scripts/home.ts";
+</script>

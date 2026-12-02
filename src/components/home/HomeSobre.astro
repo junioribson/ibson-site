@@ -1,0 +1,117 @@
+---
+// Sobre v4: retrato em moldura de PICO (topo triangular), contorno dourado deslocado
+// e brilho; texto em coluna editorial; microprovas num bento de cartões.
+import { getContent, localizePath, normalizeLocale } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+import { splitLast } from "./util";
+const locale = normalizeLocale(Astro.currentLocale);
+const { about } = getContent(locale);
+const ui = t(locale);
+const aboutMoreHref = localizePath("/ibson-junior", locale);
+const ALT = {
+  pt: { dark: "Ibson Junior sentado em poltrona de couro, terno escuro, retrato editorial em estúdio", light: "Ibson Junior sorrindo, retrato de busto em fundo claro" },
+  es: { dark: "Ibson Junior sentado en un sillón de cuero, traje oscuro, retrato editorial de estudio", light: "Ibson Junior sonriendo, retrato de busto sobre fondo claro" },
+  en: { dark: "Ibson Junior seated in a leather armchair, dark suit, editorial studio portrait", light: "Ibson Junior smiling, head and shoulders portrait on light background" },
+}[locale];
+const [head, last] = splitLast(about.title);
+---
+
+<section class="hs" id="sobre">
+  <div class="hx-wrap">
+    <div class="hs-grid">
+      <div class="hs-photo reveal">
+        <div class="hs-outline" aria-hidden="true"></div>
+        <div class="hs-frame">
+          <picture style="display:contents">
+            <source srcset="/assets/retratos/ibson-poltrona.avif" type="image/avif" />
+            <img class="hs-p-dark" src="/assets/retratos/ibson-poltrona.webp" alt={ALT.dark} width="1086" height="1448" loading="lazy" style="object-position:50% 32%" />
+          </picture>
+          <picture style="display:contents">
+            <source srcset="/assets/retratos/ibson-colete.avif" type="image/avif" />
+            <img class="hs-p-light" src="/assets/retratos/ibson-colete.webp" alt={ALT.light} width="1024" height="1536" loading="lazy" style="object-position:50% 12%" />
+          </picture>
+          <span class="hs-shade" aria-hidden="true"></span>
+        </div>
+        <span class="hs-dot" aria-hidden="true"></span>
+      </div>
+      <div class="hs-text reveal">
+        <div class="hx-kick">{ui.kickerSobre}</div>
+        <h2 class="hx-h2 hs-h2">{head} <span class="hx-em">{last}</span></h2>
+        <p class="hs-sub">{about.subtitle}</p>
+        <div class="hs-body">
+          {about.body.map((p) => <p set:html={p} />)}
+        </div>
+        <a class="hx-link hs-more" href={aboutMoreHref}>{ui.aboutMore} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="hs-proofs stagger">
+      {
+        about.microprovas.map((m) => (
+          <div class="hs-pr">
+            <i class="hs-pr-tri" aria-hidden="true"></i>
+            <span class="hs-k">{m.k}</span>
+            <span class="hs-v" set:html={m.v} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .hs { padding: clamp(40px, 6vw, 80px) 0 clamp(90px, 11vw, 160px); }
+  .hs-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
+  .hs-photo { position: sticky; top: 110px; padding: 0 24px 24px 0; }
+  .hs-frame {
+    position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 0 0 var(--hx-r-md) var(--hx-r-md);
+    clip-path: polygon(0 16%, 50% 0, 100% 16%, 100% 100%, 0 100%);
+    background: #2a1709;
+    box-shadow: var(--hx-shadow);
+  }
+  .hs-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--hx-e); }
+  .hs-photo:hover .hs-frame img { transform: scale(1.04); }
+  .hs-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(60, 9, 108, 0.18), transparent 35%, transparent 70%, rgba(28, 14, 4, 0.35)); mix-blend-mode: multiply; pointer-events: none; }
+  .hs-outline {
+    position: absolute; inset: 24px 0 0 24px; pointer-events: none;
+    clip-path: polygon(0 16%, 50% 0, 100% 16%, 100% 100%, 0 100%);
+    background: linear-gradient(160deg, var(--hx-gold-hi), var(--hx-gold) 40%, rgba(176, 146, 94, 0.2));
+  }
+  .hs-outline::after { content: ""; position: absolute; inset: 1.5px; clip-path: inherit; background: var(--hx-bg); }
+  .hs-dot { position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -18px; border-radius: 50%; background: var(--hx-gold-hi); box-shadow: 0 0 0 6px rgba(217, 188, 133, 0.2), 0 0 24px 6px rgba(217, 188, 133, 0.55); }
+  .hs-p-light { display: block; }
+  .hs-p-dark { display: none; }
+  :root:not([data-theme="light"]) .hs-p-light { display: none; }
+  :root:not([data-theme="light"]) .hs-p-dark { display: block; }
+
+  .hs-h2 { margin-top: 26px; font-size: clamp(34px, 4.4vw, 66px); }
+  .hs-sub { margin-top: 20px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--hx-ink); font-weight: 600; font-style: italic; max-width: 46ch; }
+  .hs-body { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--hx-line); }
+  .hs-body :global(p) { font-size: 16.5px; line-height: 1.75; color: var(--hx-soft); margin-top: 16px; max-width: 64ch; }
+  .hs-body :global(p:first-child) { margin-top: 0; }
+  .hs-body :global(b), .hs-body :global(strong) { color: var(--hx-ink); }
+  .hs-body :global(a) { color: var(--hx-accent); font-weight: 700; text-decoration: underline; text-decoration-color: var(--hx-gold); text-underline-offset: 3px; }
+  .hs-more { margin-top: 30px; }
+
+  .hs-proofs { margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .hs-pr {
+    position: relative; padding: 24px 22px 22px; border-radius: var(--hx-r-sm);
+    background: var(--hx-paper); border: 1px solid var(--hx-line-2); box-shadow: var(--hx-shadow);
+    display: flex; flex-direction: column; gap: 8px; min-height: 130px;
+    transition: transform 0.4s var(--hx-e), border-color 0.3s;
+  }
+  .hs-pr:hover { transform: translateY(-4px); border-color: var(--hx-gold); }
+  .hs-pr-tri { width: 14px; height: 12px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, var(--hx-gold-hi), var(--hx-gold)); margin-bottom: 6px; }
+  .hs-k { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hx-accent); }
+  .hs-v { font-size: 15px; line-height: 1.45; color: var(--hx-ink); font-weight: 600; }
+  .hs-pr:nth-child(7) { grid-column: span 2; }
+
+  @media (max-width: 1024px) { .hs-proofs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .hs-grid { grid-template-columns: 1fr; }
+    .hs-photo { position: relative; top: 0; max-width: 460px; }
+  }
+  @media (max-width: 480px) {
+    .hs-proofs { grid-template-columns: 1fr; }
+    .hs-pr:nth-child(7) { grid-column: auto; }
+  }
+</style>

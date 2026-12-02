@@ -1,0 +1,80 @@
+---
+// Credenciais v4: linha de operações como "logos" tipográficos em cartões altos,
+// com pico dourado, seta em círculo e brilho no hover.
+import { t } from "../../i18n/ui";
+import { normalizeLocale } from "../../i18n/utils";
+const ui = t(normalizeLocale(Astro.currentLocale));
+---
+
+<section class="hc" id="credenciais">
+  <div class="hx-peak" aria-hidden="true"><i></i></div>
+  <div class="hx-wrap hc-in">
+    <div class="hc-head">
+      <div class="reveal">
+        <div class="hx-kick">{ui.credKicker}</div>
+        <h2 class="hx-h2 hc-title">{ui.credTitle}</h2>
+      </div>
+      <p class="hc-note reveal">{ui.credNote}</p>
+    </div>
+
+    <div class="hc-row stagger">
+      {
+        ui.credItems.map((c, i) =>
+          c.href ? (
+            <a class="hc-item is-link" href={c.href} target="_blank" rel="noopener">
+              <span class="hc-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span class="hc-name">{c.name} <span class="hc-arrow" aria-hidden="true">↗</span></span>
+              <span class="hc-role">{c.role}</span>
+            </a>
+          ) : (
+            <div class="hc-item">
+              <span class="hc-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span class="hc-name">{c.name}</span>
+              <span class="hc-role">{c.role}</span>
+            </div>
+          )
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .hc { padding: 0 0 clamp(90px, 11vw, 150px); }
+  .hc-in { padding-top: clamp(80px, 9vw, 130px); }
+  .hc-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: clamp(36px, 4vw, 56px); }
+  .hc-title { margin-top: 22px; font-size: clamp(32px, 4.2vw, 62px); }
+  .hc-note { font-size: 16.5px; line-height: 1.65; color: var(--hx-soft); max-width: 44ch; justify-self: end; }
+  .hc-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .hc-item {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; flex-direction: column; gap: 10px; min-height: 220px; padding: 26px 22px 24px;
+    border-radius: var(--hx-r-md); background: var(--hx-paper); border: 1px solid var(--hx-line-2); box-shadow: var(--hx-shadow);
+    transition: transform 0.45s var(--hx-e), box-shadow 0.45s, color 0.3s;
+  }
+  .hc-item::before {
+    content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 100%;
+    background: linear-gradient(160deg, #2a1709, #140a04 60%), radial-gradient(80% 60% at 100% 0%, rgba(90, 26, 150, 0.6), transparent);
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+    transition: clip-path 0.6s var(--hx-e);
+  }
+  .hc-item::after { content: ""; position: absolute; right: -30px; bottom: -30px; width: 120px; height: 104px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(217, 188, 133, 0.35), rgba(217, 188, 133, 0)); z-index: -1; transition: transform 0.6s var(--hx-e); }
+  .hc-item.is-link:hover { transform: translateY(-6px); color: var(--hx-d-ink); }
+  .hc-item.is-link:hover::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .hc-item.is-link:hover::after { transform: translate(-20px, -20px) scale(1.4); }
+  .hc-n { font-family: var(--font-mono); font-size: 11px; color: var(--hx-gold); letter-spacing: 0.1em; }
+  .hc-name { margin-top: auto; font-weight: 800; font-size: clamp(19px, 1.6vw, 24px); letter-spacing: -0.03em; line-height: 1.1; color: var(--hx-ink); display: flex; justify-content: space-between; gap: 10px; transition: color 0.3s; }
+  .hc-arrow { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--hx-line); font-size: 14px; transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--hx-e); }
+  .hc-role { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5; color: var(--hx-dim); transition: color 0.3s; }
+  .hc-item.is-link:hover .hc-name { color: var(--hx-d-ink); }
+  .hc-item.is-link:hover .hc-role { color: var(--hx-d-soft); }
+  .hc-item.is-link:hover .hc-arrow { background: var(--hx-gold-hi); color: #1C0E04; border-color: var(--hx-gold-hi); transform: rotate(45deg); }
+  @media (max-width: 1100px) { .hc-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .hc-head { grid-template-columns: 1fr; gap: 18px; }
+    .hc-note { justify-self: start; }
+    .hc-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .hc-item { min-height: 168px; padding: 20px 16px 18px; }
+    .hc-item:last-child:nth-child(odd) { grid-column: span 2; }
+  }
+</style>

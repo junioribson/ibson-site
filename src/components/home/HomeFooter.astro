@@ -1,0 +1,104 @@
+---
+// Rodapé v4 da home: continua o painel do Contato (marrom quase preto), CTA em
+// tipografia grande, colunas finas e a assinatura gigante "IBSON JUNIOR" em
+// contorno dourado (decorativa, aria-hidden). Páginas internas usam o Footer.
+import Logo from "../Logo.astro";
+import Icon from "../Icon.astro";
+import { getContent, localizePath, normalizeLocale } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+const locale = normalizeLocale(Astro.currentLocale);
+const { footer, nav } = getContent(locale);
+const ui = t(locale);
+const contato = localizePath("/#contato", locale);
+const EMAIL = "contato@ibsonjunior.com.br";
+---
+
+<footer class="hfoot">
+  <div class="hfoot-panel">
+    <div class="hfoot-wrap">
+      <div class="hfoot-cta">
+        <h2 class="hfoot-cta-t">{ui.footerCtaTitle}</h2>
+        <a class="hfoot-cta-btn" href={contato}><span>{ui.footerCtaBtn}</span><span class="hfoot-cta-ar" aria-hidden="true">→</span></a>
+      </div>
+      <div class="hfoot-top">
+        <div class="hfoot-brand">
+          <Logo class="hfoot-logo" surface="dark" />
+          <b>{footer.name.toUpperCase()}</b><span class="hfoot-s">{footer.line}</span>
+          <p>{footer.complement}</p>
+          <a class="hfoot-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </div>
+        <div class="hfoot-col">
+          <h3 class="hfoot-h">{ui.footerNavigate}</h3>
+          <div class="hfoot-links">
+            {nav.links.map((l) => <a href={localizePath(l.href, locale)}>{l.label}</a>)}
+            <a href={localizePath("/ibson-junior", locale)}>{ui.footerAbout}</a>
+            <a href={localizePath("/imprensa", locale)}>{ui.footerPress}</a>
+          </div>
+        </div>
+        <div class="hfoot-col">
+          <h3 class="hfoot-h">{ui.footerConnect}</h3>
+          <div class="hfoot-social">
+            <a href="https://www.linkedin.com/in/ibson-junior/" target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" size={18} class="hfoot-ic" /></a>
+            <a href="https://x.com/IbsonJunior" target="_blank" rel="noopener" aria-label="X (@IbsonJunior)"><Icon name="x" size={18} class="hfoot-ic" /></a>
+            <a href="https://www.instagram.com/ibsonjunior.com.br/" target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" size={18} class="hfoot-ic" /></a>
+          </div>
+          <a class="hfoot-l" href={`mailto:${EMAIL}`}>{ui.footerEmail}</a>
+          <a class="hfoot-l" href={contato}>{ui.footerInviteTalk}</a>
+          <a class="hfoot-l" href={contato}>{ui.footerTalkMentoring}</a>
+        </div>
+      </div>
+      <div class="hfoot-mark" aria-hidden="true">{footer.name.toUpperCase()}</div>
+      <div class="hfoot-base">
+        <span>{ui.footerRights}</span>
+        <a class="hfoot-priv" href={localizePath("/politica-de-privacidade", locale)}>{ui.privacyPolicy}</a>
+        <span>{ui.footerTagline}</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .hfoot { background: var(--hx-bg); color: var(--hx-d-soft); padding: 0 var(--hx-inset) var(--hx-inset); }
+  .hfoot-panel {
+    position: relative; overflow: hidden; border-radius: 0 0 var(--hx-r) var(--hx-r);
+    background: linear-gradient(180deg, #0d0603, #080402);
+    border-top: 1px solid rgba(217, 188, 133, 0.18);
+    padding: clamp(60px, 7vw, 100px) 0 28px;
+  }
+  .hfoot-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
+  .hfoot-cta { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; padding-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--hx-d-line); }
+  .hfoot-cta-t { font-weight: 800; font-size: clamp(30px, 4vw, 60px); line-height: 1.02; letter-spacing: -0.045em; color: var(--hx-d-ink); max-width: 20ch; }
+  .hfoot-cta-btn { display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 12px 0 30px; border-radius: 999px; font-weight: 800; font-size: 16px; color: #1C0E04; background: linear-gradient(120deg, #f2dcb0, #D9BC85 45%, #B0925E); box-shadow: 0 18px 40px -16px rgba(217, 188, 133, 0.7); transition: transform 0.35s var(--hx-e); }
+  .hfoot-cta-btn:hover { transform: translateY(-2px); }
+  .hfoot-cta-ar { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #1C0E04; color: var(--hx-gold-hi); transition: transform 0.4s var(--hx-e); }
+  .hfoot-cta-btn:hover .hfoot-cta-ar { transform: rotate(-45deg); }
+  .hfoot-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(30px, 5vw, 80px); padding: clamp(44px, 5vw, 70px) 0 20px; }
+  .hfoot-brand :global(.hfoot-logo) { width: 46px; height: 46px; object-fit: contain; margin-bottom: 18px; }
+  .hfoot-brand b { display: block; font-weight: 800; font-size: 16px; letter-spacing: 0.08em; color: var(--hx-d-ink); }
+  .hfoot-s { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hx-gold-hi); line-height: 1.6; }
+  .hfoot-brand p { margin-top: 16px; font-size: 15px; line-height: 1.6; color: var(--hx-d-soft); max-width: 40ch; }
+  .hfoot-mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 700; color: var(--hx-d-ink); border-bottom: 1px solid var(--hx-gold); }
+  .hfoot-h { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--hx-d-dim); margin-bottom: 14px; }
+  .hfoot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .hfoot-links a, .hfoot-l { display: flex; align-items: center; min-height: 40px; font-size: 15px; color: var(--hx-d-soft); transition: color 0.25s; }
+  .hfoot-links a:hover, .hfoot-l:hover, .hfoot-mail:hover { color: var(--hx-gold-hi); }
+  .hfoot-social { display: flex; gap: 8px; margin-bottom: 8px; }
+  .hfoot-social a { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hx-d-line); color: var(--hx-d-ink); transition: background 0.25s, color 0.25s; }
+  .hfoot-social a:hover { background: var(--hx-gold-hi); color: #1C0E04; }
+  .hfoot-mark {
+    margin-top: clamp(20px, 3vw, 40px); font-weight: 800; font-size: clamp(40px, 11.2vw, 196px); line-height: 0.8; letter-spacing: -0.06em; white-space: nowrap; text-align: center;
+    color: transparent; -webkit-text-stroke: 1px rgba(217, 188, 133, 0.42);
+    background: linear-gradient(180deg, rgba(217, 188, 133, 0.16), transparent 80%); -webkit-background-clip: text; background-clip: text;
+    user-select: none; overflow: hidden;
+  }
+  .hfoot-base { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hx-d-line); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hx-d-dim); }
+  .hfoot-priv { display: inline-flex; align-items: center; min-height: 44px; }
+  .hfoot-priv:hover { color: var(--hx-gold-hi); }
+  @media (max-width: 900px) { .hfoot-top { grid-template-columns: 1fr 1fr; } .hfoot-brand { grid-column: 1 / -1; } }
+  @media (max-width: 560px) {
+    .hfoot-wrap { padding: 0 20px; }
+    .hfoot-top { grid-template-columns: 1fr; }
+    .hfoot-cta-btn { width: 100%; justify-content: space-between; }
+    .hfoot-base { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+</style>

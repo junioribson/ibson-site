@@ -1,0 +1,108 @@
+---
+// Depoimentos v4: duas faixas em marquee lento, em sentidos opostos, com cartões
+// de citação. A cópia que fecha o laço do marquee é aria-hidden (decorativa).
+// Pausa no hover/foco; sob prefers-reduced-motion a faixa para e vira rolagem.
+import { testimonials, LINKEDIN_PROFILE } from "../../data/testimonials";
+import { t } from "../../i18n/ui";
+import { normalizeLocale } from "../../i18n/utils";
+import Icon from "../Icon.astro";
+import { splitLast } from "./util";
+const ui = t(normalizeLocale(Astro.currentLocale));
+const half = Math.ceil(testimonials.length / 2);
+const rows = [testimonials.slice(0, half), testimonials.slice(half)];
+const [head, last] = splitLast(ui.depoTitle);
+---
+
+<section class="hd" id="depoimentos">
+  <div class="hx-wrap hd-head">
+    <div class="reveal">
+      <div class="hx-kick">{ui.kickerDepoimentos}</div>
+      <h2 class="hx-h2 hd-h2">{head} <span class="hx-em">{last}</span></h2>
+    </div>
+    <p class="hd-note reveal"><Icon name="linkedin" class="hd-li" /> {ui.depoNote}</p>
+  </div>
+
+  <div class="hd-rows">
+    {
+      rows.map((row, r) => (
+        <div class:list={["hd-row", { "is-rev": r === 1 }]} tabindex="0">
+          <div class="hd-track">
+            {[false, true].map((dup) => (
+              <div class="hd-set" aria-hidden={dup ? "true" : undefined}>
+                {row.map((d) => (
+                  <figure class="hd-card">
+                    <div class="hd-top">
+                      <span class:list={["hd-tag", d.kind === "rec" ? "is-rec" : "is-comment"]}>
+                        {d.kind === "rec" ? ui.depoRec : ui.depoComment}
+                      </span>
+                      <span class="hd-via"><Icon name="linkedin" class="hd-li" /> LinkedIn</span>
+                    </div>
+                    <blockquote>{d.quote}</blockquote>
+                    <figcaption>
+                      <span class="hd-name">{d.name}</span>
+                      <span class="hd-role">{d.headline}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="hx-wrap">
+    <a class="hx-btn hx-btn-ink hd-all reveal" href={LINKEDIN_PROFILE} target="_blank" rel="noopener">
+      {ui.depoCta} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hd { padding: clamp(90px, 11vw, 150px) 0 clamp(90px, 11vw, 150px); overflow: hidden; }
+  .hd-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+  .hd-h2 { margin-top: 22px; }
+  .hd-note { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.6; color: var(--hx-soft); max-width: 46ch; justify-self: end; }
+  .hd-note :global(.hd-li) { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 3px; color: var(--hx-accent); }
+  .hd-rows { margin-top: clamp(40px, 5vw, 70px); display: flex; flex-direction: column; gap: 18px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .hd-row { overflow: hidden; outline-offset: -2px; }
+  .hd-row:focus-visible { outline: 2px solid var(--hx-gold); }
+  .hd-track { display: flex; width: max-content; animation: hd-marq 90s linear infinite; }
+  .hd-row.is-rev .hd-track { animation-direction: reverse; animation-duration: 100s; }
+  .hd-row:hover .hd-track, .hd-row:focus-within .hd-track { animation-play-state: paused; }
+  .hd-set { display: flex; gap: 18px; padding-right: 18px; align-items: stretch; }
+  @keyframes hd-marq { to { transform: translateX(-50%); } }
+  .hd-card {
+    width: clamp(300px, 30vw, 420px); margin: 0; display: flex; flex-direction: column; gap: 16px;
+    padding: 26px 26px 24px; border-radius: var(--hx-r-md);
+    background: var(--hx-paper); border: 1px solid var(--hx-line-2); box-shadow: var(--hx-shadow);
+    position: relative; overflow: hidden;
+  }
+  .hd-card::before { content: "\201C"; position: absolute; right: 18px; top: -18px; font-size: 120px; font-weight: 800; line-height: 1; color: var(--hx-gold); opacity: 0.22; pointer-events: none; }
+  .hd-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .hd-tag { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hd-tag.is-rec { background: var(--hx-brown); color: var(--hx-gold-hi); }
+  .hd-tag.is-comment { border: 1px solid var(--hx-line); color: var(--hx-soft); }
+  :root:not([data-theme="light"]) .hd-tag.is-rec { background: var(--hx-gold-hi); color: #1C0E04; }
+  .hd-via { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--hx-dim); }
+  .hd-via :global(.hd-li) { width: 14px; height: 14px; }
+  .hd-card blockquote { font-size: 15.5px; line-height: 1.6; color: var(--hx-ink); flex: 1; }
+  .hd-card figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid var(--hx-line); }
+  .hd-name { font-weight: 800; font-size: 15px; color: var(--hx-ink); }
+  .hd-role { font-family: var(--font-mono); font-size: 10.5px; line-height: 1.5; color: var(--hx-dim); }
+  .hd-all { margin-top: clamp(36px, 4vw, 56px); }
+  @media (max-width: 760px) {
+    .hd-head { grid-template-columns: 1fr; gap: 16px; }
+    .hd-note { justify-self: start; }
+    .hd-card { width: 82vw; padding: 22px 20px; }
+    .hd-all { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hd-rows { -webkit-mask-image: none; mask-image: none; }
+    .hd-row { overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad); }
+    .hd-track { animation: none; }
+    .hd-set[aria-hidden="true"] { display: none; }
+    .hd-card { scroll-snap-align: start; }
+  }
+</style>

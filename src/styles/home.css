@@ -1,0 +1,214 @@
+/* ==========================================================================
+   HOME v4 ("Pico"): sistema visual próprio da home (/, /es/, /en/).
+   Tudo vive sob .hx (main da home), .hnav e .hfoot, então as páginas internas
+   não são afetadas. Assinatura: geometria triangular (pico da logomarca),
+   painéis escuros marrom/roxo com cantos amplos, dourado como brilho.
+
+   Paleta:
+   - Marrom tinta #1C0E04 vira a base dos painéis escuros (no lugar do roxo).
+   - Roxo #3C096C entra como luz e profundidade (glows, gradientes, acento no claro).
+   - Creme #EBE3D1 e branco quente nas superfícies claras.
+   - Dourado #B0925E em hairlines, brilhos e números (versão clara #D9BC85 no escuro).
+   ========================================================================== */
+.hx, .hnav, .hmenu, .hfoot {
+  --hx-purple: #3C096C;
+  --hx-purple-hi: #5a1a96;
+  --hx-brown: #1C0E04;
+  --hx-brown-2: #2a1709;
+  --hx-gold: #B0925E;
+  --hx-gold-hi: #D9BC85;
+  --hx-gold-lo: #8a6d3e;
+  --hx-cream: #EBE3D1;
+  --hx-white: #FBF8F2;
+
+  /* Superfícies que mudam com o tema (claro é o padrão do site) */
+  --hx-bg: #EFE9DC;
+  --hx-paper: #FBF8F2;
+  --hx-ink: #1C0E04;
+  --hx-soft: #5b4936;
+  --hx-dim: #7a6650;
+  --hx-line: rgba(28, 14, 4, 0.12);
+  --hx-line-2: rgba(28, 14, 4, 0.07);
+  --hx-accent: #3C096C;
+  --hx-shadow: 0 30px 60px -34px rgba(28, 14, 4, 0.35), 0 2px 6px -2px rgba(28, 14, 4, 0.08);
+
+  /* Painéis escuros (iguais nos dois temas) */
+  --hx-d-ink: #F6F0E4;
+  --hx-d-soft: #cdbfab;
+  --hx-d-dim: #a8977f;
+  --hx-d-line: rgba(246, 240, 228, 0.12);
+
+  --hx-r: 40px;
+  --hx-r-md: 26px;
+  --hx-r-sm: 18px;
+  --hx-inset: 14px;
+  --hx-e: cubic-bezier(0.19, 1, 0.22, 1);
+}
+:root:not([data-theme="light"]) :is(.hx, .hnav, .hmenu, .hfoot) {
+  --hx-bg: #0f0804;
+  --hx-paper: #1a100a;
+  --hx-ink: #F3ECDF;
+  --hx-soft: #c6b8a5;
+  --hx-dim: #a6957f;
+  --hx-line: rgba(246, 240, 228, 0.11);
+  --hx-line-2: rgba(246, 240, 228, 0.06);
+  --hx-accent: #D9BC85;
+  --hx-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+@media (max-width: 760px) {
+  .hx, .hnav, .hmenu, .hfoot { --hx-r: 26px; --hx-r-md: 20px; --hx-inset: 8px; }
+}
+
+.hx { background: var(--hx-bg); color: var(--hx-ink); overflow-x: clip; }
+.hx-flow > section { position: relative; }
+.hx { --hx-g: var(--gut); --pad: max(var(--hx-g), calc((100vw - var(--maxw)) / 2 + var(--hx-g))); }
+@media (max-width: 620px) { .hx { --hx-g: 20px; } }
+.hx-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--hx-g); position: relative; }
+
+/* Painel escuro com cantos amplos (Vellonor/Evenwicht), base marrom e luz roxa */
+.hx-panel {
+  position: relative;
+  margin: 0 var(--hx-inset);
+  border-radius: var(--hx-r);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--hx-d-ink);
+  background:
+    radial-gradient(70% 60% at 88% 0%, rgba(90, 26, 150, 0.55), transparent 62%),
+    radial-gradient(60% 50% at 0% 100%, rgba(60, 9, 108, 0.45), transparent 60%),
+    linear-gradient(160deg, #22110a 0%, #140a04 55%, #0d0603 100%);
+}
+.hx-panel::after {
+  /* grão fino só nos painéis escuros */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hx-panel-purple {
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgba(217, 188, 133, 0.16), transparent 60%),
+    radial-gradient(80% 80% at 0% 100%, rgba(28, 14, 4, 0.9), transparent 70%),
+    linear-gradient(150deg, #4a0f80 0%, #3C096C 38%, #22053d 100%);
+}
+
+/* Grade triangular de fundo (assinatura). Usar como camada decorativa. */
+.hx-trigrid {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(60deg, transparent calc(50% - 0.5px), var(--tg, rgba(217, 188, 133, 0.10)) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(-60deg, transparent calc(50% - 0.5px), var(--tg, rgba(217, 188, 133, 0.10)) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(0deg, transparent calc(50% - 0.5px), var(--tg, rgba(217, 188, 133, 0.10)) 50%, transparent calc(50% + 0.5px));
+  background-size: 80px 138.56px;
+  -webkit-mask-image: radial-gradient(70% 70% at var(--tgx, 80%) var(--tgy, 20%), #000 0%, transparent 75%);
+  mask-image: radial-gradient(70% 70% at var(--tgx, 80%) var(--tgy, 20%), #000 0%, transparent 75%);
+}
+
+/* Rótulo em pílula com triângulo dourado */
+.hx-kick {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 15px 8px 12px; border-radius: 999px;
+  border: 1px solid var(--hx-line);
+  background: color-mix(in srgb, var(--hx-paper) 70%, transparent);
+  font-family: var(--font-mono); font-size: 11.5px; line-height: 1.3; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--hx-soft);
+}
+.hx-kick::before {
+  content: ""; width: 9px; height: 8px; flex: 0 0 auto;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, var(--hx-gold-hi), var(--hx-gold));
+}
+.hx-on-dark .hx-kick, .hx-panel .hx-kick { border-color: var(--hx-d-line); background: rgba(246, 240, 228, 0.05); color: var(--hx-d-soft); }
+
+/* Títulos com peso e palavra em destaque */
+.hx-h2 {
+  font-weight: 800; font-size: clamp(34px, 5.2vw, 78px); line-height: 1.0; letter-spacing: -0.045em;
+  color: var(--hx-ink); text-wrap: balance;
+}
+.hx-panel .hx-h2 { color: var(--hx-d-ink); }
+.hx-em { color: var(--hx-accent); }
+.hx-panel .hx-em, .hx-gold-text {
+  background: linear-gradient(100deg, #f3dcae 0%, #D9BC85 30%, #B0925E 55%, #f0d39c 80%, #D9BC85 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--hx-gold-hi);
+  animation: hx-shine 6s linear infinite;
+}
+@keyframes hx-shine { to { background-position: -220% 0; } }
+
+/* Divisor em pico: hairline com um triângulo no centro */
+.hx-peak { display: flex; align-items: center; gap: 0; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); height: 1px; }
+.hx-peak::before, .hx-peak::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--hx-gold) 50%, var(--hx-gold)); opacity: 0.55; }
+.hx-peak::after { background: linear-gradient(90deg, var(--hx-gold), var(--hx-gold) 50%, transparent); }
+.hx-peak i { width: 22px; height: 14px; margin: 0 10px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, var(--hx-gold-hi), var(--hx-gold)); transform: translateY(-6px); }
+
+/* Botões em pílula */
+.hx-btn {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 28px; border-radius: 999px;
+  font-weight: 700; font-size: 15px; letter-spacing: -0.01em; line-height: 1.2; text-align: center;
+  transition: transform 0.35s var(--hx-e), box-shadow 0.35s, background 0.3s, color 0.3s, border-color 0.3s;
+}
+.hx-btn:hover { transform: translateY(-2px); }
+.hx-btn-gold { color: #1C0E04; background: linear-gradient(120deg, #f2dcb0 0%, #D9BC85 40%, #B0925E 100%); box-shadow: 0 14px 34px -14px rgba(217, 188, 133, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+.hx-btn-gold:hover { box-shadow: 0 22px 44px -16px rgba(217, 188, 133, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+.hx-btn-ink { color: var(--hx-white); background: var(--hx-brown); box-shadow: 0 14px 30px -16px rgba(28, 14, 4, 0.6); }
+.hx-btn-ink:hover { background: var(--hx-purple); }
+:root:not([data-theme="light"]) .hx-btn-ink { color: #1C0E04; background: var(--hx-gold-hi); }
+.hx-btn-line { border: 1.5px solid var(--hx-line); color: var(--hx-ink); background: transparent; }
+.hx-btn-line:hover { border-color: var(--hx-ink); }
+.hx-panel .hx-btn-line, .hx-on-dark .hx-btn-line { border-color: rgba(246, 240, 228, 0.28); color: var(--hx-d-ink); }
+.hx-panel .hx-btn-line:hover, .hx-on-dark .hx-btn-line:hover { border-color: var(--hx-gold-hi); background: rgba(246, 240, 228, 0.06); }
+.hx-btn::after {
+  content: ""; position: absolute; top: 0; left: -130%; width: 50%; height: 100%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent); transform: skewX(-18deg);
+}
+.hx-btn:hover::after { animation: btn-sheen 0.9s ease; }
+
+/* Link de texto com seta */
+.hx-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 15px; color: var(--hx-ink); border-bottom: 1.5px solid var(--hx-gold); line-height: 1.2; }
+.hx-link:hover { color: var(--hx-accent); }
+.hx-panel .hx-link, .hx-on-dark .hx-link { color: var(--hx-d-ink); }
+
+/* ==========================================================================
+   Carrossel (scroll-snap nativo + setas + arrasto + teclado). Script em home.ts.
+   ========================================================================== */
+.hx-car { position: relative; }
+.hx-track {
+  display: flex; gap: var(--car-gap, 20px);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--car-pad, 0px);
+  padding: 6px var(--car-pad, 0px) 26px;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.hx-track::-webkit-scrollbar { display: none; }
+.hx-track > * { scroll-snap-align: start; flex: 0 0 auto; }
+.hx-track.is-drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.hx-track.is-drag * { pointer-events: none; }
+.hx-track:focus-visible { outline: 2px solid var(--hx-gold); outline-offset: 4px; border-radius: 12px; }
+.hx-car-ui { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+.hx-car-bar { flex: 1; height: 2px; background: var(--hx-line); border-radius: 2px; overflow: hidden; }
+.hx-car-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--hx-gold), var(--hx-accent)); transform-origin: 0 50%; transform: scaleX(0.2); transition: transform 0.25s ease-out; }
+.hx-panel .hx-car-bar, .hx-on-dark .hx-car-bar { background: var(--hx-d-line); }
+.hx-panel .hx-car-bar i, .hx-on-dark .hx-car-bar i { background: linear-gradient(90deg, var(--hx-gold), var(--hx-gold-hi)); }
+.hx-arrows { display: flex; gap: 10px; }
+.hx-arrow {
+  width: 52px; height: 52px; border-radius: 50%; display: inline-grid; place-items: center;
+  border: 1.5px solid var(--hx-line); background: var(--hx-paper); color: var(--hx-ink);
+  font-size: 22px; line-height: 1; cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--hx-e), opacity 0.3s;
+}
+.hx-arrow:hover { background: var(--hx-ink); color: var(--hx-paper); border-color: var(--hx-ink); transform: translateY(-2px); }
+.hx-arrow.is-off { opacity: 0.35; pointer-events: none; }
+.hx-arrow svg { width: 18px; height: 18px; }
+.hx-panel .hx-arrow, .hx-on-dark .hx-arrow { background: rgba(246, 240, 228, 0.06); color: var(--hx-d-ink); border-color: rgba(246, 240, 228, 0.22); }
+.hx-panel .hx-arrow:hover, .hx-on-dark .hx-arrow:hover { background: var(--hx-gold-hi); color: #1C0E04; border-color: var(--hx-gold-hi); }
+
+/* Sem movimento: nada de brilho correndo */
+@media (prefers-reduced-motion: reduce) {
+  .hx-panel .hx-em, .hx-gold-text { animation: none; }
+  .hx-btn::after { display: none; }
+  .hx-car-bar i { transition: none; }
+}
+
+/* Mentoria + Palestras lado a lado */
+.hx-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 var(--hx-inset); }
+@media (max-width: 900px) { .hx-duo { grid-template-columns: 1fr; } }

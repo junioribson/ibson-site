@@ -1,0 +1,289 @@
+---
+// HERO v4: painel escuro (marrom com luz roxa) com constelação TRIANGULAR viva em
+// canvas, pirâmide facetada (o pico da logomarca) flutuando à direita e título enorme
+// com "responsabilidade." em dourado. Faixa inferior em marquee com os nomes das
+// operações (decorativa, aria-hidden: repete texto da seção Credenciais).
+// O título é HTML puro (LCP não depende de JS).
+import { getContent } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+const { hero } = getContent(Astro.currentLocale);
+const ui = t(Astro.currentLocale);
+const names = ui.credItems.map((c) => c.name);
+---
+
+<section class="hh" id="hero">
+  <div class="hh-panel hx-panel">
+    <canvas class="hh-net" aria-hidden="true"></canvas>
+    <div class="hh-aura" aria-hidden="true"></div>
+
+    <div class="hh-pyr" aria-hidden="true">
+      <div class="hh-pyr-glow"></div>
+      <svg viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hhL" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5a1a96" />
+            <stop offset="0.6" stop-color="#2a0d45" />
+            <stop offset="1" stop-color="#140a04" />
+          </linearGradient>
+          <linearGradient id="hhR" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2dcb0" />
+            <stop offset="0.35" stop-color="#B0925E" />
+            <stop offset="1" stop-color="#3C096C" />
+          </linearGradient>
+          <linearGradient id="hhE" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3d6" />
+            <stop offset="1" stop-color="#B0925E" stop-opacity="0.2" />
+          </linearGradient>
+          <clipPath id="hhRc"><path d="M200 22 L236 340 L376 288 Z" /></clipPath>
+        </defs>
+        <ellipse class="hh-ring" cx="200" cy="300" rx="196" ry="46" stroke="url(#hhE)" stroke-opacity=".35" stroke-dasharray="2 7" />
+        <path d="M200 22 L26 300 L236 340 Z" fill="url(#hhL)" />
+        <path d="M200 22 L236 340 L376 288 Z" fill="url(#hhR)" opacity=".92" />
+        <g clip-path="url(#hhRc)"><rect class="hh-sheen" x="-120" y="0" width="90" height="380" fill="#fff" opacity=".28" transform="skewX(-14)" /></g>
+        <path d="M200 22 L118 318 M200 22 L306 314" stroke="#D9BC85" stroke-opacity=".28" />
+        <path d="M200 22 L26 300 L236 340 L376 288 Z M200 22 L236 340" stroke="url(#hhE)" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M200 120 L150 214 L250 214 Z" stroke="#f6f0e4" stroke-opacity=".35" />
+        <circle class="hh-star" cx="200" cy="22" r="3.4" fill="#fff6e0" />
+        <circle class="hh-star s2" cx="26" cy="300" r="2.4" fill="#D9BC85" />
+        <circle class="hh-star s3" cx="376" cy="288" r="2.4" fill="#D9BC85" />
+        <circle class="hh-star s4" cx="236" cy="340" r="2" fill="#f6f0e4" />
+      </svg>
+    </div>
+
+    <div class="hx-wrap hh-in">
+      <div class="hh-eye hx-kick"><span>{hero.eyebrow}</span></div>
+      <h1 class="hh-h1">
+        {
+          hero.headlineLines.map((line, i) => (
+            <span class="ln">
+              <i
+                style={`--d:${(0.08 + i * 0.1).toFixed(2)}s`}
+                class:list={{ "hh-accent": i === hero.headlineLines.length - 1 }}
+              >{line}</i>
+            </span>
+          ))
+        }
+      </h1>
+
+      <div class="hh-bottom">
+        <p class="hh-sub">{hero.subheadline}</p>
+        <div class="hh-side">
+          <div class="hh-cta">
+            <a class="hx-btn hx-btn-gold" href={hero.ctas.primary.href}><span>{hero.ctas.primary.label}</span></a>
+            <a class="hx-btn hx-btn-line" href={hero.ctas.secondary.href}><span>{hero.ctas.secondary.label}</span></a>
+          </div>
+          <p class="hh-proof">{hero.proof}</p>
+        </div>
+      </div>
+    </div>
+
+    <a class="hh-scroll" href="#tese" aria-label={ui.heroScrollAria}><span>{ui.heroScrollLabel}</span><span class="hh-scroll-line"></span></a>
+
+    <div class="hh-band" aria-hidden="true">
+      <div class="hh-band-track">
+        {[0, 1].map(() => (
+          <div class="hh-band-set">
+            {names.map((n) => (<span class="hh-band-item"><i></i>{n}</span>))}
+            {names.map((n) => (<span class="hh-band-item"><i></i>{n}</span>))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hh { padding-top: var(--hx-inset); background: var(--hx-bg); }
+  .hh-panel {
+    min-height: calc(100svh - var(--hx-inset));
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 150px 0 0;
+  }
+  .hh-net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .hh-aura {
+    position: absolute; z-index: 0; pointer-events: none; right: -10%; top: -20%; width: 70%; height: 90%;
+    background: radial-gradient(closest-side, rgba(217, 188, 133, 0.18), transparent 70%);
+    filter: blur(20px);
+  }
+
+  /* Pirâmide facetada */
+  .hh-pyr { position: absolute; z-index: 1; right: 5%; top: 50%; width: min(36vw, 540px); transform: translateY(-58%); pointer-events: none; }
+  .hh-pyr svg { position: relative; width: 100%; height: auto; overflow: visible; animation: hh-float 9s ease-in-out infinite; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.55)); }
+  .hh-pyr-glow { position: absolute; left: 10%; right: 10%; bottom: 0; height: 40%; background: radial-gradient(closest-side, rgba(176, 146, 94, 0.45), transparent); filter: blur(30px); }
+  .hh-sheen { animation: hh-sheen 6.5s ease-in-out infinite 1.5s; }
+  .hh-ring { transform-origin: 200px 300px; animation: hh-ring 40s linear infinite; }
+  .hh-star { animation: hh-tw 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .hh-star.s2 { animation-delay: 0.8s; } .hh-star.s3 { animation-delay: 1.6s; } .hh-star.s4 { animation-delay: 2.2s; }
+  @keyframes hh-float { 50% { transform: translateY(-14px) rotate(-0.6deg); } }
+  @keyframes hh-sheen { 0%, 30% { transform: skewX(-14deg) translateX(0); } 70%, 100% { transform: skewX(-14deg) translateX(620px); } }
+  @keyframes hh-ring { to { stroke-dashoffset: -400; } }
+  @keyframes hh-tw { 50% { opacity: 0.35; transform: scale(0.6); } }
+
+  .hh-in { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(36px, 5vw, 64px); }
+  .hh-eye { margin-bottom: 30px; opacity: 0; animation: hh-rise 0.6s var(--hx-e) 0.05s forwards; }
+  .hh-eye span { letter-spacing: 0.18em; }
+
+  .hh-h1 {
+    font-weight: 800; font-size: clamp(42px, 6.6vw, 112px); line-height: 0.95; letter-spacing: -0.052em;
+    color: #fbf6ec; max-width: 13.5ch;
+  }
+  .hh-h1 .ln { display: block; overflow: hidden; padding: 0 0.04em 0.06em 0; margin-bottom: -0.06em; }
+  .hh-h1 .ln > i { display: inline-block; font-style: normal; transform: translateY(105%); animation: hh-line 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d) forwards; }
+  .hh-accent {
+    background: linear-gradient(100deg, #f6e2b8 0%, #D9BC85 28%, #B0925E 50%, #f3d9a6 72%, #D9BC85 100%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: hh-line 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--d) forwards, hx-shine 7s linear infinite !important;
+  }
+  @keyframes hh-line { to { transform: none; } }
+
+  .hh-bottom {
+    margin-top: clamp(36px, 4.5vw, 64px); padding-top: 28px; border-top: 1px solid var(--hx-d-line);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start;
+    opacity: 0; animation: hh-rise 0.8s var(--hx-e) 0.55s forwards;
+  }
+  .hh-sub { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: var(--hx-d-soft); font-weight: 500; max-width: 46ch; }
+  .hh-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hh-proof { margin-top: 20px; font-family: var(--font-mono); font-size: 12px; line-height: 1.75; color: var(--hx-d-dim); max-width: 56ch; }
+  @keyframes hh-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .hh-scroll {
+    position: absolute; z-index: 3; right: calc(var(--gut) + 4px); top: 120px;
+    display: flex; align-items: center; gap: 12px; min-height: 44px; writing-mode: vertical-rl;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--hx-d-dim);
+  }
+  .hh-scroll-line { width: 1px; height: 54px; background: var(--hx-d-line); position: relative; overflow: hidden; }
+  .hh-scroll-line::after { content: ""; position: absolute; inset: 0; background: var(--hx-gold-hi); animation: hh-drop 2s var(--hx-e) infinite; }
+  @keyframes hh-drop { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+
+  /* Faixa de nomes (marquee) */
+  .hh-band { position: relative; z-index: 2; border-top: 1px solid var(--hx-d-line); background: rgba(10, 5, 2, 0.35); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .hh-band-track { display: flex; width: max-content; animation: hh-marq 46s linear infinite; }
+  .hh-band-set { display: flex; }
+  .hh-band-item { display: inline-flex; align-items: center; gap: 22px; padding: 22px 22px; font-weight: 800; font-size: clamp(15px, 1.4vw, 20px); letter-spacing: -0.02em; color: rgba(246, 240, 228, 0.7); white-space: nowrap; }
+  .hh-band-item i { width: 10px; height: 9px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: var(--hx-gold); }
+  @keyframes hh-marq { to { transform: translateX(-50%); } }
+
+  @media (max-width: 1100px) {
+    .hh-pyr { width: 44vw; right: -4%; top: 34%; opacity: 0.55; }
+    .hh-bottom { grid-template-columns: 1fr; gap: 24px; }
+    .hh-scroll { display: none; }
+  }
+  @media (max-width: 620px) {
+    .hh-panel { padding-top: 112px; min-height: calc(100svh - var(--hx-inset)); }
+    .hh-pyr { width: 250px; right: -46px; top: 74px; transform: none; opacity: 0.42; }
+    .hh-h1 { font-size: clamp(36px, 11vw, 56px); letter-spacing: -0.05em; }
+    .hh-eye { margin-bottom: 22px; }
+    .hh-eye span { font-size: 10px; letter-spacing: 0.12em; }
+    .hh-cta .hx-btn { flex: 1 1 100%; }
+    .hh-bottom { padding-top: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hh-h1 .ln > i, .hh-eye, .hh-bottom { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .hh-pyr svg, .hh-sheen, .hh-ring, .hh-star, .hh-band-track, .hh-scroll-line::after { animation: none !important; }
+  }
+</style>
+
+<script>
+  // Constelação triangular: pontos numa malha triangular levemente desalinhada,
+  // ligados aos vizinhos (formando triângulos). Ligações e facetas acendem e
+  // apagam em fases próprias; perto do cursor (ou de um condutor automático em
+  // telas de toque) a malha brilha mais. Canvas 2D, pausa fora da tela.
+  const sec = document.getElementById("hero");
+  const canvas = sec?.querySelector<HTMLCanvasElement>(".hh-net");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (sec && canvas) {
+    const ctx = canvas.getContext("2d")!;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    type P = { bx: number; by: number; x: number; y: number; ph: number; r: number };
+    let pts: P[] = [];
+    let cols = 0, rows = 0, W = 0, H = 0;
+    let tris: { a: number; b: number; c: number; ph: number; sp: number }[] = [];
+    let edges: { a: number; b: number; ph: number; sp: number }[] = [];
+    const build = () => {
+      const r = canvas.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const s = W < 700 ? 74 : 104;
+      const h = s * 0.866;
+      cols = Math.ceil(W / s) + 2; rows = Math.ceil(H / h) + 2;
+      pts = [];
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const x = (i - 0.5) * s + (j % 2 ? s / 2 : 0) + (Math.random() - 0.5) * s * 0.34;
+        const y = (j - 0.5) * h + (Math.random() - 0.5) * h * 0.34;
+        pts.push({ bx: x, by: y, x, y, ph: Math.random() * 6.28, r: 0.6 + Math.pow(Math.random(), 3) * 1.8 });
+      }
+      edges = []; tris = [];
+      const id = (i: number, j: number) => j * cols + i;
+      for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+        const a = id(i, j), b = id(i + 1, j);
+        const c = j % 2 ? id(i + 1, j + 1) : id(i, j + 1);
+        const d = j % 2 ? id(i, j + 1) : id(i + 1, j + 1);
+        [[a, b], [a, c], [b, c], [a, d]].forEach(([p, q]) => edges.push({ a: p, b: q, ph: Math.random() * 6.28, sp: 0.4 + Math.random() * 1.2 }));
+        if (Math.random() < 0.22) tris.push({ a, b, c, ph: Math.random() * 6.28, sp: 0.2 + Math.random() * 0.5 });
+      }
+    };
+    const ptr = { x: -9999, y: -9999, t: -99 };
+    let t = 0;
+    sec.addEventListener("pointermove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.t = t;
+    });
+    // Zona do texto (esquerda) fica mais calma para a leitura.
+    const calm = (x: number, y: number) => {
+      const narrow = W < 700;
+      const cx = narrow ? W * 0.4 : W * 0.3, cy = H * 0.62;
+      const dx = (x - cx) / (narrow ? W * 0.75 : W * 0.38), dy = (y - cy) / (H * 0.42);
+      const q = dx * dx + dy * dy;
+      return q >= 1 ? 1 : 0.22 + 0.78 * q;
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const idle = t - ptr.t > 2;
+      const fx = idle ? W * (0.62 + 0.25 * Math.sin(t * 0.13)) : ptr.x;
+      const fy = idle ? H * (0.4 + 0.25 * Math.sin(t * 0.09 + 1)) : ptr.y;
+      const R = Math.max(220, Math.min(W, H) * 0.45);
+      for (const p of pts) {
+        p.x = p.bx + Math.sin(t * 0.5 + p.ph) * 3;
+        p.y = p.by + Math.cos(t * 0.4 + p.ph) * 3;
+      }
+      const heat = (x: number, y: number) => { const d = Math.hypot(x - fx, y - fy); return d < R ? 1 - d / R : 0; };
+      for (const tr of tris) {
+        const A = pts[tr.a], B = pts[tr.b], C = pts[tr.c];
+        const mx = (A.x + B.x + C.x) / 3, my = (A.y + B.y + C.y) / 3;
+        const al = (0.5 + 0.5 * Math.sin(t * tr.sp + tr.ph)) * (0.025 + heat(mx, my) * 0.09) * calm(mx, my);
+        if (al < 0.004) continue;
+        ctx.fillStyle = `rgba(217,188,133,${al})`;
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.closePath(); ctx.fill();
+      }
+      ctx.lineWidth = 1;
+      for (const e of edges) {
+        const A = pts[e.a], B = pts[e.b];
+        const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+        const pulse = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * e.sp + e.ph), 2);
+        const al = pulse * (0.07 + heat(mx, my) * 0.32) * calm(mx, my);
+        if (al < 0.01) continue;
+        ctx.strokeStyle = `rgba(217,188,133,${al})`;
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+      }
+      for (const p of pts) {
+        const hh = heat(p.x, p.y);
+        const al = (0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.3 + p.ph)) + hh * 0.6) * calm(p.x, p.y);
+        ctx.fillStyle = `rgba(255,240,210,${Math.min(1, al)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r + hh * 1.2, 0, 6.283); ctx.fill();
+      }
+    };
+    let raf = 0, running = false;
+    const loop = () => { t += 0.016; draw(); raf = requestAnimationFrame(loop); };
+    build();
+    draw();
+    window.addEventListener("resize", () => { build(); draw(); });
+    if (!reduce) {
+      new IntersectionObserver((ents) => ents.forEach((e) => {
+        if (e.isIntersecting && !running) { running = true; raf = requestAnimationFrame(loop); }
+        else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
+      })).observe(sec);
+    }
+  }
+</script>

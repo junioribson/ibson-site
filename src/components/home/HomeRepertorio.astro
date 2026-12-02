@@ -1,0 +1,146 @@
+---
+// Repertório v4: retrato em moldura de pico com brilho dourado, lista em linhas
+// com marcadores triangulares. Repertório: lastro intelectual que sustenta a prática. Coruja como arquétipo
+// (discernimento, visão, leitura fina). Fatos reais apenas.
+// Lista como <dl> semântica (rótulo + descrição). Transição 2026: ciclo Futbol
+// Sites no passado; sai "organizador de obras editoriais" (já está na ProliferArte).
+import { getContent, normalizeLocale } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+const locale = normalizeLocale(Astro.currentLocale);
+const { archetypes } = getContent(locale);
+const ui = t(locale);
+
+// TODO(asset): logomarca de Dr. José Eduardo / Mães que Curam quando o Ibson enviar.
+const REP = {
+  pt: {
+    h2: "Repertório que sustenta a prática.",
+    intro:
+      "A autoridade que me interessa não nasce da exposição. Nasce da combinação entre experiência, leitura, escuta e decisões tomadas sob pressão. Cada linha abaixo é menos um título e mais uma marca de percurso: é desse acúmulo, e não do cargo do momento, que nasce o critério.",
+    itens: [
+      { t: "Conselheiro consultivo", d: "em projeto liderado pelo Dr. José Eduardo, nas frentes de saúde, educação e comunidade." },
+      { t: "Formação executiva Advanced", d: "em Conselhos e Governança pela Board Academy." },
+      { t: "Coautor", d: "do livro Conselho Diário, 365 Insights Estratégicos." },
+      { t: "Nove anos com a Futbol Sites (2017 a 2026)", d: "de parceiro externo pela Futmarketing a Head of Digital Product e Diretor de Conteúdo no Brasil, com integrações pós-aquisição e reestruturações." },
+      { t: "Duas operações construídas e vendidas", d: "Futmarketing (2022) e WolfLife (2025), com sócios e equipes." },
+      { t: "Criação de ativos editoriais no esporte digital", d: "Antenados no Futebol e a chegada da Bolavip ao Brasil." },
+      { t: "Artigos autorais mensais", d: "sobre IA, cultura, conteúdo, liderança e decisão." },
+    ],
+  },
+  es: {
+    h2: "Un repertorio que sostiene la práctica.",
+    intro:
+      "La autoridad que me interesa no nace de la exposición. Nace de la combinación entre experiencia, lectura, escucha y decisiones tomadas bajo presión. Cada línea a continuación es menos un título y más una marca de recorrido: es de esa acumulación, y no del cargo del momento, que nace el criterio.",
+    itens: [
+      { t: "Consejero consultivo", d: "en un proyecto liderado por el Dr. José Eduardo, en los frentes de salud, educación y comunidad." },
+      { t: "Formación ejecutiva Advanced", d: "en Consejos y Gobernanza por la Board Academy." },
+      { t: "Coautor", d: "del libro Conselho Diário, 365 Insights Estratégicos." },
+      { t: "Nueve años con Futbol Sites (2017 a 2026)", d: "de socio externo por Futmarketing a Head of Digital Product y Director de Contenido en Brasil, con integraciones pos-adquisición y reestructuraciones." },
+      { t: "Dos operaciones construidas y vendidas", d: "Futmarketing (2022) y WolfLife (2025), con socios y equipos." },
+      { t: "Creación de activos editoriales en el deporte digital", d: "Antenados no Futebol y la llegada de Bolavip a Brasil." },
+      { t: "Artículos de autor mensuales", d: "sobre IA, cultura, contenido, liderazgo y decisión." },
+    ],
+  },
+  en: {
+    h2: "A repertoire that sustains the practice.",
+    intro:
+      "The authority I care about is not born from exposure. It comes from the combination of experience, reading, listening and decisions made under pressure. Each line below is less a title and more a mark of the journey: it is from that accumulation, not from the current role, that judgment is born.",
+    itens: [
+      { t: "Advisory board member", d: "in a project led by Dr. José Eduardo, across health, education and community." },
+      { t: "Advanced executive training", d: "in Boards and Governance by Board Academy." },
+      { t: "Co-author", d: "of the book Conselho Diário, 365 Insights Estratégicos." },
+      { t: "Nine years with Futbol Sites (2017 to 2026)", d: "from external partner through Futmarketing to Head of Digital Product and Content Director in Brazil, with post-acquisition integrations and restructurings." },
+      { t: "Two operations built and sold", d: "Futmarketing (2022) and WolfLife (2025), with partners and teams." },
+      { t: "Creation of editorial assets in digital sports", d: "Antenados no Futebol and Bolavip's arrival in Brazil." },
+      { t: "Monthly authored articles", d: "on AI, culture, content, leadership and decision." },
+    ],
+  },
+} as const;
+const rep = REP[locale];
+const itens = rep.itens;
+// Retrato com troca por tema: poltrona (fundo escuro) no tema escuro, cinza (fundo
+// claro) no tema claro. A moldura (object-fit cover, 4/5) faz o recorte.
+const REP_ALT = {
+  pt: { dark: "Ibson Junior de terno preto sobre fundo escuro, retrato executivo em estúdio", light: "Ibson Junior de braços cruzados, blazer marrom, retrato executivo em estúdio" },
+  es: { dark: "Ibson Junior con traje negro sobre fondo oscuro, retrato ejecutivo de estudio", light: "Ibson Junior con los brazos cruzados, blazer marrón, retrato ejecutivo de estudio" },
+  en: { dark: "Ibson Junior in a black suit on a dark background, executive studio portrait", light: "Ibson Junior with arms crossed, brown blazer, executive studio portrait" },
+}[locale];
+import { splitLast } from "./util";
+const [repHead, repLast] = splitLast(rep.h2);
+---
+
+<section class="hq" id="repertorio">
+  <div class="hx-wrap">
+    <div class="hq-grid">
+      <div class="hq-left reveal">
+        <div class="hx-kick">{ui.kickerRepertorio}</div>
+        <h2 class="hx-h2 hq-h2">{repHead} <span class="hx-em">{repLast}</span></h2>
+        <p class="hq-intro">{rep.intro}</p>
+        <dl class="hq-list">
+          {itens.map((i) => (
+            <div class="hq-row">
+              <dt>{i.t}</dt>
+              <dd>{i.d}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="hq-photo reveal">
+        <div class="hq-halo" aria-hidden="true"></div>
+        <div class="hq-frame">
+          <picture style="display:contents">
+            <source srcset="/assets/retratos/ibson-preto.avif" type="image/avif" />
+            <img class="hq-p hq-p-dark" src="/assets/retratos/ibson-preto.webp" alt={REP_ALT.dark} width="915" height="1600" loading="lazy" style="object-position:50% 18%" />
+          </picture>
+          <picture style="display:contents">
+            <source srcset="/assets/retratos/ibson-marrom.avif" type="image/avif" />
+            <img class="hq-p hq-p-light" src="/assets/retratos/ibson-marrom.webp" alt={REP_ALT.light} width="1086" height="1448" loading="lazy" style="object-position:50% 15%" />
+          </picture>
+          <span class="hq-glint" aria-hidden="true"></span>
+        </div>
+        <svg class="hq-tri" viewBox="0 0 200 174" fill="none" aria-hidden="true">
+          <path d="M100 2 L198 172 L2 172 Z" stroke="#B0925E" stroke-width="1.2" />
+          <path d="M100 44 L174 172 L26 172 Z" stroke="#B0925E" stroke-opacity=".5" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hq { padding: clamp(100px, 12vw, 170px) 0 clamp(90px, 11vw, 150px); }
+  .hq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
+  .hq-left { order: 2; }
+  .hq-photo { order: 1; position: sticky; top: 110px; }
+  .hq-h2 { margin-top: 24px; font-size: clamp(34px, 4.6vw, 70px); }
+  .hq-intro { margin-top: 22px; font-size: 17px; line-height: 1.75; color: var(--hx-soft); max-width: 60ch; }
+  .hq-list { margin-top: 36px; border-top: 1px solid var(--hx-line); }
+  .hq-row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 24px; padding: 20px 0 20px 28px; border-bottom: 1px solid var(--hx-line); position: relative; transition: background 0.3s; }
+  .hq-row::before { content: ""; position: absolute; left: 2px; top: 26px; width: 12px; height: 11px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, var(--hx-gold-hi), var(--hx-gold)); transition: transform 0.4s var(--hx-e); }
+  .hq-row:hover::before { transform: translateY(-3px) scale(1.2); }
+  .hq-row dt { font-weight: 800; font-size: 16px; line-height: 1.35; letter-spacing: -0.01em; color: var(--hx-ink); }
+  .hq-row dd { font-size: 15px; line-height: 1.6; color: var(--hx-soft); }
+
+  .hq-frame {
+    position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--hx-r-md);
+    clip-path: polygon(50% 0, 100% 13%, 100% 100%, 0 100%, 0 13%);
+    background: #1C0E04; box-shadow: var(--hx-shadow);
+  }
+  .hq-p { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--hx-e); }
+  .hq-photo:hover .hq-p { transform: scale(1.04); }
+  .hq-p-light { display: block; } .hq-p-dark { display: none; }
+  :root:not([data-theme="light"]) .hq-p-light { display: none; }
+  :root:not([data-theme="light"]) .hq-p-dark { display: block; }
+  .hq-glint { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255, 236, 200, 0.22) 50%, transparent 60%); background-size: 260% 100%; background-position: 130% 0; transition: background-position 1.4s var(--hx-e); pointer-events: none; mix-blend-mode: screen; }
+  .hq-photo:hover .hq-glint { background-position: -30% 0; }
+  .hq-halo { position: absolute; inset: 8% -8% -6% -8%; background: radial-gradient(closest-side, rgba(217, 188, 133, 0.45), rgba(60, 9, 108, 0.18) 60%, transparent); filter: blur(30px); pointer-events: none; }
+  .hq-tri { position: absolute; width: 38%; right: -10%; bottom: -6%; pointer-events: none; }
+  @media (max-width: 900px) {
+    .hq-grid { grid-template-columns: 1fr; }
+    .hq-left { order: 1; }
+    .hq-photo { order: 2; position: relative; top: 0; max-width: 440px; }
+  }
+  @media (max-width: 560px) {
+    .hq-row { grid-template-columns: 1fr; gap: 6px; padding-left: 24px; }
+    .hq-tri { right: -4%; }
+  }
+</style>
