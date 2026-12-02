@@ -7,6 +7,8 @@ import { HOME_V3 } from "../../data/home-v3";
 import { getContent, normalizeLocale, localizePath, articlesCollection, imgDims, LANGS } from "../../i18n/utils";
 import { t } from "../../i18n/ui";
 import { waLink } from "../../data/whatsapp";
+import LinkedinCarrossel from "./LinkedinCarrossel.astro";
+import Recomendacoes from "./Recomendacoes.astro";
 
 const locale = normalizeLocale(Astro.currentLocale);
 const h = HOME_V3[locale];
@@ -287,13 +289,12 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
   </div>
 </section>
 
+<LinkedinCarrossel />
+
 <section class="social" id="social" data-cap="social">
   <span id="videos" class="ancora" aria-hidden="true"></span>
   <div class="wrap">
     <div class="social__topo"><h2 class="h2" data-linhas>{h.social.h2}</h2><p class="corpo" data-sobe>{h.social.p}</p></div>
-    <div class="deps">
-      {h.social.deps.map((d) => (<figure class="dep" data-sobe><blockquote>{d.q}</blockquote><figcaption><b>{d.nome}</b><span>{d.cargo}</span></figcaption></figure>))}
-    </div>
     <div class="eventos">
       {h.social.eventos.map((e, i) => (
         <figure class={`ev ev${i + 1}`} data-cursor><img src={`${IMG}${["board-academy", "board-conselheiros", "board-livro", "board-grupo"][i]}.webp`} alt={e.alt} loading="lazy" /><figcaption>{e.leg}</figcaption></figure>
@@ -301,6 +302,8 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
     </div>
   </div>
 </section>
+
+<Recomendacoes />
 
 <section class="contato" id="contato" data-cap="contato">
   <div class="wrap">

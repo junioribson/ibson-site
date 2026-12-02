@@ -1,0 +1,45 @@
+---
+// Últimos posts do LinkedIn na home v3 (PT, ES, EN).
+// Dados: src/data/linkedin-posts.json via getContent(locale).linkedinPosts
+// (atualizado por scripts/linkedin-add.mjs). A data vem do próprio URN do post:
+// os 41 bits altos do ID são o instante de publicação em ms (BigInt(urn) >> 22n).
+import "../../styles/carrossel-v3.css";
+import CarrosselCtrl from "./CarrosselCtrl.astro";
+import { getContent, normalizeLocale, imgDims } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = t(locale);
+const { linkedinPosts: lp } = getContent(locale);
+const fmt = new Intl.DateTimeFormat({ pt: "pt-BR", es: "es-ES", en: "en-US" }[locale], { day: "2-digit", month: "short", year: "numeric", timeZone: "America/Sao_Paulo" });
+const posts = lp.posts.map((p) => {
+  const urn = p.url.match(/activity:(\d+)/)?.[1];
+  const d = urn ? new Date(Number(BigInt(urn) >> 22n)) : null;
+  return { ...p, iso: d ? d.toISOString().slice(0, 10) : "", data: d ? fmt.format(d).replace(/\./g, "") : "" };
+});
+---
+{posts.length > 0 && (
+<section class="car lk" id="linkedin" data-cap="linkedin" data-carrossel aria-labelledby="lk-titulo">
+  <div class="wrap car__topo">
+    <div>
+      <p class="rot car__rot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>{ui.postsKicker}</p>
+      <h2 class="h2" id="lk-titulo">{lp.title}</h2>
+      <p class="corpo car__sub">{lp.subtitle}</p>
+    </div>
+    <CarrosselCtrl total={posts.length} prev={ui.galleryPrev} next={ui.galleryNext} />
+  </div>
+  <div class="car__trilho" data-trilho tabindex="0" role="region" aria-label={lp.title}>
+    {posts.map((p) => (
+      <a class="lk__card" data-item href={p.url} target="_blank" rel="noopener" aria-label={`${ui.postsCardAria}${p.data ? ` (${p.data})` : ""}. ${p.alt}`}>
+        <div class="lk__img"><img src={p.image} alt="" loading="lazy" decoding="async" draggable="false" {...imgDims(p.image)} /></div>
+        <div class="lk__meta" aria-hidden="true">{p.data && <time datetime={p.iso}>{p.data}</time>}<span>{ui.postsHint}</span></div>
+      </a>
+    ))}
+  </div>
+  <div class="wrap car__pe">
+    <div class="car__prog" aria-hidden="true"><i data-prog></i></div>
+    <a class="btn btn--claro" href={lp.profileUrl} target="_blank" rel="noopener">{ui.postsSeeAll}</a>
+  </div>
+</section>
+)}
+<script>import "../../scripts/carrossel";</script>

@@ -32,7 +32,7 @@
   .tt-thumb {
     position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%;
     background: linear-gradient(135deg, var(--violet-2), var(--violet));
-    box-shadow: 0 4px 12px -3px rgba(91, 46, 230, 0.65);
+    box-shadow: 0 4px 12px -3px rgba(60, 9, 108, 0.65);
     transition: transform 0.38s var(--e);
     transform: translateX(var(--tt-travel)); /* padrão (escuro): sobre a lua, à direita */
   }
@@ -61,7 +61,7 @@
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", next === "light" ? "#f6f2ea" : "#09060f");
+      if (meta) meta.setAttribute("content", next === "light" ? "#F6F3EE" : "#0B0A0C");
       sync();
     })
   );

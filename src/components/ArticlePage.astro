@@ -217,7 +217,7 @@ const articleSchema = {
   }
   .art-translate summary::-webkit-details-marker { display: none; }
   .art-translate[open] summary,
-  .art-translate summary:hover { border-color: var(--accent); color: #fff; background: var(--accent); }
+  .art-translate summary:hover { border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
   .art-langs {
     position: absolute; right: 0; top: calc(100% + 8px); z-index: 20;
     display: flex; flex-direction: column; min-width: 180px; max-width: calc(100vw - 40px);
@@ -232,7 +232,7 @@ const articleSchema = {
     transition: background 0.2s, color 0.2s;
   }
   .art-lang span { font-size: 18px; }
-  .art-lang:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .art-lang:hover { background: var(--panel-2); color: var(--heading); }
   .art-lang.on { color: var(--accent); }
 
   .art-cat {
@@ -252,7 +252,7 @@ const articleSchema = {
   .art-byline strong { color: var(--heading); font-weight: 700; text-shadow: none; }
   .art-author { color: inherit; text-decoration: none; }
   .art-author:hover strong { color: var(--accent); }
-  .art-dot { opacity: 0.6; }
+  .art-dot { opacity: 1; color: var(--text-dim); }
   /* No tema claro (fundo creme), o roxo neon vira um roxo vivo e legível. */
   :root[data-theme="light"] .art-byline { color: #5a24d6; text-shadow: none; }
   .art-cover {
@@ -327,7 +327,7 @@ const articleSchema = {
   .art-cta-btn {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--font-sans); font-weight: 800; font-size: 14.5px;
-    color: #fff; background: var(--accent);
+    color: var(--on-accent); background: var(--accent);
     padding: 13px 24px; border-radius: 999px;
     box-shadow: 0 16px 34px -14px var(--glow);
     transition: transform 0.25s ease, box-shadow 0.3s ease, filter 0.25s ease;

@@ -79,8 +79,8 @@ const ui = t(Astro.currentLocale);
     inset: 0;
     z-index: 1;
     background:
-      linear-gradient(90deg, #08060e 26%, rgba(8, 6, 14, 0.72) 46%, rgba(8, 6, 14, 0) 72%),
-      linear-gradient(0deg, #08060e 2%, transparent 26%);
+      linear-gradient(90deg, #1A0530 26%, rgba(8, 6, 14, 0.72) 46%, rgba(8, 6, 14, 0) 72%),
+      linear-gradient(0deg, #1A0530 2%, transparent 26%);
   }
   .wh-net { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 
@@ -106,7 +106,7 @@ const ui = t(Astro.currentLocale);
     animation: whline 0.92s cubic-bezier(0.16, 1, 0.3, 1) var(--d) forwards;
   }
   .wh-accent {
-    background: linear-gradient(100deg, #8b6bff 0%, #db6bff 24%, #ff7ac0 46%, #f0a35c 68%, #9a6bff 88%, #8b6bff 100%);
+    background: linear-gradient(100deg, #3C096C 0%, #A68BD3 24%, #A68BD3 46%, #A68BD3 68%, #3C096C 88%, #3C096C 100%);
     background-size: 280% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -143,8 +143,8 @@ const ui = t(Astro.currentLocale);
   .wh-cta { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; transform: translateY(14px); animation: whr .8s var(--e) .8s forwards; }
   .wh-btn { position: relative; overflow: hidden; font-weight: 700; font-size: 15.5px; padding: 18px 32px; border-radius: 40px; transition: transform .3s var(--e), box-shadow .3s, border-color .3s, background .3s; }
   .wh-btn span { position: relative; z-index: 2; }
-  .wh-btn-primary { background: linear-gradient(100deg, #6a2ee6, #9a6bff); color: #fff; box-shadow: 0 10px 30px -12px rgba(123, 87, 240, 0.7); }
-  .wh-btn-primary:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -14px rgba(123, 87, 240, 0.85); }
+  .wh-btn-primary { background: linear-gradient(100deg, #3C096C, #3C096C); color: #fff; box-shadow: 0 10px 30px -12px rgba(90, 30, 150, 0.7); }
+  .wh-btn-primary:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -14px rgba(90, 30, 150, 0.85); }
   .wh-btn-ghost { border: 1.5px solid var(--line-strong); color: var(--heading); }
   .wh-btn-ghost:hover { transform: translateY(-3px); border-color: var(--heading); background: var(--panel-2); }
 
@@ -156,7 +156,7 @@ const ui = t(Astro.currentLocale);
 
   @media (max-width: 860px) {
     .wh-bg img { right: -30%; height: 66%; inset: auto -30% 8% auto; opacity: 0.6; }
-    .wh-scrim { background: linear-gradient(0deg, #08060e 8%, rgba(8,6,14,.7) 45%, rgba(8,6,14,.35) 100%); }
+    .wh-scrim { background: linear-gradient(0deg, #1A0530 8%, rgba(8,6,14,.7) 45%, rgba(8,6,14,.35) 100%); }
   }
   @media (max-width: 620px) {
     .wh { padding-top: 120px; }
@@ -178,7 +178,7 @@ const ui = t(Astro.currentLocale);
     background: linear-gradient(0deg, var(--bg) 0%, rgba(246, 242, 234, 0.35) 32%, transparent 72%);
   }
   :root[data-theme="light"] .wh-accent {
-    background: linear-gradient(100deg, #5b2ee6 0%, #7b3fd0 26%, #c94f8a 52%, #a9762e 76%, #5b2ee6 100%);
+    background: linear-gradient(100deg, #3C096C 0%, #7b3fd0 26%, #A68BD3 52%, #a9762e 76%, #3C096C 100%);
     background-size: 280% 100%;
     -webkit-background-clip: text; background-clip: text;
   }

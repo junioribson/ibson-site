@@ -43,7 +43,7 @@ body.menu .mmenu { transform: none; }
 .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 140px 0 70px; overflow: hidden; }
 .aurora { position: absolute; inset: -12%; z-index: 0; filter: blur(64px); opacity: .92; pointer-events: none; }
 .aurora i { position: absolute; border-radius: 50%; display: block; will-change: transform; }
-.a1 { width: 48vw; height: 48vw; right: -8%; top: -14%; background: radial-gradient(circle, rgba(123,87,240,.75), rgba(91,46,230,0) 66%); animation: au1 24s ease-in-out infinite alternate; }
+.a1 { width: 48vw; height: 48vw; right: -8%; top: -14%; background: radial-gradient(circle, rgba(90,30,150,.75), rgba(60,9,108,0) 66%); animation: au1 24s ease-in-out infinite alternate; }
 .a2 { width: 40vw; height: 40vw; left: -10%; bottom: -16%; background: radial-gradient(circle, rgba(176,146,94,.6), rgba(176,146,94,0) 66%); animation: au2 30s ease-in-out infinite alternate; }
 .a3 { width: 42vw; height: 42vw; right: 6%; bottom: -22%; background: radial-gradient(circle, rgba(68,2,111,.6), rgba(68,2,111,0) 64%); animation: au3 27s ease-in-out infinite alternate; }
 .a4 { width: 26vw; height: 26vw; left: 34%; top: -10%; background: radial-gradient(circle, rgba(201,79,138,.45), rgba(201,79,138,0) 66%); animation: au1 21s ease-in-out infinite alternate-reverse; }
@@ -104,7 +104,7 @@ body.menu .mmenu { transform: none; }
 .cases .wrap { position: relative; z-index: 1; }
 .cases-intro { font-size: clamp(22px,2.6vw,32px); font-weight: 800; letter-spacing: -.025em; line-height: 1.18; max-width: 26ch; margin-bottom: 46px; }
 .feat { background: var(--ink); color: var(--cream); border-radius: 5px; padding: 46px 44px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 46px; align-items: center; margin-bottom: 24px; position: relative; overflow: hidden; }
-.feat .fglow { position: absolute; right: -10%; top: -40%; width: 50%; height: 160%; background: radial-gradient(circle, rgba(91,46,230,.4), transparent 64%); filter: blur(40px); pointer-events: none; }
+.feat .fglow { position: absolute; right: -10%; top: -40%; width: 50%; height: 160%; background: radial-gradient(circle, rgba(60,9,108,.4), transparent 64%); filter: blur(40px); pointer-events: none; }
 .feat .fl { position: relative; z-index: 2; }
 .feat .fk { font-family: var(--font-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
 .feat .feat-logo { display: block; width: clamp(150px, 15vw, 190px); height: auto; border-radius: 14px; background: #f4f4f2; box-shadow: 0 14px 34px -18px rgba(0,0,0,.55); }
@@ -179,8 +179,8 @@ body.menu .mmenu { transform: none; }
 .ment-cta .who { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
 
 /* PALESTRAS */
-.pal { position: relative; background: linear-gradient(160deg, #3a0a5e 0%, #180030 74%); color: #fff; padding: 104px 0; overflow: hidden; clip-path: polygon(0 1.6%, 100% 0, 100% 100%, 0 100%); }
-.pal .pa { position: absolute; right: -6%; top: -30%; width: 46vw; height: 46vw; border-radius: 50%; background: radial-gradient(circle, rgba(123,87,240,.5), transparent 66%); filter: blur(60px); pointer-events: none; }
+.pal { position: relative; background: linear-gradient(160deg, #1A0530 0%, #1A0530 74%); color: #fff; padding: 104px 0; overflow: hidden; clip-path: polygon(0 1.6%, 100% 0, 100% 100%, 0 100%); }
+.pal .pa { position: absolute; right: -6%; top: -30%; width: 46vw; height: 46vw; border-radius: 50%; background: radial-gradient(circle, rgba(90,30,150,.5), transparent 66%); filter: blur(60px); pointer-events: none; }
 .pal .pwm { position: absolute; left: 2%; bottom: -6%; width: min(26vw,300px); color: #fff; opacity: .08; pointer-events: none; }
 .pal .in { position: relative; z-index: 2; display: grid; grid-template-columns: 1.3fr .7fr; gap: 50px; align-items: center; }
 .pal .lbl { font-family: var(--font-mono); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
@@ -216,7 +216,7 @@ body.menu .mmenu { transform: none; }
 
 /* CONTATO */
 .contato { position: relative; background: var(--ink); color: var(--cream); padding: 130px 0; overflow: hidden; clip-path: polygon(0 0, 100% 2%, 100% 100%, 0 100%); text-align: center; }
-.contato .glow { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); width: 680px; height: 680px; max-width: 120vw; pointer-events: none; background: radial-gradient(circle, rgba(91,46,230,.4), transparent 62%); filter: blur(24px); }
+.contato .glow { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); width: 680px; height: 680px; max-width: 120vw; pointer-events: none; background: radial-gradient(circle, rgba(60,9,108,.4), transparent 62%); filter: blur(24px); }
 .contato .in { position: relative; z-index: 2; }
 .contato .shead { justify-content: center; }
 .contato .shead .rule { background: #fff; opacity: .4; }
@@ -232,7 +232,7 @@ footer { background: var(--night); color: var(--text-soft); padding: 66px 0 40px
 .arch .ag-mono { font-family: var(--font-mono); font-size: 14px; letter-spacing: .05em; color: var(--text-soft); }
 .foot-cta { display: grid; grid-template-columns: 1fr auto; gap: 24px 44px; align-items: center; padding-bottom: clamp(38px, 5vw, 54px); margin-bottom: clamp(38px, 5vw, 54px); border-bottom: 1px solid var(--line); }
 .foot-cta-t { margin: 0; font-size: clamp(23px, 3vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; color: #fff; max-width: 20ch; }
-.foot-cta-btn { justify-self: start; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-weight: 800; font-size: 15px; color: #fff; padding: 15px 30px; border-radius: 999px; background: linear-gradient(120deg, #6a2ee6, #9a54ff 50%, #c94f8a); box-shadow: 0 18px 40px -16px rgba(122, 46, 230, .7); transition: transform .3s var(--e), box-shadow .3s var(--e), filter .3s var(--e); white-space: nowrap; }
+.foot-cta-btn { justify-self: start; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-weight: 800; font-size: 15px; color: #fff; padding: 15px 30px; border-radius: 999px; background: linear-gradient(120deg, #3C096C, #3C096C 50%, #A68BD3); box-shadow: 0 18px 40px -16px rgba(122, 46, 230, .7); transition: transform .3s var(--e), box-shadow .3s var(--e), filter .3s var(--e); white-space: nowrap; }
 .foot-cta-btn:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 26px 54px -18px rgba(201, 79, 138, .7); }
 .foot-cta-btn span:last-child { transition: transform .25s var(--e); }
 .foot-cta-btn:hover span:last-child { transform: translateX(4px); }
@@ -408,7 +408,7 @@ footer { background: var(--night); color: var(--text-soft); padding: 66px 0 40px
 /* --- Tese como manifesto luminoso -------------------------------------- */
 .tese {
   background:
-    radial-gradient(120% 80% at 78% -10%, rgba(123, 87, 240, 0.1), transparent 60%),
+    radial-gradient(120% 80% at 78% -10%, rgba(90, 30, 150, 0.1), transparent 60%),
     radial-gradient(90% 70% at 6% 110%, rgba(176, 146, 94, 0.12), transparent 60%),
     var(--cream-hi);
   color: var(--ink);
@@ -450,14 +450,14 @@ footer { background: var(--night); color: var(--text-soft); padding: 66px 0 40px
   gap: 7px;
   align-items: flex-start;
   padding: 16px 18px;
-  border: 1px solid rgba(219, 107, 255, 0.18);
+  border: 1px solid rgba(199, 178, 234, 0.18);
   border-radius: 11px;
-  background: linear-gradient(160deg, rgba(219, 107, 255, 0.07), rgba(255, 255, 255, 0.012));
+  background: linear-gradient(160deg, rgba(199, 178, 234, 0.07), rgba(255, 255, 255, 0.012));
   transition: transform 0.35s var(--e), border-color 0.35s, box-shadow 0.35s;
 }
 .about-proofs .pr:hover {
   transform: translateY(-3px);
-  border-color: rgba(219, 107, 255, 0.5);
+  border-color: rgba(199, 178, 234, 0.5);
   box-shadow: 0 18px 38px -22px var(--glow);
 }
 .about-proofs .pr .k {
@@ -895,7 +895,7 @@ footer { background: var(--night); color: var(--text-soft); padding: 66px 0 40px
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(36vw 36vw at 14% 16%, rgba(123, 87, 240, 0.10), transparent 62%),
+    radial-gradient(36vw 36vw at 14% 16%, rgba(90, 30, 150, 0.10), transparent 62%),
     radial-gradient(30vw 30vw at 88% 86%, rgba(176, 146, 94, 0.12), transparent 62%),
     radial-gradient(22vw 22vw at 64% 40%, rgba(201, 79, 138, 0.06), transparent 64%);
   animation: orb-drift 32s ease-in-out infinite alternate;
@@ -926,7 +926,7 @@ footer { background: var(--night); color: var(--text-soft); padding: 66px 0 40px
 
 /* ---- TESE agora é um BLOCO ROXO de impacto ---- */
 .tese {
-  background: linear-gradient(158deg, #3a0b63 0%, #2A0148 48%, #150026 100%);
+  background: linear-gradient(158deg, #1A0530 0%, #1A0530 48%, #1A0530 100%);
   color: #fff;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -939,7 +939,7 @@ footer { background: var(--night); color: var(--text-soft); padding: 66px 0 40px
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(30vw 30vw at 82% 18%, rgba(123, 87, 240, 0.5), transparent 60%),
+    radial-gradient(30vw 30vw at 82% 18%, rgba(90, 30, 150, 0.5), transparent 60%),
     radial-gradient(26vw 26vw at 10% 96%, rgba(201, 79, 138, 0.32), transparent 60%);
   filter: blur(20px);
   animation: orb-drift 28s ease-in-out infinite alternate;
@@ -966,7 +966,7 @@ footer { background: var(--night); color: var(--text-soft); padding: 66px 0 40px
   pointer-events: none;
   background:
     radial-gradient(28vw 28vw at 86% 22%, rgba(176, 146, 94, 0.28), transparent 60%),
-    radial-gradient(24vw 24vw at 8% 92%, rgba(123, 87, 240, 0.2), transparent 62%);
+    radial-gradient(24vw 24vw at 8% 92%, rgba(90, 30, 150, 0.2), transparent 62%);
   filter: blur(18px);
   animation: orb-drift 30s ease-in-out infinite alternate;
 }
@@ -975,7 +975,7 @@ footer { background: var(--night); color: var(--text-soft); padding: 66px 0 40px
 .repo.repertorio .shead .rule { background: var(--gold); opacity: 0.5; }
 
 /* Palestras e Contato: um pouco mais de vida nos orbs já existentes */
-.pal .pa { background: radial-gradient(circle, rgba(123, 87, 240, 0.6), transparent 66%); }
+.pal .pa { background: radial-gradient(circle, rgba(90, 30, 150, 0.6), transparent 66%); }
 
 /* Realce de contraste em rótulos monoespaçados (legibilidade) */
 .shead .lbl { color: #6b5947; }
@@ -1006,18 +1006,18 @@ footer { background: var(--night); color: var(--text-soft); padding: 66px 0 40px
   pointer-events: none;
   background:
     radial-gradient(60% 40% at 50% -6%, rgba(176, 146, 94, 0.16), transparent 60%),
-    radial-gradient(46% 34% at 84% 108%, rgba(123, 87, 240, 0.18), transparent 60%);
+    radial-gradient(46% 34% at 84% 108%, rgba(90, 30, 150, 0.18), transparent 60%);
 }
 
 /* CONTATO cinematográfico */
 .contato {
   background:
-    radial-gradient(70% 50% at 50% -8%, rgba(123, 87, 240, 0.32), transparent 58%),
+    radial-gradient(70% 50% at 50% -8%, rgba(90, 30, 150, 0.32), transparent 58%),
     radial-gradient(50% 40% at 12% 106%, rgba(176, 146, 94, 0.16), transparent 60%),
-    linear-gradient(170deg, #1c0e04 0%, #26063f 58%, #150026 100%);
+    linear-gradient(170deg, #1c0e04 0%, #26063f 58%, #1A0530 100%);
 }
 .contato .glow {
-  background: radial-gradient(circle, rgba(123, 87, 240, 0.5), transparent 62%);
+  background: radial-gradient(circle, rgba(90, 30, 150, 0.5), transparent 62%);
   filter: blur(30px);
 }
 .contato h2 {

@@ -2,6 +2,7 @@
 // do post de encerramento de ciclo, out/2026). Texto e headline são das próprias
 // pessoas, não traduzidos (ficam no idioma original em todas as versões do site).
 // Curadoria: os mais substantivos, que enaltecem qualidades profissionais e humanas.
+// Ordem: da mais para a menos relevante (entrega técnica e liderança primeiro).
 // Nunca citar Better Collective (a recomendação que a mencionava ficou de fora).
 
 export type Testimonial = {
@@ -9,6 +10,8 @@ export type Testimonial = {
   headline: string;
   quote: string;
   kind: "rec" | "comment";
+  /** Destaque visual (selo e cartão maior) no carrossel de recomendações. */
+  destaque?: boolean;
 };
 
 export const LINKEDIN_PROFILE = "https://www.linkedin.com/in/ibson-junior/";
@@ -20,6 +23,15 @@ export const testimonials: Testimonial[] = [
     quote:
       "O Ibson é uma daquelas raras pessoas que deixam uma impressão positiva duradoura. Possui as habilidades, a mentalidade e a determinação para se destacar em qualquer projeto ou equipe. Qualquer organização seria beneficiada em contar com o Ibson em seu time.",
     kind: "rec",
+    destaque: true,
+  },
+  {
+    name: "Federico Grinberg",
+    headline: "Growth Lead · liderou Ibson diretamente",
+    quote:
+      "Ibson consistently demonstrated a remarkable capacity for learning and a proactive approach. He has a strong ability to run large-scale operations with multiple teams, building solid processes and workflows that are always ready to scale. A firm yet deeply human leader.",
+    kind: "rec",
+    destaque: true,
   },
   {
     name: "Jordan Gnat",
@@ -27,19 +39,13 @@ export const testimonials: Testimonial[] = [
     quote:
       "From the time Ibson joined, he was an impact player. As the business evolved, Ibson too evolved and continued to grow as a leader by focusing on longer term strategic initiatives rather than short term tactics. A strong leader that worked well with the leadership team.",
     kind: "rec",
+    destaque: true,
   },
   {
     name: "Marcos Ortiz",
     headline: "Mentor de Liderança · Conselheiro · Diretor · Governança · Docente Sênior (PhD)",
     quote:
       "Ibson tem DNA empreendedor. Liderança que inspira foco nas equipes. Combina diálogo e criação de ambiente de alta performance. Essência de pioneiro que constrói, consolida e segue adiante, desbravando novos negócios.",
-    kind: "rec",
-  },
-  {
-    name: "Federico Grinberg",
-    headline: "Growth Lead · liderou Ibson diretamente",
-    quote:
-      "Ibson consistently demonstrated a remarkable capacity for learning and a proactive approach. He has a strong ability to run large-scale operations with multiple teams, building solid processes and workflows that are always ready to scale. A firm yet deeply human leader.",
     kind: "rec",
   },
   {

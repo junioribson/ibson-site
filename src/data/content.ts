@@ -9,6 +9,7 @@
 // ============================================================================
 
 // Grafia oficial confirmada pelo Ibson (e no CLAUDE.md): Futmarketing.
+import LINKEDIN_POSTS from "./linkedin-posts.json";
 export const FUTMARKETING_NAME = "Futmarketing";
 
 // TODO(fato): confirmar o papel exato na operação (usando CEO conforme brief).
@@ -211,51 +212,8 @@ export const linkedinPosts = {
   subtitle:
     "Reflexões e artes que publico sobre liderança, IA, cultura, conteúdo e decisão. Clique para abrir o post no LinkedIn.",
   profileUrl: "https://www.linkedin.com/in/ibson-junior/recent-activity/all/",
-  // Posts reais do LinkedIn, do mais recente para o mais antigo (lidos da página de
-  // atividades). Atualizar a cada 3-4 dias pelo mesmo fluxo (navegador logado).
-  // Última atualização: 2026-11-21.
-  posts: [
-    {
-      image: "/assets/posts/ibson-junior-post-seja-bom-nunca-deixe-de-aprender.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7528130022407102464/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: seja bom no que você faz. Mas nunca tão bom que deixe de aprender com os outros.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-cargo-diz-o-que-voce-faz.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7523438184295464960/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: o cargo diz o que você faz. A forma como trata as pessoas diz quem você é.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-encerro-um-ciclo.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7521631571658006530/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: retrato de Ibson Junior de terno marrom e camisa verde, braços cruzados, sorrindo, sobre fundo escuro.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-cargos-diferentes-respeito-igual.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7518049640957648896/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: os cargos são diferentes. O respeito é o mesmo. Isso é cultura.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-visto-por-milhoes.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7516600103860862976/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: ilustração de pessoas conversando em várias redes sociais e ferramentas de IA, com um jovem pensativo ao centro diante do notebook.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-ser-bom-com-as-pessoas.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7514063328801947652/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: ser bom no que faz não dispensa ser bom com as pessoas. Firmeza para decidir, humildade para ouvir, respeito para discordar.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-explicar-pouco-omitir-contexto.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7510801849684484096/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: o que ficou claro na sua cabeça ainda precisa chegar à conversa.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-obvio-tambem-foi-aprendido.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7509578849328861184/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: ter aprendido antes não torna menor quem está aprendendo agora.",
-    },
-  ] as Array<{ image: string; url: string; alt: string }>,
+  // Fonte única: src/data/linkedin-posts.json (atualizado por scripts/linkedin-add.mjs).
+  posts: LINKEDIN_POSTS.map((p) => ({ image: p.image, url: `https://www.linkedin.com/feed/update/urn:li:activity:${p.urn}/`, alt: p.alt.pt })) as Array<{ image: string; url: string; alt: string }>,
 };
 
 // Bloco de autoridade entre a biografia e os cases: mostra que os projetos que vêm
@@ -284,22 +242,15 @@ export const audienceArchitecture = {
   // Todos os cards são CONSOLIDADOS (18 anos), sem recorte mensal ou anual. A única
   // janela curta é o "+1 Bi em um único ano", que entra justamente por ser recorde.
   featured: {
-    n: "+115 Bi",
+    n: "~100 Bi",
     label: "impressões",
-    note: "somatório de 18 anos entre redes sociais e sites, considerando projetos próprios, comunidades e operações editoriais.",
+    note: "cerca de 100 bilhões de impressões em redes sociais em quase uma década (audiências gerenciadas, não seguidores próprios).",
   },
   metrics: [
-    { n: "+12 Bi", label: "engajamento acumulado em 18 anos de redes, comunidades e conteúdo" },
-    // Visualizações > engajamento, sempre: quem vê é muito mais do que quem
-    // interage. Impressões (o número-mãe) é a dimensão mais ampla, acima de
-    // visualizações, que ficam acima de engajamento. Consolidado de TODAS as frentes.
-    { n: "+20 Bi", label: "visualizações acumuladas em post estático, vídeo, comunidades e distribuição" },
-    { n: "+1 Bi", label: "sessões no site do Bolavip Brasil em 2022, o recorde da operação" },
-    // Consolidado de TODAS as frentes. Não conflita com os "+160 Mi seguidores na
-    // rede" do case WolfLife, que é uma delas: por isso o rótulo diz "conjunto".
-    { n: "+200 Mi", label: "seguidores no conjunto das redes e comunidades digitais" },
+    // Somente números autorizados (ver docs/numeros-autorizados.md).
+    { n: "+1 Bi", label: "1 bilhão de sessões em 2022 só no Bolavip Brasil" },
+    { n: "+120 Mi", label: "pessoas alcançadas por duas operações digitais construídas e vendidas" },
     { n: "18 anos", label: "construindo cultura, comunidade, conteúdo e audiência digital" },
-    { n: "1º lugar", label: "em audiência esportiva digital do Brasil, dezembro de 2024" },
   ],
   note: "Números consolidados em 18 anos de projetos de cultura, comunidade, mídia digital e operações editoriais, somando redes sociais e sites. As métricas representam diferentes dimensões de alcance, distribuição, consumo e interação, e não devem ser lidas como pessoas únicas.",
   ctas: {
@@ -322,9 +273,7 @@ export const cases = {
       "Ibson fundou a operação e participou de sua venda em 2025, consolidando um ciclo de construção, escala e realização de valor.",
     ],
     provas: [
-      { n: "+160 Mi", t: "seguidores na rede" },
-      { n: "+15 Bi", t: "impressões" },
-      { n: "785 Mi", t: "alcance por mês" },
+      { n: "+120 Mi", t: "pessoas alcançadas pelas duas operações construídas e vendidas" },
       { n: "2025", t: "venda da operação" },
     ],
     aprendizado:
@@ -342,7 +291,7 @@ export const cases = {
     tag: "Mídia esportiva · Operação digital · M&A",
     body: [
       `Na ${FUTMARKETING_NAME}, Ibson cofundou a empresa, atuou como CEO e CSO e participou da construção, posicionamento e venda de uma operação brasileira de mídia esportiva digital. A parceria com a Futbol Sites começou em 2017, em paralelo à parceria com a 90min, e foi a origem de um ciclo de nove anos.`,
-      "Nas redes sociais da operação esportiva houve meses acima de 1 bilhão de impressões. Só em junho de 2026 foram 879 milhões de impressões e 42 milhões de visualizações de vídeo em um único mês.",
+      "Foram 1 bilhão de sessões em 2022 só no Bolavip Brasil. Em quase uma década, cerca de 100 bilhões de impressões em redes sociais (audiências gerenciadas, não seguidores próprios).",
       "A atuação envolveu a criação do site Antenados no Futebol, incluindo a escolha do nome e a concepção inicial do projeto, além da participação direta na chegada da Bolavip ao Brasil, entre 2017 e 2018, quando a marca já existia em países da América do Sul, mas ainda não havia sido consolidada no mercado brasileiro.",
       "O case mostra uma dimensão importante da sua trajetória: transformar visão editorial, audiência e oportunidade de mercado em ativo estratégico.",
       "A venda da operação foi noticiada pelo Yahoo Finance, funcionando como chancela externa da relevância do movimento dentro do mercado de mídia e marketing esportivo.",

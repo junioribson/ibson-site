@@ -12,7 +12,12 @@
 - Tema: sem escolha salva, segue `prefers-color-scheme`; o botão grava em `localStorage.theme` (mesma chave das páginas internas).
 - Âncoras antigas preservadas: `/#sobre`, `/#cases`, `/#artigos`, `/#mentoria`, `/#palestras`, `/#videos`, `/#contato`. O link "Vídeos" saiu do menu (a home v3 não tem seção de vídeos).
 - Imagens em `public/assets/home-v3/`, fontes OFL em `public/fonts/v3/`.
-- A seção "Últimos posts no LinkedIn" (Frente 2) não faz parte da home v3; os dados continuam em `src/data`, mas não aparecem na home.
+- Ordem das seções: abertura, números, trajetória, territórios, cases, tese, portas (mentoria/palestras), ideias (#artigos), **#linkedin** (últimos posts), social (eventos), **#recomendacoes** (âncora extra #depoimentos), contato.
+- **Carrossel do LinkedIn** (`src/components/v3/LinkedinCarrossel.astro`): 8 posts de `src/data/linkedin-posts.json` via `getContent(locale).linkedinPosts`; data de cada post derivada do URN (`BigInt(urn) >> 22n` = ms epoch, fuso America/Sao_Paulo); arte inteira (object-fit contain sobre fundo escuro). Atualização: ver FRENTE 2.
+- **Recomendações** (`src/components/v3/Recomendacoes.astro`): todas as falas de `src/data/testimonials.ts` (10 no arquivo; texto original integral, nunca traduzido), na ordem do arquivo; `destaque: true` dá selo e cartão maior (Nino Carvalho, Federico Grinberg, Jordan Gnat). Em ES/EN aparece a nota "Testimonios/Testimonials en el idioma original". O antigo bloco `.deps` (3 falas abreviadas e traduzidas) saiu da seção social. `/mentoria` e `/palestras` usam a mesma lista no bloco de depoimentos que já existia.
+- Os dois carrosséis usam `src/scripts/carrossel.ts` (scroll-snap nativo, setas, contador, barra, teclado, arrasto com mouse, sem ScrollTrigger) e `src/styles/carrossel-v3.css`.
+- **Páginas internas na linguagem v3** (dez/2026): `Nav.astro`/`Footer.astro` novos, `src/styles/inner-v3.css` (carregado por último em `Base.astro`) reaponta os tokens antigos para a paleta v3 e remove orbes, brilhos roxos e gradientes; botões retangulares em mono caixa-alta; fecho das landing pages em faixa roxa sólida; alvos de toque de 44 px.
+- **Números:** só os quatro autorizados podem aparecer. Lista e log de mudanças em `docs/numeros-autorizados.md`. Antes de publicar qualquer número novo, exigir documento-fonte.
 
 ## A missão (visão geral)
 Melhorar o posicionamento do Ibson Junior no Google e firmar a autoridade do nome
@@ -113,28 +118,20 @@ o engajamento fica concentrado no LinkedIn, o que também reforça a autoridade 
 
 ## FRENTE 2, Seção "Últimos posts no LinkedIn"  ✅ NO AR (8 posts reais)
 
-**Como está:** carrossel na home (após "Sobre", via `HomeContent.astro` → `LinkedinPosts.astro`, id="linkedin")
-com os 8 posts mais recentes (o componente faz `slice(0, 8)`), cada card = arte completa (sem corte),
-sem contagens, clique abre o post. Artes em `public/assets/posts/ibson-junior-post-<tema>.webp`, dados em
-`linkedinPosts.posts` (`content.ts`). Última atualização: 2026-07-09 (8 posts).
+**Como está (dez/2026):** carrossel na home v3 (`LinkedinCarrossel.astro`, id="linkedin", entre #ideias e #social, PT/ES/EN)
+com os 8 posts mais recentes, arte completa (sem corte), data real do post, sem contagens, clique abre o post.
+Artes em `public/assets/posts/ibson-junior-post-<slug>.webp`, dados em `src/data/linkedin-posts.json`
+(fonte única; `content.ts`, `content.es.ts` e `content.en.ts` derivam dele).
 
-### Como ATUALIZAR (fluxo PROVADO ao vivo, ~2 min). Gatilho: o Ibson diz "atualiza os posts".
-Depende do navegador logado (a página de atividades exige login; scraping anônimo não funciona).
-1. Extensão **Claude for Chrome** conectada (list_connected_browsers NÃO pode vir vazio) + Chrome logado no LinkedIn. "Logado" != "extensão conectada": é o ícone do Claude na barra que conecta à sessão.
-2. navigate `https://www.linkedin.com/in/ibson-junior/recent-activity/all/`. Rode JS **SÍNCRONO** com `JSON.stringify(...)` (o async retorna `{}` pela serialização do tool) que rola e lista os `[data-urn^="urn:li:activity"]` com imagem `media.licdn.com` (exceto displayphoto/framedphoto/EntityPhoto/company-logo/profile-banner): `urn` + texto.
-3. NOVOS = urn com imagem que NÃO estão nas urls de `content.ts`. Se nenhum, pare.
-4. `node scripts/update-linkedin-posts.mjs '[{"urn":"...","slug":"..."}]'` baixa a arte (og:image do permalink, sem login) como jpg.
-5. Converta jpg→webp com **sharp** (quality 82; não há cwebp), apague o jpg. Read na arte e escreva o ALT FIEL à frase (sem travessão): "Arte de post de Ibson Junior no LinkedIn: <frase>."
-6. `content.ts`: prepend os novos (mais recente primeiro), REMOVA os mais antigos p/ manter MÁX 8, apague os arquivos de imagem removidos, atualize "Última atualização".
-7. Regenere `public/sitemap-images.xml` (gerador varre artigos+palestras+posts/retratos/arquetipos). `npm run build`. Cheque rede `curl --interface en1 github`. `git push`. Verifique ao vivo a arte nova na home.
-
-### Automação dos posts (estado real, jul/2026)
-- **TETO REAL:** atualizar o site exige LER o LinkedIn do Ibson, que exige o **navegador logado**, que exige o **Mac ligado**. Logo, NÃO existe atualização com o computador desligado. Sem contorno.
-- **CronCreate** (agendador local) é **session-only**: morre ao fechar o Claude Code e expira em 7 dias, mesmo com `durable:true`. Headless não serve (extensão do Chrome é interativa). Não há serviço 24/7.
-- **Cadência combinada com o Ibson:** ele roda o gatilho "atualiza os posts" quando está no PC **seg/qua** (post sai 17h30, checar após 18h10). O post de **sábado** (9h30, ele fora) é pego **automaticamente na segunda**: o passo 3 adiciona TODOS os posts novos desde a última atualização (self-heal). Site fica no máx. 1 fim de semana atrás.
-- **Tarefa agendada PERSISTENTE (jul/2026):** `~/.claude/scheduled-tasks/atualizar-posts-linkedin/SKILL.md`, cron `10 18 * * 1,3` (seg E qua 18h10 local; o rótulo "só segunda" da UI é bug de humanização). Gravada em disco: sobrevive a fechar o Claude. Roda no app local quando aberto; se fechado no horário, roda na PRÓXIMA abertura (catch-up). Runbook completo e autossuficiente; usa `scripts/update-linkedin-posts.mjs` e `scripts/gen-sitemap-images.mjs`. Requer extensão Claude for Chrome conectada + logado no fire time, senão para e reporta (sem dados falsos). **Ação do Ibson:** clicar "Run now" 1x na seção Scheduled para pré-aprovar as ferramentas (browser/git), senão a 1ª rodada pausa em permissão. Gatilho manual continua: "atualiza os posts".
-- Existe também tarefa mensal pré-existente `artigos-linkedin-ibson` (cron `0 9 1 * *`, dia 1 às 9h) para ARTIGOS (não os posts). Não mexer sem revisar.
-- TETO que permanece: nada roda com o Mac desligado (login do LinkedIn exige o navegador logado). A tarefa é o melhor "persistente" possível: não morre, e faz a atualização de verdade quando o app abre com a extensão conectada.
+### Como ATUALIZAR (fluxo atual, sem navegador logado). Gatilho: o Ibson manda o link do post novo.
+A **lista** de posts do perfil só existe com login (a página pública de atividades devolve 999/authwall),
+então a descoberta de posts novos ainda exige o link ou o URN de cada post. Já a arte e o texto de UM
+post são públicos (og:image e og:description do permalink, com User-Agent de navegador).
+1. `node scripts/linkedin-add.mjs <url-ou-urn> [<url-ou-urn> ...]` (aceita permalink `feed/update/urn:li:activity:<URN>`, link `/posts/...-activity-<URN>-...` ou URN puro). Com um post só, dá para passar `--es="..." --en="..."` com a frase da arte traduzida.
+2. O script baixa a og:image, converte para webp (sharp, qualidade 82) com slug tirado do início do texto, descarta duplicatas, prepende no JSON com alt pt/es/en ("Arte de post de Ibson Junior no LinkedIn: <frase>"), mantém no máximo 8 (remove os mais antigos e apaga as imagens deles), atualiza `src/data/image-dims.json` e roda `scripts/gen-sitemap-images.mjs`.
+3. Se o console avisar que o alt em es/en repete o original, traduza à mão em `linkedin-posts.json`. Confira a arte e o alt (fiel à frase da imagem, sem travessão).
+4. `npm run build`, commit e PR.
+- Nunca inventar posts nem reações. O fluxo antigo (extensão Claude for Chrome logada + `update-linkedin-posts.mjs`) fica só como alternativa para DESCOBRIR posts novos sem o link; a tarefa agendada `atualizar-posts-linkedin` depende dele e do Mac ligado.
 
 ### (histórico) Estado anterior: CONSTRUÍDA, DESATIVADA (aguardava dados reais)
 

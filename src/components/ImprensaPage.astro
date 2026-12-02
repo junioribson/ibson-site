@@ -108,7 +108,7 @@ const EMAIL = "contato@ibsonjunior.com.br";
 
   /* Hero: texto + foto oficial em destaque. */
   .prs-hero { position: relative; overflow: hidden; padding: 128px 0 10px; background: var(--bg); }
-  .prs-orb { position: absolute; width: 46vw; height: 46vw; right: -14vw; top: -16vw; z-index: 0; border-radius: 50%; filter: blur(90px); background: radial-gradient(circle, #7b57f0, transparent 66%); opacity: 0.22; pointer-events: none; }
+  .prs-orb { position: absolute; width: 46vw; height: 46vw; right: -14vw; top: -16vw; z-index: 0; border-radius: 50%; filter: blur(90px); background: radial-gradient(circle, #3C096C, transparent 66%); opacity: 0.22; pointer-events: none; }
   :root[data-theme="light"] .prs-orb { opacity: 0.14; }
   .prs-hero .wrap { position: relative; z-index: 2; }
   .prs-back { display: block; width: fit-content; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 28px; }
@@ -136,18 +136,18 @@ const EMAIL = "contato@ibsonjunior.com.br";
 
   .prs-sec { padding: clamp(52px, 7vw, 88px) 0 0; }
   .prs-shead { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 22px; }
-  .prs-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(120deg, #6a2ee6, #c94f8a); box-shadow: 0 0 14px var(--glow); }
+  .prs-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(120deg, #3C096C, #A68BD3); box-shadow: 0 0 14px var(--glow); }
 
   /* Biografias. */
   .prs-bios { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .prs-bio-long { grid-column: 1 / -1; }
   .prs-bio { position: relative; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 22px 24px 24px; overflow: hidden; }
-  .prs-bio::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #6a2ee6, #c94f8a); opacity: 0.8; }
+  .prs-bio::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #3C096C, #A68BD3); opacity: 0.8; }
   .prs-bio header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
   .prs-bio-l { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
   .prs-copy { font-family: var(--font-sans); font-weight: 700; font-size: 12.5px; color: var(--heading); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: border-color 0.25s, color 0.25s, background 0.25s; }
   .prs-copy:hover { border-color: var(--accent); color: var(--accent); }
-  .prs-copy.ok { border-color: var(--accent); color: #fff; background: var(--accent); }
+  .prs-copy.ok { border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
   .prs-bio p { font-size: 15px; line-height: 1.66; color: var(--text); margin: 0 0 14px; }
   .prs-bio p:last-child { margin-bottom: 0; }
   .prs-bio-long #bio-long { columns: 2; column-gap: 36px; }
