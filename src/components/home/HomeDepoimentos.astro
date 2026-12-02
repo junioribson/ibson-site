@@ -1,0 +1,121 @@
+---
+// DEPOIMENTOS v5: uma citação grande por vez, em serifa, com troca suave (máscara
+// e opacidade) e controles anterior/próximo (home.ts). Todas as citações ficam no
+// HTML. Sem JS ou com movimento reduzido: faixa rolável com todas as citações.
+// Os botões recebem nome acessível dos botões do carrossel do LinkedIn
+// (aria-labelledby), sem criar rótulos novos.
+import { testimonials, LINKEDIN_PROFILE } from "../../data/testimonials";
+import { t } from "../../i18n/ui";
+import { normalizeLocale } from "../../i18n/utils";
+import Icon from "../Icon.astro";
+import { splitLast } from "./util";
+const ui = t(normalizeLocale(Astro.currentLocale));
+const [head, last] = splitLast(ui.depoTitle);
+import MarcaIJ from "./MarcaIJ.astro";
+---
+
+<section class="hd hz-ch" id="depoimentos">
+  <div class="hx-wrap hd-head">
+    <div>
+      <div class="hx-kick" data-rise>{ui.kickerDepoimentos}</div>
+      <h2 class="hx-h2 hd-h2" id="hd-title" data-mask>{head} <span class="hx-em">{last}</span></h2>
+    </div>
+    <p class="hd-note" data-rise><Icon name="linkedin" class="hd-li" /> {ui.depoNote}</p>
+  </div>
+  <div class="hx-wrap">
+    <div class="hd-stage hud" data-hd>
+      <MarcaIJ mode="fill" class="hd-seal" />
+      <div class="hd-main">
+      <div class="hd-list" data-hd-list tabindex="0" role="region" aria-labelledby="hd-title" aria-live="polite">
+        {
+          testimonials.map((d, i) => (
+            <figure class:list={["hd-card", { "is-on": i === 0 }]} data-hd-item>
+              <div class="hd-top">
+                <span class:list={["hd-tag", d.kind === "rec" ? "is-rec" : "is-comment"]}>
+                  {d.kind === "rec" ? ui.depoRec : ui.depoComment}
+                </span>
+                <span class="hd-via"><Icon name="linkedin" class="hd-li" /> LinkedIn</span>
+              </div>
+              <blockquote>{d.quote}</blockquote>
+              <figcaption>
+                <span class="hd-name">{d.name}</span>
+                <span class="hd-role">{d.headline}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      </div>
+      <div class="hd-side">
+      <MarcaIJ mode="fill" class="hd-big" />
+      <div class="hd-ctrl">
+        <button class="hx-arrow" type="button" data-hd-prev aria-labelledby="hl-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <span class="hd-timer" aria-hidden="true"><i data-hd-bar></i></span>
+        <span class="hd-count" aria-hidden="true"><b data-hd-i>01</b><i></i><span>{String(testimonials.length).padStart(2, "0")}</span></span>
+        <button class="hx-arrow" type="button" data-hd-next aria-labelledby="hl-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+      </div>
+    </div>
+    <a class="hx-btn hx-btn-ink hd-all" href={LINKEDIN_PROFILE} target="_blank" rel="noopener">
+      {ui.depoCta} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hd-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+  .hd-h2 { margin-top: 22px; }
+  .hd-note { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.6; color: var(--soft); max-width: 46ch; justify-self: end; }
+  .hd-note :global(.hd-li) { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 3px; color: var(--accent); }
+  .hd-stage { margin-top: clamp(44px, 5vw, 80px); padding: clamp(36px, 5vw, 72px) clamp(24px, 6vw, 96px); --cut: 40px; }
+  .hd-timer { flex: 1; max-width: 320px; height: 2px; background: var(--hud-line); position: relative; overflow: hidden; order: 3; }
+  .hd-timer i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--plum), var(--gold)); transform-origin: 0 50%; transform: scaleX(0); }
+  :global(.is-paused) .hd-timer i { opacity: 0.45; }
+  .hd-stage :global(.hd-seal) { position: absolute; width: 40px; height: auto; left: clamp(24px, 6vw, 96px); top: clamp(22px, 3vw, 38px); color: var(--plum); }
+  :global(:root[data-theme="dark"]) .hd-stage :global(.hd-seal) { color: var(--lav-2); }
+  .hd-list { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 30px 0 10px; }
+  .hd-card { flex: 0 0 min(88%, 760px); scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; gap: 22px; }
+  .hd-top { display: flex; align-items: center; gap: 16px; }
+  .hd-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .hd-via { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--dim); }
+  .hd-via :global(.hd-li) { width: 14px; height: 14px; }
+  .hd-card blockquote { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2vw, 32px); line-height: 1.35; letter-spacing: -0.02em; color: var(--ink); max-width: 34ch; text-wrap: pretty; }
+  .hd-card blockquote::before { content: "\201C"; color: var(--accent); }
+  .hd-card blockquote::after { content: "\201D"; color: var(--accent); }
+  .hd-card figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px solid var(--hud-line-strong); max-width: 520px; }
+  .hd-name { font-weight: 800; font-size: 15.5px; color: var(--ink); }
+  .hd-role { font-family: var(--font-mono); font-size: 11px; line-height: 1.55; color: var(--dim); }
+  .hd-ctrl { display: none; align-items: center; gap: 16px; margin-top: 34px; }
+  .hd-count { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--dim); }
+  .hd-count b { font-weight: 400; color: var(--accent); }
+  .hd-count i { width: 40px; height: 1px; background: var(--gold); }
+  .hd-side { display: none; }
+  @media (min-width: 1024px) {
+    .hd-stage { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+    .hd-stage :global(.hd-seal) { display: none; }
+    .hd-card blockquote { font-size: clamp(24px, 2.3vw, 36px); max-width: 30ch; }
+    .hd-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; align-self: stretch; padding: 36px 24px; border-left: 1px solid var(--hud-line); }
+    .hd-side :global(.hd-big) { width: min(78%, 240px); height: auto; color: var(--plum); filter: drop-shadow(0 24px 40px rgba(60, 9, 108, 0.25)); }
+    :global(:root[data-theme="dark"]) .hd-side :global(.hd-big) { color: var(--lav-2); }
+    .hd-side .hd-ctrl { margin-top: 0; flex-wrap: wrap; justify-content: center; }
+    .hd-side .hd-count { font-size: 15px; }
+    .hd-side .hd-count b { font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: -0.04em; }
+    .hd-side .hd-timer { order: 4; flex: 1 1 100%; max-width: 260px; }
+    .hd-list { padding-top: 0; }
+  }
+  @media (max-width: 1023px) {
+    .hd-side { display: contents; }
+    .hd-side :global(.hd-big) { display: none; }
+  }
+  .hd-all { margin-top: clamp(32px, 4vw, 48px); }
+  :global(.hd-js) .hd-ctrl { display: flex; }
+  :global(.hd-js) .hd-list { display: grid; overflow: visible; }
+  :global(.hd-js) .hd-card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(18px); clip-path: inset(0 0 100% 0); transition: opacity 0.6s var(--e), transform 0.9s var(--e), clip-path 0.9s var(--e), visibility 0s 0.9s; }
+  :global(.hd-js) .hd-card:global(.is-on) { opacity: 1; visibility: visible; transform: none; clip-path: inset(0 0 -10% 0); transition: opacity 0.7s var(--e) 0.15s, transform 0.9s var(--e) 0.15s, clip-path 1s var(--e) 0.15s, visibility 0s; }
+  @media (max-width: 760px) {
+    .hd-head { grid-template-columns: 1fr; gap: 16px; }
+    .hd-note { justify-self: start; }
+    .hd-all { width: 100%; }
+    .hd-stage { border-radius: var(--hx-r-md); }
+  }
+</style>

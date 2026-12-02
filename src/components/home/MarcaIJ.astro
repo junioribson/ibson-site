@@ -1,0 +1,47 @@
+---
+// Logomarca oficial IJ (o I e o J que formam o pico), vetorizada da PNG oficial.
+// Três peças: haste do I, J e o losango do pingo. Sempre decorativa (aria-hidden).
+// Modos:
+//  - "fill": preenchida com currentColor.
+//  - "line": só contorno (stroke), pronta para desenhar traço a traço com
+//    stroke-dasharray (pathLength=1 normaliza o comprimento de cada peça).
+//  - "draw": contorno + preenchimento em camadas (o CSS da home anima o traço e
+//    depois acende o preenchimento, peça por peça).
+// Para usar como máscara de foto, use a URL /assets/logo/logo-ij.svg no CSS
+// (mask-image), como faz a classe .hz-ijmask.
+interface Props {
+  mode?: "fill" | "line" | "draw";
+  class?: string;
+  stroke?: number;
+}
+const { mode = "fill", class: cls = "", stroke = 2 } = Astro.props;
+export const IJ_PIECES = [
+  "M72.2 661.8 L0 662 L270 192.3 L293 155.8 L364 282.5 L144.5 661.5Z",
+  "M462.1 661.3 L170 660.1 L241.8 536.5 L534.1 536 L535.2 533 L462 405.1 L417.2 473 L348 348.2 L461.3 155.9 L754.1 660.2Z",
+  "M378 250 L306 123.7 L378.8 0 L450.3 123.5Z",
+];
+---
+
+<svg
+  class:list={["ij", `ij-${mode}`, cls]}
+  viewBox="-8 -8 770 678"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  {
+    (mode === "fill" || mode === "draw") && (
+      <g class="ij-fill" fill="currentColor">
+        {IJ_PIECES.map((d, i) => <path class={`ij-p ij-p${i}`} d={d} />)}
+      </g>
+    )
+  }
+  {
+    (mode === "line" || mode === "draw") && (
+      <g class="ij-line" stroke="currentColor" stroke-width={stroke} stroke-linejoin="round" vector-effect="non-scaling-stroke">
+        {IJ_PIECES.map((d, i) => <path class={`ij-s ij-s${i}`} d={d} pathLength="1" vector-effect="non-scaling-stroke" />)}
+      </g>
+    )
+  }
+</svg>

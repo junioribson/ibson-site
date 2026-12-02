@@ -1,0 +1,246 @@
+---
+// CASES v5: o momento de maior impacto. Rolagem fixa com troca de cena: o painel
+// visual fica parado à esquerda (sticky nativo) e troca de case conforme o texto
+// corre à direita. Em cada troca, a imagem é revelada por máscara, a logo e o
+// número protagonista entram em escala e os contadores disparam (home.ts).
+// Celular, sem JS ou movimento reduzido: cada cena fica acima do seu texto.
+import { getContent } from "../../i18n/utils";
+import { t as tr } from "../../i18n/ui";
+import { splitLast } from "./util";
+import { curto } from "./curto";
+import { normalizeLocale } from "../../i18n/utils";
+const { cases } = getContent(Astro.currentLocale);
+const ui = tr(Astro.currentLocale);
+const { wolflife: w, tiktok: t, footmarketing: f } = cases;
+const [head, last] = splitLast(cases.title);
+import MarcaIJ from "./MarcaIJ.astro";
+---
+
+<section class="hk" id="cases">
+  <div class="hx-wrap">
+    <div class="hk-head">
+      <div class="hx-kick" data-rise>{ui.kickerCases}</div>
+      <h2 class="hx-h2 hk-h2" data-mask>{head} <span class="hx-em">{last}</span></h2>
+      <p class="hk-sub" data-rise>{cases.subtitle}</p>
+    </div>
+  </div>
+  <div class="hx-wrap">
+    <div class="hk-story" data-hk>
+      <div class="hk-screen">
+        <div class="hk-nav" data-hk-nav></div>
+        <!-- Cena 1: WolfLife (celular com a marca + diagrama de alcance em escala + painel de números) -->
+        <div class="hk-scene hk-s-wolf is-on" data-hk-scene style="--o:1">
+          <div class="phone hk-phone hk-logo-in">
+            <div class="phone-screen hk-wolf-screen">
+              <span class="hk-logo-tile"><img class="hk-logo" src="/assets/logo/wolflife.png" alt="WolfLife" width="460" height="447" loading="lazy" /></span>
+              <div class="hk-tag">{w.tag}</div>
+              <span class="hk-feed" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="hk-wolf-data">
+            <svg class="hk-scale hk-big-in" viewBox="0 0 360 210" aria-hidden="true">
+              <circle class="hk-ring" cx="128" cy="105" r="96" />
+              <circle class="hk-ring hk-ring-2" cx="262" cy="132" r="25" />
+              <circle class="hk-ring hk-ring-3" cx="318" cy="150" r="11" />
+              <line x1="224" y1="105" x2="237" y2="122" /><line x1="287" y1="138" x2="307" y2="146" />
+              <text x="128" y="112" text-anchor="middle" class="hk-sc-big">{w.provas[1].n}</text>
+              <text x="262" y="92" text-anchor="middle">{w.provas[2].n}</text>
+              <text x="318" y="128" text-anchor="middle">{w.provas[0].n}</text>
+            </svg>
+            <div class="hk-stats hud hk-big-in">
+              {w.provas.map((p, i) => (
+                <div class="hk-stat"><div class="hk-n" data-hx-count>{p.n}</div><div class="hk-t">{p.t}</div><span class="hud-bar" aria-hidden="true" style={`--v:${[0.62, 1, 0.82, 0.4][i]}`}><i></i></span></div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <!-- Cena 2: TikTok (celular escuro com a pintura a óleo + número gigante em anel) -->
+        <div class="hk-scene hk-s-tt" data-hk-scene style="--o:3">
+          <div class="phone hk-phone hk-phone-dark hk-logo-in">
+            <div class="phone-screen hk-tt-screen">
+              <img class="hk-tt-art" src="/assets/home-v6/oleo-impasto-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async" />
+              <span class="hk-tt-logo-w">
+              <svg class="hk-tt-logo" viewBox="0 0 48 48" role="img" aria-label="TikTok" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#B49BD3" transform="translate(-1.2 -1.2)" d="M33.5 8.2c1.3 2.4 3.4 4.2 6 4.9v6.3c-2.5-.1-4.9-.9-7-2.3v10.2c0 5.9-4.8 10.7-10.7 10.7S11.1 33.4 11.1 27.5 15.9 16.8 21.8 16.8c.5 0 1 0 1.5.1v6.5c-.5-.2-1-.2-1.5-.2-2.4 0-4.3 1.9-4.3 4.3s1.9 4.3 4.3 4.3 4.3-1.9 4.3-4.3V6.5h6.4c0 .6.1 1.2.2 1.7z"/>
+                <path fill="#B0925E" transform="translate(1.2 1.2)" d="M33.5 8.2c1.3 2.4 3.4 4.2 6 4.9v6.3c-2.5-.1-4.9-.9-7-2.3v10.2c0 5.9-4.8 10.7-10.7 10.7S11.1 33.4 11.1 27.5 15.9 16.8 21.8 16.8c.5 0 1 0 1.5.1v6.5c-.5-.2-1-.2-1.5-.2-2.4 0-4.3 1.9-4.3 4.3s1.9 4.3 4.3 4.3 4.3-1.9 4.3-4.3V6.5h6.4c0 .6.1 1.2.2 1.7z"/>
+                <path fill="#fff" d="M33.5 8.2c1.3 2.4 3.4 4.2 6 4.9v6.3c-2.5-.1-4.9-.9-7-2.3v10.2c0 5.9-4.8 10.7-10.7 10.7S11.1 33.4 11.1 27.5 15.9 16.8 21.8 16.8c.5 0 1 0 1.5.1v6.5c-.5-.2-1-.2-1.5-.2-2.4 0-4.3 1.9-4.3 4.3s1.9 4.3 4.3 4.3 4.3-1.9 4.3-4.3V6.5h6.4c0 .6.1 1.2.2 1.7z"/>
+              </svg>
+              </span>
+              <span class="hk-feed hk-feed-dark" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="hk-tt-nums hk-big-in">
+            <svg class="hk-tt-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" /><circle class="hk-tt-arc" cx="100" cy="100" r="92" pathLength="100" /></svg>
+            <div class="hk-tt-num"><span data-hx-count>9</span> <em>Bi+</em></div>
+            <div class="hk-tt-sub">{ui.casesViews}</div>
+          </div>
+        </div>
+        <!-- Cena 3: Futmarketing (painel HUD de operação com a marca e gráfico) -->
+        <div class="hk-scene hk-s-fut" data-hk-scene style="--o:5">
+          <div class="hk-fut-panel hud hud-dark hk-logo-in">
+            <div class="hk-fut-plate">
+              <img class="hk-fut-logo" src="/assets/logo/futmarketing.png" alt="Futmarketing" width="360" height="334" loading="lazy" />
+            </div>
+            <svg class="hk-chart" viewBox="0 0 300 120" aria-hidden="true">
+              <path class="hk-chart-a" d="M0 110 L30 100 L60 104 L90 86 L120 90 L150 66 L180 70 L210 44 L240 50 L270 22 L300 12" pathLength="100" />
+              <g class="hk-chart-b">{[18, 30, 26, 44, 40, 58, 54, 76, 70, 92].map((h, i) => <rect x={i * 30 + 8} y={118 - h} width="14" height={h} rx="2" />)}</g>
+            </svg>
+          </div>
+          <div class="hk-fut-tag hk-big-in">{f.tag}</div>
+        </div>
+      </div>
+
+      <div class="hk-texts">
+        <article class="hk-step" data-hk-step style="--o:2">
+          <div class="hk-step-in">
+            {w.body.map((p) => <p>{p}</p>)}
+            <div class="hk-learn"><b>{ui.casesLearnLabel}</b> {w.aprendizado}</div>
+            <a class="hx-btn hx-btn-gold hk-btn" href={w.cta.href} target="_blank" rel="noopener">
+              {w.cta.label} ↗
+            </a>
+          </div>
+        </article>
+        <article class="hk-step" data-hk-step style="--o:4">
+          <div class="hk-step-in">
+            <div class="hk-tt-k">{t.name}</div>
+            <p class="hk-tt-p">{t.body}</p>
+          </div>
+        </article>
+        <article class="hk-step" data-hk-step style="--o:6">
+          <div class="hk-step-in">
+            <h3 class="hk-fut-h3">{f.name}</h3>
+            <div class="hk-fut-body">
+              {curto(normalizeLocale(Astro.currentLocale)).futmarketing.map((p) => <p>{p}</p>)}
+            </div>
+            <a class="hx-btn hx-btn-ink hk-fut-cta" href={f.cta.href} target="_blank" rel="noopener">{f.cta.label} ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hk { padding: clamp(40px, 5vw, 80px) 0 clamp(96px, 10vw, 150px); }
+  .hk-head { max-width: 1000px; margin-bottom: clamp(44px, 5vw, 72px); }
+  .hk-h2 { margin-top: 24px; font-size: clamp(34px, 4.6vw, 76px); }
+  .hk-sub { margin-top: 22px; font-size: 17px; line-height: 1.65; color: var(--soft); max-width: 56ch; }
+
+  /* Estrutura padrão (empilhada): cena, texto, cena, texto */
+  .hk-story { display: flex; flex-direction: column; gap: 28px; }
+  .hk-screen, .hk-texts { display: contents; }
+  .hk-nav { display: none; }
+  .hk-scene {
+    order: var(--o); position: relative; overflow: hidden; min-height: 520px; padding: clamp(24px, 3vw, 44px);
+    display: flex; align-items: center; justify-content: center; gap: clamp(18px, 3vw, 40px);
+    clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 48px 100%, 0 calc(100% - 48px));
+  }
+  .hk-step { order: var(--o); }
+  .hk-step-in { max-width: 560px; padding: 8px 0 40px; }
+
+  .hk-phone { width: clamp(180px, 17vw, 250px); }
+
+  /* Cena WolfLife */
+  .hk-s-wolf { background: linear-gradient(160deg, var(--lav-0), var(--lav-1) 60%, var(--sand-0)); }
+  :global(:root[data-theme="dark"]) .hk-s-wolf { background: linear-gradient(160deg, #241a2e, #1b130d); }
+  .hk-wolf-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px 16px 20px; background: radial-gradient(90% 60% at 50% 30%, #5A2A8C, var(--plum) 50%, var(--plum-deep)); }
+  .hk-logo-tile { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.12), 0 20px 40px -18px rgba(0, 0, 0, 0.6); }
+  .hk-logo { width: 66px; height: auto; }
+  .hk-tag { font-family: var(--font-mono); font-size: 10px; line-height: 1.5; letter-spacing: 0.16em; text-transform: uppercase; color: #F2ECF8; text-align: center; max-width: 22ch; }
+  .hk-feed { display: grid; gap: 7px; width: 100%; margin-top: auto; }
+  .hk-feed i { display: block; height: 30px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.12); }
+  .hk-feed i:nth-child(2) { width: 82%; } .hk-feed i:nth-child(3) { width: 64%; }
+  .hk-wolf-data { display: flex; flex-direction: column; gap: 18px; width: min(100%, 380px); }
+  .hk-scale { width: 100%; height: auto; overflow: visible; }
+  .hk-scale circle { fill: rgba(60, 9, 108, 0.08); stroke: var(--plum); stroke-width: 1.2; }
+  .hk-scale .hk-ring-2 { fill: rgba(176, 146, 94, 0.18); stroke: var(--gold); }
+  .hk-scale .hk-ring-3 { fill: rgba(60, 9, 108, 0.3); }
+  .hk-scale line { stroke: var(--hud-line-strong); stroke-dasharray: 3 3; }
+  .hk-scale text { font-family: var(--font-mono); font-size: 12px; fill: var(--soft); }
+  .hk-scale .hk-sc-big { font-family: var(--display); font-weight: 800; font-size: 34px; fill: var(--plum); letter-spacing: -0.03em; }
+  :global(:root[data-theme="dark"]) .hk-scale circle { stroke: var(--lav-2); }
+  :global(:root[data-theme="dark"]) .hk-scale .hk-sc-big { fill: var(--lav-2); }
+  .hk-stats { display: grid; grid-template-columns: 1fr 1fr; padding: 6px; }
+  .hk-stat { padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .hk-stat:nth-child(odd) { border-right: 1px solid var(--hud-line); }
+  .hk-stat:nth-child(-n + 2) { border-bottom: 1px solid var(--hud-line); }
+  .hk-n { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 2.3vw, 38px); line-height: 1; letter-spacing: -0.04em; color: var(--accent); white-space: nowrap; }
+  .hk-t { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+  .hk-stat .hud-bar { margin-top: 6px; }
+
+  /* Cena TikTok */
+  .hk-s-tt { background: linear-gradient(160deg, #2A0B47, var(--plum-deep) 60%, #170229); color: var(--d-ink); }
+  .hk-phone-dark { background: linear-gradient(150deg, #4a3a5a, #0c0612 60%); }
+  .hk-tt-screen { background: #120a0a; display: grid; place-items: center; }
+  .hk-tt-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.75; }
+  .hk-tt-logo-w { position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 24px; background: rgba(18, 10, 10, 0.72); border: 1px solid rgba(214, 198, 232, 0.25); }
+  .hk-tt-logo-w :global(.hk-tt-logo) { width: 52px; height: 52px; }
+  .hk-feed-dark { position: absolute; left: 16px; right: 16px; bottom: 18px; width: auto; }
+  .hk-tt-nums { position: relative; display: grid; place-items: center; text-align: center; width: clamp(220px, 22vw, 330px); aspect-ratio: 1; }
+  .hk-tt-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .hk-tt-ring circle { fill: none; stroke: var(--d-line); stroke-width: 1.5; }
+  .hk-tt-ring .hk-tt-arc { stroke: var(--gold-hi); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 8; }
+  .hk-tt-num { position: relative; font-family: var(--display); font-weight: 800; font-size: clamp(64px, 6.4vw, 110px); line-height: 0.9; letter-spacing: -0.05em; white-space: nowrap; }
+  .hk-tt-num em { font-style: normal; color: var(--gold-hi); }
+  .hk-tt-sub { position: relative; margin-top: 12px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--d-soft); max-width: 18ch; }
+
+  /* Cena Futmarketing */
+  .hk-s-fut { background: radial-gradient(70% 70% at 50% 30%, #fff, var(--lav-1)); flex-direction: column; }
+  :global(:root[data-theme="dark"]) .hk-s-fut { background: radial-gradient(70% 70% at 50% 40%, #33254a, #1e1528); }
+  .hk-fut-panel { width: min(100%, 420px); padding: 30px; display: grid; gap: 22px; background: linear-gradient(160deg, #4A1580, var(--plum-deep)); --cut: 30px; }
+  .hk-fut-plate { width: 52%; margin: 0 auto; }
+  .hk-fut-logo { width: 100%; height: auto; }
+  .hk-chart { width: 100%; height: auto; }
+  .hk-chart-a { fill: none; stroke: var(--gold-hi); stroke-width: 2; }
+  .hk-chart-b rect { fill: rgba(214, 198, 232, 0.28); }
+  .hk-fut-tag { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); text-align: center; max-width: 40ch; }
+
+  /* Textos */
+  .hk-step p { font-size: 17px; line-height: 1.8; color: var(--soft); margin-bottom: 16px; }
+  .hk-step p:first-child { font-family: var(--display); font-weight: 700; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+  .hk-learn { margin-top: 26px; padding: 20px 22px; border: 1px solid var(--hud-line); border-left: 3px solid var(--accent); background: var(--glass); font-size: 16px; line-height: 1.6; color: var(--ink); }
+  .hk-learn b { font-family: var(--font-mono); font-weight: 400; font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 6px; }
+  .hk-btn, .hk-fut-cta { margin-top: 28px; }
+  .hk-tt-k { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 3vw, 48px); line-height: 1.05; letter-spacing: -0.035em; color: var(--ink); }
+  .hk-step .hk-tt-p { margin-top: 18px; font-family: var(--font-sans); font-weight: 400; font-size: 17px; letter-spacing: 0; color: var(--soft); }
+  .hk-fut-h3 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 3.4vw, 56px); line-height: 1; letter-spacing: -0.04em; color: var(--ink); }
+  .hk-fut-body { margin-top: 22px; }
+
+  /* Indicador de etapas (botões criados pelo home.ts) */
+  .hk-nav :global(button) { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--dim); }
+  .hk-nav :global(button span) { display: block; width: 46px; height: 2px; background: var(--hud-line); position: relative; overflow: hidden; }
+  .hk-nav :global(button span i) { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  .hk-nav :global(button.is-on) { color: var(--accent); }
+  .hk-nav :global(button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* Modo fixo (desktop + JS + movimento permitido). Cada etapa de texto tem
+     altura mínima de 90vh + 1,2vh por palavra (home.ts). O texto fica parado
+     (sticky): o curto, centrado; o longo corre normalmente até o fim aparecer
+     e então para ali (top negativo), sem área vazia. */
+  :global(.hk-pin).hk-story { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 90px); align-items: start; }
+  :global(.hk-pin) .hk-screen { display: grid; grid-template-rows: auto 1fr; position: sticky; top: 92px; height: calc(100vh - 116px); max-height: 780px; }
+  :global(.hk-pin) .hk-nav { display: flex; gap: 6px; grid-row: 1; margin-bottom: 10px; }
+  :global(.hk-pin) .hk-texts { display: block; }
+  :global(.hk-pin) .hk-scene { grid-row: 2; grid-column: 1; min-height: 0; opacity: 0; visibility: hidden; clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); transition: opacity 0.6s var(--e), clip-path 1.1s var(--e), visibility 0s 1.1s; }
+  :global(.hk-pin) .hk-scene:global(.is-on) { opacity: 1; visibility: visible; z-index: 1; clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 48px 100%, 0 calc(100% - 48px)); transition: opacity 0.6s var(--e), clip-path 1.1s var(--e), visibility 0s; }
+  :global(.hk-pin) .hk-logo-in { opacity: 0; transform: translateY(60px) scale(0.92); transition: opacity 0.8s var(--e) 0.3s, transform 1.2s var(--e) 0.3s; }
+  :global(.hk-pin) .hk-big-in { opacity: 0; transform: translateX(40px); transition: opacity 0.9s var(--e) 0.55s, transform 1.2s var(--e) 0.55s; }
+  :global(.hk-pin) .hk-tt-arc { transition: stroke-dashoffset 1.6s var(--e) 0.6s; stroke-dashoffset: 100; }
+  :global(.hk-pin) .hk-scene:global(.is-on) :is(.hk-logo-in, .hk-big-in) { opacity: 1; transform: none; }
+  :global(.hk-pin) .hk-scene:global(.is-on) .hk-tt-arc { stroke-dashoffset: 8; }
+  :global(.hk-pin) .hk-step { display: block; }
+  :global(.hk-pin) .hk-step { padding-top: 6vh; }
+  :global(.hk-pin) .hk-step-in { padding: 0; position: sticky; top: var(--park, 120px); }
+
+  @media (max-width: 760px) {
+    .hk-scene { min-height: 0; flex-direction: column; padding: 30px 18px; clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); }
+    .hk-s-wolf, .hk-s-tt { flex-direction: row; flex-wrap: wrap; }
+    .hk-phone { width: min(44vw, 190px); }
+    .hk-wolf-data { width: 100%; }
+    .hk-n { font-size: clamp(24px, 7vw, 32px); }
+    .hk-t { font-size: 9.5px; }
+    .hk-tt-nums { width: min(72vw, 260px); }
+    .hk-tt-num { font-size: clamp(56px, 16vw, 84px); }
+    .hk-btn, .hk-fut-cta { width: 100%; }
+  }
+</style>

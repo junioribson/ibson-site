@@ -1,0 +1,185 @@
+---
+// CONTATO v5: papel claro com a logomarca IJ como marca-d'água grande, título
+// gigante em serifa, rotas como lista de linhas e formulário em cartão flutuante. Contato: rotas claras por intenção + formulário.
+// O formulário envia de verdade via Web3Forms (fetch no submit, sem recarregar a
+// página), com honeypot anti-spam e feedback ao visitante. Fallback: e-mail direto.
+import { getContent } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+const { contact } = getContent(Astro.currentLocale);
+const ui = t(Astro.currentLocale);
+// Cada botão de rota rápida aponta para um índice de contact.subjects (mesma
+// ordem em todos os idiomas): [palestra, mentoria, entrevista, conselho].
+const QB_TO_SUBJECT = [0, 1, 3, 2];
+import MarcaIJ from "./MarcaIJ.astro";
+import Icon from "../Icon.astro";
+import { waLink } from "../../data/whatsapp";
+import { splitLast } from "./util";
+const [cHead, cLast] = splitLast(contact.title);
+---
+
+<section class="hct hz-ch" id="contato">
+  <MarcaIJ mode="fill" class="hz-water hct-water hz-drift" />
+  <div class="hx-wrap hct-in">
+      <div class="hx-kick" data-rise>{ui.kickerContato}</div>
+      <h2 class="hct-h2" data-mask>{cHead} <span class="hx-em">{cLast}</span></h2>
+      <p class="hct-lead" data-rise>{contact.subtitle}</p>
+      <div class="hct-grid">
+        <div class="hct-quick" data-rise>
+          <a class="hq-btn hq-li" href={contact.linkedin} target="_blank" rel="noopener">
+            <span class="hq-l"><Icon name="linkedin" class="hq-ic" /> {ui.connectLinkedin}</span>
+            <span class="hq-arr">↗</span>
+          </a>
+          <a class="hq-btn hq-wa" href={waLink(ui.waPrefill)} target="_blank" rel="noopener">
+            <span class="hq-l"><Icon name="whatsapp" class="hq-ic" /> {ui.ctaWhats}</span>
+            <span class="hq-arr">↗</span>
+          </a>
+          {
+            contact.quickButtons.map((label, i) => (
+              <a href="#form-contato" data-subject={contact.subjects[QB_TO_SUBJECT[i] ?? 0]} class="hq-btn">
+                {label} <span class="hq-arr">→</span>
+              </a>
+            ))
+          }
+          <a href={`mailto:${contact.email}`} class="hq-btn hq-mail">
+            {contact.email} <span class="hq-arr">↗</span>
+          </a>
+        </div>
+
+      <form class="hc-form" data-rise id="form-contato">
+        <input type="hidden" name="access_key" value="ae5d5592-e6e5-4e58-bd78-d24f8240874c" />
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+        <div>
+          <label for="cf-nome">{ui.formName}</label>
+          <input id="cf-nome" name="nome" type="text" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="cf-empresa">{ui.formCompany}</label>
+          <input id="cf-empresa" name="empresa" type="text" autocomplete="organization" />
+        </div>
+        <div>
+          <label for="cf-email">{ui.formEmail}</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div>
+          <label for="cf-whats">WhatsApp</label>
+          <input id="cf-whats" name="whatsapp" type="tel" autocomplete="tel" />
+        </div>
+        <div class="full">
+          <label for="cf-assunto">{ui.formSubject}</label>
+          <select id="cf-assunto" name="assunto">
+            {contact.subjects.map((s) => <option value={s}>{s}</option>)}
+          </select>
+        </div>
+        <div class="full">
+          <label for="cf-msg">{ui.formMessage}</label>
+          <textarea id="cf-msg" name="mensagem" required></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit" class="hx-btn hx-btn-gold hc-send">{ui.formSend}</button>
+          <span class="note">{contact.support}</span>
+        </div>
+      </form>
+      </div>
+  </div>
+</section>
+
+<style>
+  .hct { overflow: clip; }
+  :global(:root[data-theme="dark"]) .hct :global(.hct-water) { opacity: 0.03; }
+  .hct :global(.hct-water) { position: absolute; width: min(90vw, 1200px); height: auto; right: -20%; top: 4%; opacity: 0.05; }
+  .hct-in { position: relative; z-index: 1; }
+  .hct-h2 { margin-top: 26px; font-family: var(--display); font-weight: 800; font-size: clamp(46.08px, 7.92vw, 136.8px); line-height: 0.95; letter-spacing: -0.045em; color: var(--ink); max-width: 12ch; }
+  .hct-lead { margin-top: 28px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.6; color: var(--soft); max-width: 52ch; }
+  .hct-grid { margin-top: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); row-gap: 40px; align-items: start; }
+  .hct-quick { grid-column: 1 / span 5; display: flex; flex-direction: column; border-top: 1px solid var(--gold); }
+  .hq-btn {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 64px; padding: 0 4px;
+    border-bottom: 1px solid var(--line); font-weight: 700; font-size: 16px; color: var(--ink);
+    transition: color 0.3s, padding 0.5s var(--e);
+  }
+  .hq-btn:hover { color: var(--accent); padding-left: 14px; }
+  .hq-l { display: inline-flex; align-items: center; gap: 12px; }
+  .hq-btn :global(.hq-ic) { width: 18px; height: 18px; color: var(--accent); }
+  .hq-arr { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); font-size: 14px; flex: 0 0 auto; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+  .hq-btn:hover .hq-arr { background: var(--plum); color: var(--white); border-color: var(--plum); }
+  .hq-mail { font-family: var(--font-mono); font-size: 14px; font-weight: 400; word-break: break-all; }
+  .hc-form {
+    grid-column: 7 / span 6; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--hx-r-md); background: var(--card); box-shadow: var(--shadow); border: 1px solid var(--line-2);
+  }
+  .hc-form :global(.full) { grid-column: 1 / -1; }
+  .hc-form :global(label) { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--soft); }
+  .hc-form :global(input), .hc-form :global(select), .hc-form :global(textarea) {
+    width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 12px; font: inherit; font-size: 15.5px;
+    color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .hc-form :global(select) { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .hc-form :global(textarea) { min-height: 140px; resize: vertical; }
+  .hc-form :global(input:focus), .hc-form :global(select:focus), .hc-form :global(textarea:focus) { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(60, 9, 108, 0.15); }
+  .hc-form :global(.actions) { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
+  .hc-form :global(.note) { flex: 1 1 220px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--dim); }
+  @media (max-width: 960px) { .hct-quick, .hc-form { grid-column: 1 / -1; } }
+  @media (max-width: 620px) {
+    .hc-form { grid-template-columns: 1fr; }
+    .hc-form :global(.hc-send) { width: 100%; }
+    .hq-btn { font-size: 15px; }
+    .hct-h2 { font-size: clamp(34px, 11.4vw, 60px); line-height: 0.98; }
+  }
+</style>
+
+<script define:vars={{ email: contact.email, successMsg: ui.formSuccess }}>
+  const form = document.getElementById("form-contato");
+  const assunto = document.getElementById("cf-assunto");
+
+  // Botões de rota rápida: pré-selecionam o assunto e levam ao formulário.
+  document.querySelectorAll(".hct-quick a[data-subject]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const sub = a.getAttribute("data-subject") || "";
+      if (assunto && sub) assunto.value = sub;
+    });
+  });
+
+  // Envio real via Web3Forms (sem sair da página), com feedback ao visitante.
+  const btn = form?.querySelector('button[type="submit"]');
+  const note = form?.querySelector(".note");
+  const noteDefault = note?.textContent || "";
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!btn || !note) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.subject = `[Site] ${data.assunto || "Contato"} · ${data.nome || ""}`;
+    data.from_name = "Site Ibson Junior";
+
+    const btnLabel = btn.textContent;
+    btn.setAttribute("disabled", "true");
+    btn.textContent = "Enviando...";
+    note.style.color = "";
+    note.textContent = "Enviando sua mensagem...";
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json();
+      if (json.success) {
+        form.reset();
+        btn.textContent = "Enviado ✓";
+        note.style.color = "#8ff0b8";
+        note.textContent = successMsg;
+        // Conversão: avisa a camada de medição (track.ts dispara qualify_lead).
+        window.dispatchEvent(new CustomEvent("ij:lead"));
+      } else {
+        throw new Error(json.message || "falha");
+      }
+    } catch (err) {
+      btn.removeAttribute("disabled");
+      btn.textContent = btnLabel;
+      note.style.color = "#f0a35c";
+      note.textContent = `Não consegui enviar agora. Escreva direto para ${email}.`;
+    }
+  });
+</script>

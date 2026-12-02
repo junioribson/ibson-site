@@ -1,0 +1,76 @@
+---
+// LINKEDIN v5: parede de cartazes em carrossel. Cada cartaz tem leve inclinação
+// alternada e profundidade (sombra macia); ao passar o mouse ele se endireita e
+// sobe. Arte sempre inteira (contain), abre o post no LinkedIn. Setas, barra,
+// arrasto e teclado (home.ts).
+import { getContent, imgDims } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+import { splitLast } from "./util";
+import PostBits from "./PostBits.astro";
+const { linkedinPosts: lk } = getContent(Astro.currentLocale);
+const ui = t(Astro.currentLocale);
+const posts = lk.posts.slice(0, 8);
+const [head, last] = splitLast(lk.title);
+---
+
+<section class="hl hz-ch" id="linkedin">
+  <div class="hx-wrap">
+    <div class="hl-head">
+      <div data-rise>
+        <div class="hx-kick">LinkedIn</div>
+        <h2 class="hx-h2 hl-h2" id="hl-title">{head} <span class="hx-em">{last}</span></h2>
+      </div>
+      <a class="hx-btn hx-btn-line hl-all" href={lk.profileUrl} target="_blank" rel="noopener">{ui.postsSeeAll}</a>
+    </div>
+    <p class="hl-sub" data-rise>{lk.subtitle}</p>
+  </div>
+
+  <div class="hx-car hl-car" data-hx-car data-hx-loop>
+    <button class="hx-arrow hl-prev" id="hl-prev" data-hx-prev aria-label={ui.galleryPrev} type="button">‹</button>
+    <div class="hx-track hl-track" data-hx-track tabindex="0" role="region" aria-labelledby="hl-title">
+      {
+        posts.map((p, i) => (
+          <a class="hl-card post" href={p.url} target="_blank" rel="noopener" aria-label={ui.postsCardAria}>
+            <PostBits part="head" />
+            <span class="hl-frame">
+              <img class="hl-img" src={p.image} {...imgDims(p.image)} alt={p.alt} loading="lazy" draggable="false" />
+            </span>
+            <PostBits part="react" />
+            <span class="hl-hint">{ui.postsHint}</span>
+          </a>
+        ))
+      }
+    </div>
+    <button class="hx-arrow hl-next" id="hl-next" data-hx-next aria-label={ui.galleryNext} type="button" data-profile={lk.profileUrl}>›</button>
+    <div class="hx-car-bar hl-bar" aria-hidden="true"><i data-hx-bar></i></div>
+  </div>
+</section>
+
+<style>
+  .hl { overflow: clip; }
+  .hl-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .hl-h2 { margin-top: 22px; }
+  .hl-sub { margin-top: 20px; font-size: 17px; line-height: 1.65; color: var(--soft); max-width: 60ch; }
+  .hl-car {
+    margin-top: clamp(30px, 4vw, 56px);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "track track track" "bar prev next";
+    column-gap: 10px; row-gap: 8px;
+  }
+  .hl-track { grid-area: track; --car-pad: var(--pad); --car-gap: clamp(18px, 2.4vw, 34px); padding-top: 24px; padding-bottom: 44px; }
+  .hl-prev { grid-area: prev; }
+  .hl-next { grid-area: next; margin-right: var(--pad); }
+  .hl-bar { grid-area: bar; align-self: center; margin-left: var(--pad); margin-right: 14px; }
+  .hl-card { position: relative; width: clamp(250px, 22vw, 320px); }
+  .hl-frame { display: block; aspect-ratio: 4 / 5; position: relative; background: var(--bg-2); }
+  .hl-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+  .hl-hint {
+    display: flex; align-items: center; min-height: 40px; padding: 0 16px 12px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--dim);
+    transition: color 0.3s;
+  }
+  .hl-card:hover .hl-hint { color: var(--accent); }
+  @media (max-width: 620px) {
+    .hl-card { width: 76vw; }
+    .hl-all { width: 100%; }
+  }
+</style>

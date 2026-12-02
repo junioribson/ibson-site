@@ -1,0 +1,131 @@
+---
+// CONVITES v5 (Mentoria e Palestras): dois grandes convites, cada um como capítulo
+// próprio, em painel amplo dividido entre texto e imagem (revelada por máscara).
+// Mentoria: lavanda clara com o retrato executivo. Palestras: noite ameixa com a
+// coruja e a lua. Mesmo texto e mesma âncora do LpTeaser. Imagens decorativas.
+import Moon from "../Moon.astro";
+import MarcaIJ from "./MarcaIJ.astro";
+interface Props {
+  id: string;
+  kicker: string;
+  title: string;
+  text: string;
+  href: string;
+  label: string;
+  variant: "map" | "night";
+}
+const { id, kicker, title, text, href, label, variant } = Astro.props;
+const NODES = [[10, 70], [220, 46], [400, 44], [590, 18]];
+const PTS = Array.from({ length: 14 }, (_, i) => {
+  const a = (i / 14) * Math.PI * 2;
+  const r = 80 + (i % 3) * 40;
+  return [+(200 + r * Math.cos(a)).toFixed(1), +(200 + r * Math.sin(a)).toFixed(1)];
+});
+const img =
+  variant === "night"
+    ? { src: "/assets/arquetipos/owl-editorial.webp", w: 766, h: 1150, pos: "50% 30%" }
+    : { src: "/assets/retratos/ibson-junior-executivo.webp", w: 514, h: 900, pos: "50% 18%" };
+---
+
+<section class:list={["hm", `hm-${variant}`]} id={id}>
+  <div class:list={["hm-card", "hz-curtain", { "hz-plum": variant === "night", "hz-tint-lav": variant === "map" }]}>
+    {variant === "night" && (
+      <div class="art hm-art-bg" aria-hidden="true">
+        <img class="art-img" src="/assets/home-v6/aquarela-noite-ouro-1600.webp" srcset="/assets/home-v6/aquarela-noite-ouro-800.webp 800w, /assets/home-v6/aquarela-noite-ouro-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+      </div>
+    )}
+    {variant === "night" && (
+      <svg class="hm-signal" viewBox="0 0 400 400" aria-hidden="true">
+        {[40, 80, 120, 160, 200].map((r) => <circle class="hm-wave" cx="200" cy="200" r={r} />)}
+        {PTS.map((p) => (<circle class="hm-pt" cx={p[0]} cy={p[1]} r="3" />))}
+        <circle class="hm-core" cx="200" cy="200" r="7" />
+      </svg>
+    )}
+    <MarcaIJ mode="line" class="hz-water hm-water" stroke={2} />
+    <div class="hm-in">
+      <span class="hm-kicker hx-kick" data-rise>{kicker}</span>
+      <h2 class="hm-title" data-mask>{title}</h2>
+      <p class="hm-text" data-rise>{text}</p>
+      <a class="hx-btn hx-btn-gold hm-btn" href={href}>{label} <span aria-hidden="true">→</span></a>
+      {variant === "map" && (
+        <svg class="hm-route-svg" viewBox="0 0 600 90" aria-hidden="true">
+          <path class="hm-route" d="M10 70 C 90 20, 150 80, 220 46 S 350 10, 400 44 S 520 70, 590 18" />
+          {NODES.map((p) => (<g class="hm-node"><circle cx={p[0]} cy={p[1]} r="5" /><circle class="hm-node-o" cx={p[0]} cy={p[1]} r="12" /></g>))}
+        </svg>
+      )}
+    </div>
+    <div class="hm-art" aria-hidden="true">
+      <div class="hm-ph" data-rise>
+        <img src={img.src} alt="" width={img.w} height={img.h} loading="lazy" style={`object-position:${img.pos}`} />
+      </div>
+      {variant === "night" && <Moon class="hm-moon" />}
+      {variant === "night" && <div class="hm-stars"></div>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hm { padding: 0 var(--hx-g); max-width: calc(var(--maxw) + 120px); margin: 0 auto; }
+  .hm + :global(.hm) { margin-top: 20px; }
+  .hm-card {
+    position: relative; overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 56px) 0, 100% 56px, 100% 100%, 56px 100%, 0 calc(100% - 56px));
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px);
+    min-height: min(86vh, 760px); align-items: center;
+  }
+  .hm-card :global(.hm-water) { position: absolute; width: 60%; height: auto; left: -12%; bottom: -30%; }
+  .hm-in { position: relative; z-index: 2; grid-column: 1 / span 6; padding: clamp(40px, 6vw, 96px); }
+  .hm-night .hm-in { grid-column: 7 / span 6; grid-row: 1; }
+  .hm-title { margin-top: 26px; font-family: var(--display); font-weight: 800; font-size: clamp(31.68px, 4.03vw, 69.12px); line-height: 0.98; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+  .hm-night .hm-title { color: var(--d-ink); }
+  .hm-text { margin-top: 24px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--soft); max-width: 44ch; }
+  .hm-night .hm-text { color: var(--d-soft); }
+  .hm-btn { margin-top: 34px; min-height: 60px; padding: 0 36px; font-size: 16px; }
+  .hm-art { position: relative; grid-column: 7 / span 6; align-self: stretch; }
+  .hm-night .hm-art { grid-column: 1 / span 6; grid-row: 1; }
+  .hm-ph { position: absolute; inset: 28px 28px 28px 0; overflow: hidden; clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 40px 100%, 0 calc(100% - 40px)); }
+  .hm-ph::before { content: ""; position: absolute; inset: 10px; z-index: 2; pointer-events: none; background: linear-gradient(#fff, #fff) left top / 18px 2px no-repeat, linear-gradient(#fff, #fff) left top / 2px 18px no-repeat, linear-gradient(#fff, #fff) right bottom / 18px 2px no-repeat, linear-gradient(#fff, #fff) right bottom / 2px 18px no-repeat; opacity: 0.8; }
+  .hm-night .hm-ph { inset: 28px 0 28px 28px; }
+  .hm-ph img { width: 100%; height: 100%; object-fit: cover; }
+  .hm-map .hm-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, rgba(60, 9, 108, 0) 50%, rgba(60, 9, 108, 0.28)); }
+  .hm-night .hm-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(36, 4, 63, 0.55), transparent 50%); }
+  .hm-card :global(.hm-moon) { position: absolute; top: 56px; right: -20px; width: clamp(110px, 11vw, 170px); aspect-ratio: 1; z-index: 2; }
+  .hm-art-bg .art-img { opacity: 0.85; object-position: 70% 50%; }
+  .hm-art-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(23, 2, 41, 0.92) 30%, rgba(23, 2, 41, 0.35) 75%); }
+  @media (max-width: 900px) { .hm-art-bg::after { background: linear-gradient(0deg, rgba(23, 2, 41, 0.94) 45%, rgba(23, 2, 41, 0.3)); } }
+  :global(:root[data-theme="dark"]) .hm-art-bg .art-img { opacity: 0.7; }
+  /* Rota da Mentoria: faixa própria abaixo do botão, no fluxo (não cruza texto, botão nem foto) */
+  .hm-route-svg { display: block; width: min(100%, 440px); height: auto; margin-top: 30px; overflow: visible; }
+  .hm-route { fill: none; stroke: var(--plum); stroke-width: 1.6; stroke-dasharray: 3 5; }
+  .hm-node circle { fill: var(--plum); }
+  .hm-node .hm-node-o { fill: none; stroke: var(--hud-line-strong); }
+  :global(:root[data-theme="dark"]) .hm-route { stroke: var(--lav-2); }
+  :global(:root[data-theme="dark"]) .hm-node circle { fill: var(--lav-2); }
+  .hm-signal { position: absolute; width: min(60%, 520px); right: -8%; bottom: -18%; pointer-events: none; z-index: 1; }
+  .hm-wave { fill: none; stroke: rgba(214, 198, 232, 0.2); }
+  .hm-pt { fill: var(--gold-hi); opacity: 0.8; }
+  .hm-core { fill: var(--lav-2); }
+  :global(.hz-ready) .hm-signal .hm-wave { transform-origin: 200px 200px; animation: hm-wave 5s var(--e) 3 both; }
+  :global(.hz-ready) .hm-signal .hm-wave:nth-child(2) { animation-delay: 1s; }
+  :global(.hz-ready) .hm-signal .hm-wave:nth-child(3) { animation-delay: 2s; }
+  :global(.hz-ready) .hm-signal .hm-wave:nth-child(4) { animation-delay: 3s; }
+  :global(.hz-ready) .hm-signal .hm-wave:nth-child(5) { animation-delay: 4s; }
+  @keyframes hm-wave { 0% { transform: scale(0.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.1); opacity: 0; } }
+  .hm-stars {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.8; z-index: 1;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 32% 8%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 48% 26%, #f3dcae, transparent), radial-gradient(1px 1px at 66% 14%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 22% 80%, #fff, transparent), radial-gradient(1px 1px at 58% 90%, #fff, transparent);
+  }
+  @media (max-width: 900px) {
+    .hm { padding: 0 12px; }
+    .hm-card { min-height: 0; }
+    .hm-in, .hm-night .hm-in { grid-column: 1 / -1; grid-row: 2; padding: 34px 24px 40px; }
+    .hm-art, .hm-night .hm-art { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 3.4; }
+    .hm-ph, .hm-night .hm-ph { inset: 12px 12px 0 12px; }
+    .hm-card :global(.hm-moon) { top: 28px; right: 24px; width: 96px; }
+    .hm-btn { width: 100%; }
+    .hm-title { font-size: clamp(34px, 9.4vw, 60px); overflow-wrap: break-word; }
+  }
+</style>

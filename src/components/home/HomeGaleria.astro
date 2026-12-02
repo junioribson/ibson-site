@@ -1,0 +1,239 @@
+---
+// GALERIA v5: fita editorial com tamanhos variados (grande, médio, pequeno),
+// legenda numerada em fio dourado (decorativa), arrasto e ampliação ao clicar. Atualizável: basta trocar/
+// acrescentar caminhos em `fotos` (arquivos em /assets/eventos).
+import { normalizeLocale, imgDims } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = t(locale);
+const galIntro = ({
+  pt: "Registros recentes de formação executiva, encontros, conselho, cultura e bastidores que ajudam a compor minha trajetória fora dos textos.",
+  es: "Registros recientes de formación ejecutiva, encuentros, consejo, cultura y bastidores que ayudan a componer mi trayectoria más allá de los textos.",
+  en: "Recent moments from executive training, gatherings, board work, culture and behind the scenes that help shape my journey beyond the writing.",
+} as const)[locale];
+const fotos: string[] = [
+  "/assets/eventos/board-academy.webp",
+  "/assets/eventos/board-livro.webp",
+  "/assets/eventos/board-conselheiros.webp",
+  "/assets/eventos/board-grupo.webp",
+];
+// Fita editorial: tamanhos variados em sequência (grande, pequeno, médio).
+const SIZES = ["l", "s", "m", "s"];
+---
+
+<section class="hg hz-ch" id="acontecimentos">
+  <div class="hx-wrap hg-head">
+    <div class="hx-kick" data-rise id="hg-k">{ui.kickerGaleria}</div>
+    <p class="hg-intro" data-mask>{galIntro}</p>
+  </div>
+  <div class="hx-wrap">
+  <div class="hg-screen">
+  <div class="hg-bar" aria-hidden="true"><i></i><i></i><i></i><span class="hud-sys">{String(fotos.length).padStart(2, "0")}</span></div>
+  <div class="hx-car hg-car" data-hx-car>
+    <div class="hx-track hg-track" data-hx-track tabindex="0" role="region" aria-labelledby="hg-k">
+      {
+        fotos.map((src, i) => (
+          <figure class:list={["hg-card", `hg-${SIZES[i % SIZES.length]}`]}>
+            <span class="hg-ph"><img loading="lazy" src={src} {...imgDims(src)} alt={ui.galleryAlt} draggable="false" /></span>
+            <span class="hg-cap" aria-hidden="true"><b>{String(i + 1).padStart(2, "0")}</b><i></i>{String(fotos.length).padStart(2, "0")}</span>
+          </figure>
+        ))
+      }
+    </div>
+    <div class="hg-ui-w">
+      <div class="hx-car-ui" aria-hidden="true">
+        <div class="hx-car-bar"><i data-hx-bar></i></div>
+        <div class="hx-arrows">
+          <button class="hx-arrow" data-hx-prev type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button class="hx-arrow" data-hx-next type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+  {/* Lightbox (expandir a foto na própria página). Ativado só no desktop via JS. */}
+  <div class="lightbox" id="gal-lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+    <button class="lb-close" type="button" aria-label={ui.galleryClose}>✕</button>
+    <button class="lb-nav lb-prev" type="button" aria-label={ui.galleryPrev}>‹</button>
+    <figure class="lb-stage"><img class="lb-img" src="" alt="" /></figure>
+    <button class="lb-nav lb-next" type="button" aria-label={ui.galleryNext}>›</button>
+    <div class="lb-count" aria-hidden="true"></div>
+</section>
+
+<style>
+  .hg-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; }
+  .hg-head .hx-kick { grid-column: 1 / span 3; padding-top: 14px; }
+  .hg-intro { grid-column: 4 / span 9; font-family: var(--display); font-weight: 700; font-size: clamp(21.6px, 2.59vw, 40.32px); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); max-width: 26ch; text-wrap: balance; }
+  .hg-screen {
+    position: relative; margin-top: clamp(36px, 4vw, 64px); padding: 0 0 22px; overflow: hidden;
+    background: linear-gradient(160deg, var(--glass), var(--glass-2)); border: 1px solid var(--hud-line);
+    border-radius: 26px; box-shadow: var(--glow);
+  }
+  @media (min-width: 761px) { .hg-screen { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); } }
+  .hg-bar { display: flex; align-items: center; gap: 7px; padding: 14px 20px; border-bottom: 1px solid var(--hud-line); }
+  .hg-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--hud-line-strong); }
+  .hg-bar i:first-child { background: var(--plum); }
+  .hg-bar .hud-sys { margin-left: auto; }
+  .hg-car { margin-top: 4px; }
+  .hg-ui-w { padding: 0 24px; }
+  .hg-track { --car-pad: 24px; --car-gap: clamp(14px, 1.6vw, 24px); align-items: flex-start; }
+  .hg-card { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .hg-ph { display: block; position: relative; overflow: hidden; background: var(--sand); clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px)); }
+  .hg-l .hg-ph { width: clamp(280px, 40vw, 600px); aspect-ratio: 4 / 3; }
+  .hg-m .hg-ph { width: clamp(220px, 26vw, 400px); aspect-ratio: 4 / 5; margin-top: 30px; }
+  .hg-s .hg-ph { width: clamp(190px, 20vw, 300px); aspect-ratio: 1; margin-top: 60px; }
+  .hg-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--e); user-select: none; }
+  .hg-card:hover img { transform: scale(1.05); }
+  .hg-cap { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--dim); }
+  .hg-cap b { font-weight: 400; color: var(--accent); }
+  .hg-cap i { width: 40px; height: 1px; background: var(--hud-line-strong); }
+  .hg-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (max-width: 760px) {
+    .hg-head .hx-kick, .hg-intro { grid-column: 1 / -1; }
+    .hg-intro { margin-top: 18px; }
+    .hg-l .hg-ph { width: 74vw; }
+    .hg-m .hg-ph { width: 58vw; margin-top: 20px; }
+    .hg-s .hg-ph { width: 50vw; margin-top: 40px; }
+    .hg-track { --car-pad: 14px; }
+    .hg-ui-w { padding: 0 14px; }
+  }
+  /* Lightbox: só no desktop (>1100px) a foto vira clicável e expansível. */
+  .lightbox { display: none; }
+  @media (min-width: 1101px) {
+    .hg-card { cursor: zoom-in; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200;
+      align-items: center; justify-content: center;
+      padding: 40px 80px;
+      background: rgba(8, 4, 14, 0.9);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      opacity: 0; transition: opacity 0.28s var(--hx-e);
+    }
+    .lightbox.open { display: flex; opacity: 1; }
+    .lb-stage { margin: 0; display: flex; }
+    .lb-img {
+      max-width: 90vw; max-height: 86vh; width: auto; height: auto;
+      object-fit: contain; border-radius: 10px;
+      box-shadow: 0 40px 110px -30px rgba(0, 0, 0, 0.85);
+    }
+    .lightbox.open .lb-img { animation: lb-pop 0.32s var(--hx-e); }
+    @keyframes lb-pop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+    .lb-close {
+      position: fixed; top: 22px; right: 26px;
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08);
+      color: #fff; font-size: 19px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.25s, transform 0.35s var(--hx-e), border-color 0.25s;
+    }
+    .lb-close:hover { background: rgba(255, 255, 255, 0.18); border-color: #fff; transform: rotate(90deg); }
+    .lb-nav {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06);
+      color: #fff; font-size: 30px; line-height: 0; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .lb-nav:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
+    .lb-prev { left: 22px; }
+    .lb-next { right: 22px; }
+    .lb-count {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.72); font-family: var(--font-mono);
+      font-size: 12px; letter-spacing: 0.12em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox { transition: none; }
+    .lightbox.open .lb-img { animation: none; }
+  }
+</style>
+
+<script>
+  // Lightbox da galeria: SÓ no desktop (>1100px). Clique/Enter amplia a foto na
+  // própria página; fechar (X / Esc / clique no fundo) volta ao normal; setas e
+  // botões navegam entre as fotos.
+  const desktop = window.matchMedia("(min-width: 1101px)");
+  const lb = document.getElementById("gal-lightbox");
+  const cards = [...document.querySelectorAll<HTMLElement>("#acontecimentos .hg-card")];
+
+  if (lb && cards.length) {
+    const img = lb.querySelector<HTMLImageElement>(".lb-img")!;
+    const count = lb.querySelector<HTMLElement>(".lb-count")!;
+    const btnClose = lb.querySelector<HTMLButtonElement>(".lb-close")!;
+    const btnPrev = lb.querySelector<HTMLButtonElement>(".lb-prev")!;
+    const btnNext = lb.querySelector<HTMLButtonElement>(".lb-next")!;
+    let idx = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const srcOf = (card: HTMLElement) => {
+      const im = card.querySelector("img");
+      return im ? im.currentSrc || im.src : "";
+    };
+    const altOf = (card: HTMLElement) => {
+      const im = card.querySelector("img");
+      return im ? im.alt : "";
+    };
+    const show = (i: number) => {
+      idx = (i + cards.length) % cards.length;
+      img.src = srcOf(cards[idx]);
+      img.alt = altOf(cards[idx]);
+      count.textContent = idx + 1 + " / " + cards.length;
+    };
+    const open = (i: number) => {
+      if (!desktop.matches) return;
+      lastFocus = document.activeElement as HTMLElement;
+      show(i);
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lock");
+      btnClose.focus();
+    };
+    const close = () => {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lock");
+      if (lastFocus) lastFocus.focus();
+    };
+
+    // Torna os cards interativos/acessíveis só no desktop.
+    const enable = (on: boolean) => {
+      cards.forEach((card) => {
+        if (on) {
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+        } else {
+          card.removeAttribute("role");
+          card.removeAttribute("tabindex");
+        }
+      });
+    };
+    enable(desktop.matches);
+
+    cards.forEach((card, i) => {
+      card.addEventListener("click", () => open(i));
+      card.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && desktop.matches) {
+          e.preventDefault();
+          open(i);
+        }
+      });
+    });
+    btnClose.addEventListener("click", close);
+    btnPrev.addEventListener("click", () => show(idx - 1));
+    btnNext.addEventListener("click", () => show(idx + 1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+    window.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(idx - 1);
+      else if (e.key === "ArrowRight") show(idx + 1);
+    });
+    desktop.addEventListener("change", (e) => {
+      enable(e.matches);
+      if (!e.matches) close();
+    });
+  }
+</script>

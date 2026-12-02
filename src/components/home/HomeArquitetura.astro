@@ -1,0 +1,102 @@
+---
+// ESCALA v5: Arquitetura da audiência como mosaico de números em papel claro.
+// O destaque vive num cartão ameixa; os demais números em serifa grande sobre
+// cartões flutuantes com sombra macia. Todos contam ao entrar (home.ts).
+import { getContent, normalizeLocale } from "../../i18n/utils";
+import { splitLast } from "./util";
+import { curto } from "./curto";
+const locale = normalizeLocale(Astro.currentLocale);
+const { audienceArchitecture: a } = getContent(locale);
+const [head, last] = splitLast(a.title);
+---
+
+<section class="ha hz-ch" id="arquitetura-audiencia" aria-labelledby="arq-title">
+  <div class="hx-wrap">
+    <div class="ha-head">
+      <div class="hx-kick" data-rise>{a.kicker}</div>
+      <h2 id="arq-title" class="hx-h2 ha-h2" data-mask>{head} <span class="hx-em">{last}</span></h2>
+      <p class="ha-sub" data-rise>{a.subhead}</p>
+    </div>
+    <div class="ha-mosaic" role="group" aria-label={a.metricsAria}>
+      <article class="ha-card ha-feat hz-plum" data-rise>
+        <img class="ha-feat-art" src="/assets/home-v6/oleo-impasto-800.webp" srcset="/assets/home-v6/oleo-impasto-800.webp 800w, /assets/home-v6/oleo-impasto-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="" width="800" height="450" loading="lazy" decoding="async" aria-hidden="true" />
+        <span class="hud-sys ha-sys" aria-hidden="true">05 / 12</span>
+        <strong class="ha-n ha-n-feat" data-hx-count>{a.featured.n}</strong>
+        <span class="ha-lbl ha-lbl-feat">{a.featured.label}</span>
+        <small class="ha-note-in">{a.featured.note}</small>
+      </article>
+      {a.metrics.map((m, i) => (
+        <article class="ha-card" data-rise style={`--i:${i + 1}`}>
+          <strong class="ha-n" data-hx-count>{m.n}</strong>
+          <span class="ha-lbl">{m.label}</span>
+          <span class="hud-bar" aria-hidden="true" style={`--v:1;--i:${i}`}><i></i></span>
+        </article>
+      ))}
+    </div>
+    <div class="ha-rest">
+      <div class="ha-cols" data-rise>
+        {curto(locale).arquitetura.map((p) => <p class="ha-p">{p}</p>)}
+      </div>
+      <div class="ha-side" data-rise>
+        <p class="ha-impact">
+          {a.impact.map((line) => <span>{line}</span>)}
+        </p>
+        <div class="ha-cta">
+          <a class="hx-btn hx-btn-gold" href={a.ctas.primary.href}>{a.ctas.primary.label}</a>
+          <a class="hx-btn hx-btn-line" href={a.ctas.secondary.href}>{a.ctas.secondary.label}</a>
+        </div>
+      </div>
+    </div>
+    <p class="ha-note">{a.note}</p>
+  </div>
+</section>
+
+<style>
+  .ha-head { max-width: 900px; }
+  .ha-h2 { margin-top: 24px; }
+  .ha-sub { margin-top: 24px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--soft); max-width: 56ch; }
+  .ha-mosaic { margin-top: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .ha-card {
+    position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 200px; padding: 28px 26px;
+    background: linear-gradient(160deg, var(--glass), var(--glass-2)); border: 1px solid var(--hud-line);
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+    transition: transform 0.6s var(--e), border-color 0.4s, background-color 0.4s;
+  }
+  .ha-card::before { content: ""; position: absolute; right: 0; top: 0; width: 22px; height: 22px; background: linear-gradient(to top right, transparent calc(50% - 0.7px), var(--hud-line-strong) 50%, transparent calc(50% + 0.7px)); }
+  .ha-card:hover { transform: translateY(-6px); border-color: var(--hud-line-strong); }
+  .ha-card .hud-bar { margin-top: 4px; }
+  .ha-card.ha-feat { background: #1C0E04; overflow: hidden; }
+  .ha-feat-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+  .ha-feat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(23, 2, 41, 0.92) 10%, rgba(36, 4, 63, 0.35) 70%, transparent); }
+  .ha-feat > :not(.ha-feat-art) { position: relative; z-index: 1; }
+  .ha-sys { position: absolute !important; top: 22px; left: 26px; color: var(--d-dim); }
+  .ha-feat { grid-column: span 2; grid-row: span 2; justify-content: flex-end; min-height: 440px; padding: 40px; border: 0; }
+  .ha-card:nth-child(6), .ha-card:nth-child(7) { grid-column: span 2; min-height: 160px; }
+  .ha-n { margin-top: auto; font-family: var(--display); font-weight: 800; font-size: clamp(33.12px, 3.17vw, 51.84px); line-height: 0.92; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: lining-nums; white-space: nowrap; }
+  .ha-n-feat { font-size: clamp(60px, 7.6vw, 136px); letter-spacing: -0.05em; color: var(--d-ink); }
+  .ha-lbl { font-size: 14.5px; line-height: 1.45; color: var(--soft); max-width: 34ch; }
+  .ha-lbl-feat { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-hi); }
+  .ha-note-in { display: block; font-size: 14.5px; line-height: 1.6; color: var(--d-soft); max-width: 46ch; }
+  .ha-rest { margin-top: clamp(64px, 8vw, 112px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; }
+  .ha-cols { grid-column: 1 / span 7; columns: 2; column-gap: 40px; }
+  .ha-p { font-size: 15.5px; line-height: 1.8; color: var(--soft); margin-bottom: 16px; break-inside: avoid; }
+  .ha-side { grid-column: 9 / span 4; }
+  .ha-impact { display: flex; flex-direction: column; gap: 10px; padding-left: 24px; border-left: 2px solid var(--accent); }
+  .ha-impact span { font-family: var(--display); font-weight: 700; font-size: clamp(22.36px, 2.06vw, 32.68px); line-height: 1.1; color: var(--ink); }
+  .ha-impact span:last-child { color: var(--accent); }
+  .ha-cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .ha-note { margin-top: clamp(40px, 5vw, 64px); padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11.5px; line-height: 1.7; color: var(--dim); max-width: 110ch; }
+  @media (max-width: 1100px) {
+    .ha-cols, .ha-side { grid-column: 1 / -1; }
+    .ha-side { margin-top: 32px; }
+  }
+  @media (max-width: 860px) {
+    .ha-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ha-feat { min-height: 320px; padding: 28px 22px; }
+    .ha-card:nth-child(6), .ha-card:nth-child(7) { grid-column: span 1; }
+    .ha-card { padding: 20px 16px; min-height: 160px; }
+    .ha-cols { columns: 1; }
+    .ha-n { font-size: clamp(26px, 7.4vw, 40px); }
+  }
+  @media (max-width: 480px) { .ha-cta .hx-btn { flex: 1 1 100%; } .ha-lbl { font-size: 13px; } }
+</style>

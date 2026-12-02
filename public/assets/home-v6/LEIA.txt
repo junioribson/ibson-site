@@ -1,0 +1,9 @@
+Artes geradas para a home v6 (sem texto, sem pessoas). Cada uma em dois tamanhos WebP: -1600 (desktop) e -800 (celular). Proporção 16:9.
+Sugestão de uso por capítulo (técnica artística de cada bloco):
+- aquarela-lavanda: aquarela lavanda e roxo sobre papel creme, fio dourado; área livre à direita. Sugestão: Trajetória/Sobre (clara).
+- gravura-ameixa: gravura em linhas de contorno lavanda sobre ameixa, crista diagonal; sugestão: Tese (bloco ameixa).
+- oleo-impasto: pintura a óleo com espátula, roxo, café, creme e dourado subindo da esquerda; área escura livre à direita. Sugestão: Escala/Cases (fundo imponente; usar com véu para contraste).
+- nanquim-areia: nanquim sépia e roxo em papel areia, centro livre. Sugestão: Cultura/ProliferArte e galeria.
+- riso-geometrico: serigrafia geométrica (triângulos, círculos, grade) roxo, lavanda e dourado sobre off-white; área livre à esquerda. Sugestão: Pensamento/Artigos e Vídeos.
+- aquarela-noite-ouro: aquarela noturna ameixa com folha de ouro e feixe de luz; área livre à esquerda. Sugestão: Convite/Palestras (e tema escuro).
+No tema escuro, aplique véu café/ameixa por cima das artes claras (ou inverta a ordem de destaque) para manter o contraste AA.

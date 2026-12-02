@@ -1,0 +1,136 @@
+---
+// PROLIFERARTE v5: tratada como case, em papel areia. Abertura com a logo entrando
+// em escala e o número protagonista gigante; contadores em fio dourado; estante
+// de publicações em carrossel (capas inteiras, contain) e convite ao Facebook.
+import { getContent, imgDims, htmlLang } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+import Icon from "../Icon.astro";
+const { cases } = getContent(Astro.currentLocale);
+const ui = t(Astro.currentLocale);
+const p = cases.proliferarte;
+const FACEBOOK = "https://www.facebook.com/ProliferArte/";
+const LANG = htmlLang(Astro.currentLocale);
+const fmtCount = (to = 0, decimals = 0, suffix = "") =>
+  to.toLocaleString(LANG, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+---
+
+<section class="hp hz-tint-sand hz-curtain" id="proliferarte">
+  <div class="art hp-art" aria-hidden="true">
+    <img class="art-img" src="/assets/home-v6/nanquim-areia-1600.webp" srcset="/assets/home-v6/nanquim-areia-800.webp 800w, /assets/home-v6/nanquim-areia-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+  </div>
+  <div class="hx-wrap hp-in">
+    <div class="hp-open">
+      <div class="hp-mark">
+        <span class="hp-logo-w" data-rise="scale"><img class="hp-logo" src="/assets/logo/proliferarte.png" alt="ProliferArte" width="220" height="220" loading="lazy" /></span>
+      </div>
+      <div class="hp-top">
+        <div class="hx-kick" data-rise>{p.name} · {ui.proliferSince}</div>
+        <h2 class="hx-h2 hp-h2" data-mask>{ui.proliferH2}</h2>
+        <div class="hp-body" data-rise>
+          {p.body.map((par) => <p>{par}</p>)}
+        </div>
+      </div>
+    </div>
+    <div class="hp-counters hud hud-blur">
+      {
+        p.provas.map((s, i) => (
+          <div class="hp-c" data-rise="scale" style={`--i:${i}`}>
+            {s.static ? (
+              <div class="hp-n">{s.display}</div>
+            ) : (
+              <div class="hp-n">
+                <span data-hx-count>{fmtCount(s.to, s.decimals ?? 0, s.suffix ?? "")}</span>
+              </div>
+            )}
+            <div class="hp-t">{s.label}</div>
+          </div>
+        ))
+      }
+    </div>
+    <div class="hp-shelf">
+      <div class="hp-shelf-lbl hx-kick" id="hp-pubs">{ui.pubsLabel}</div>
+      <div class="hx-car hp-car" data-hx-car>
+        <div class="hx-track hp-track" data-hx-track tabindex="0" role="region" aria-labelledby="hp-pubs">
+          {
+            p.galeria.map((pub) => (
+              <figure class="hp-pub">
+                <div class="hp-cover">
+                  <img loading="lazy" src={pub.src} {...imgDims(pub.src)} alt={`Publicação da ProliferArte: ${pub.title}`} draggable="false" />
+                </div>
+                <figcaption class="hp-cap"><h3>{pub.title}</h3></figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <div class="hx-car-ui hp-ui" aria-hidden="true">
+          <div class="hx-car-bar"><i data-hx-bar></i></div>
+          <div class="hx-arrows">
+            <button class="hx-arrow" data-hx-prev type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <button class="hx-arrow" data-hx-next type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7" /></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hp-fb" data-rise>
+      <div class="hp-fb-text">
+        <h3>{ui.proliferLiveTitle}</h3>
+        <p>{ui.proliferLiveText}</p>
+      </div>
+      <a class="hx-btn hx-btn-gold hp-fb-btn" href={FACEBOOK} target="_blank" rel="noopener">
+        <Icon name="facebook" class="hp-ic" /> {ui.followFacebook}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hp { padding: clamp(96px, 11vw, 170px) 0 clamp(80px, 9vw, 130px); overflow: clip; position: relative; }
+  .hp-art .art-img { opacity: 0.95; }
+  .hp-in { position: relative; z-index: 1; }
+  .hp-open { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: center; }
+  .hp-mark { grid-column: 1 / span 4; display: grid; place-items: center; }
+  .hp-logo-w { display: grid; place-items: center; width: min(100%, 340px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #fff, #fbf7ef 70%, rgba(255, 255, 255, 0)); box-shadow: 0 50px 90px -50px rgba(60, 9, 108, 0.45); }
+  :global(:root[data-theme="dark"]) .hp-logo-w { background: radial-gradient(closest-side, #f6efe2, #e9dfcc); }
+  .hp-logo { width: 62%; height: auto; }
+  .hp-top { grid-column: 6 / span 7; }
+  .hp-h2 { margin-top: 24px; font-size: clamp(40px, 5vw, 80px); }
+  .hp-body { margin-top: 28px; max-width: 60ch; }
+  .hp-body p { font-size: 16.5px; line-height: 1.75; color: var(--soft); margin-top: 14px; }
+  .hp-body p:first-child { margin-top: 0; font-family: var(--display); font-weight: 700; font-size: clamp(20.64px, 1.72vw, 25.8px); line-height: 1.25; color: var(--ink); }
+  .hp-counters { margin-top: clamp(56px, 6vw, 96px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 28px; --cut: 30px; }
+  .hp-c { padding: 28px 24px 28px 0; }
+  .hp-c:nth-child(-n + 3) { border-bottom: 1px solid var(--hud-line); }
+  .hp-c:not(:nth-child(3n + 1)) { padding-left: 24px; border-left: 1px solid var(--hud-line); }
+  .hp-n { font-family: var(--display); font-weight: 800; font-size: clamp(34.56px, 4.32vw, 74.88px); line-height: 0.95; letter-spacing: -0.03em; color: var(--accent); white-space: nowrap; }
+  .hp-c:first-child .hp-n { font-style: normal; font-weight: 800; }
+  .hp-t { margin-top: 12px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); line-height: 1.5; }
+  .hp-shelf { margin-top: clamp(64px, 7vw, 110px); }
+  .hp-shelf-lbl { margin-bottom: 26px; }
+  .hp-track { --car-gap: 22px; }
+  .hp-pub { width: calc((100% - 66px) / 4); min-width: 230px; margin: 0; }
+  .hp-cover { position: relative; aspect-ratio: 1; padding: 18px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--hud-line); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); transition: transform 0.6s var(--e), border-color 0.4s; }
+  .hp-cover img { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+  .hp-pub:hover .hp-cover { transform: translateY(-8px); border-color: var(--hud-line-strong); }
+  .hp-cap { padding: 16px 4px 0; }
+  .hp-cap h3 { font-family: var(--display); font-weight: 700; font-size: 18.92px; line-height: 1.15; color: var(--ink); }
+  .hp-car:global(.is-static) .hp-ui { display: none; }
+  .hp-fb { margin-top: clamp(40px, 5vw, 64px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--line); }
+  .hp-fb-text h3 { font-family: var(--display); font-weight: 700; font-size: clamp(22.36px, 2.06vw, 30.96px); line-height: 1.1; color: var(--ink); }
+  .hp-fb-text p { margin-top: 6px; font-size: 15.5px; color: var(--soft); line-height: 1.55; max-width: 60ch; }
+  .hp-fb-btn :global(.hp-ic) { width: 18px; height: 18px; }
+  @media (max-width: 900px) {
+    .hp-mark { grid-column: 1 / -1; justify-items: start; margin-bottom: 36px; }
+    .hp-logo-w { width: 180px; }
+    .hp-top { grid-column: 1 / -1; }
+    .hp-pub { width: 62vw; min-width: 0; }
+  }
+  @media (max-width: 620px) {
+    .hp-counters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hp-counters { padding: 4px 10px; }
+    .hp-c, .hp-c:not(:nth-child(3n + 1)) { padding: 20px 10px; border-left: 0; border-bottom: 1px solid var(--hud-line); }
+    .hp-c:nth-child(even) { border-left: 1px solid var(--hud-line); }
+    .hp-c:nth-last-child(-n + 2) { border-bottom: 0; }
+    .hp-n { font-size: clamp(24px, 7vw, 34px); white-space: normal; }
+    .hp-fb-btn { width: 100%; }
+  }
+</style>

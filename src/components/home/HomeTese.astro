@@ -1,0 +1,105 @@
+---
+// TESE v5: o único grande bloco ameixa da página. Seção fixa na tela (sticky
+// nativo): as quatro frases da tese ficam todas no HTML e trocam no mesmo lugar
+// conforme a rolagem (home.ts calcula o progresso e marca a frase ativa).
+// Sem JS, no celular ou com movimento reduzido: as frases ficam empilhadas,
+// em leitura normal.
+import { getContent } from "../../i18n/utils";
+import { splitLast } from "./util";
+import MarcaIJ from "./MarcaIJ.astro";
+const { thesis } = getContent(Astro.currentLocale);
+const [head, last] = splitLast(thesis.title);
+const [lead, ...rest] = thesis.body;
+---
+
+<section class="ht hz-plum" id="tese" data-ht>
+  <div class="art ht-art" aria-hidden="true">
+    <img class="art-img" src="/assets/home-v6/gravura-ameixa-1600.webp" srcset="/assets/home-v6/gravura-ameixa-800.webp 800w, /assets/home-v6/gravura-ameixa-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+  </div>
+  <div class="ht-stage">
+    <MarcaIJ mode="line" class="hz-water ht-water" stroke={2} />
+    <div class="hx-wrap ht-in">
+      <div class="ht-side">
+        <div class="hx-kick">{thesis.kicker}</div>
+        <div class="ht-nav" data-ht-nav></div>
+      </div>
+      <div class="ht-phrases">
+        <span class="ht-ret" aria-hidden="true"></span>
+        <blockquote class="ht-f ht-q" data-ht-f>{head} <span class="hx-em">{last}</span></blockquote>
+        <p class="ht-f ht-lead" data-ht-f>{lead}</p>
+        {rest.map((p) => <p class="ht-f ht-body" data-ht-f>{p}</p>)}
+        <p class="ht-f ht-close" data-ht-f>{thesis.closing}</p>
+      </div>
+    </div>
+    <div class="hx-wrap ht-meter" aria-hidden="true"><span class="hud-sys">03 / 12</span><i><b data-ht-meter></b></i></div>
+  </div>
+</section>
+
+<style>
+  .ht { position: relative; overflow: clip; background: linear-gradient(160deg, #2E0753, var(--plum-deep) 55%, #170229); }
+  .ht-art .art-img { opacity: 0.9; }
+  :global(:root[data-theme="dark"]) .ht-art { opacity: 1; }
+  :global(:root[data-theme="dark"]) .ht-art .art-img { opacity: 0.7; }
+  .ht-stage { position: relative; padding: clamp(96px, 11vw, 160px) 0; }
+  .ht :global(.ht-water) { position: absolute; width: min(64vw, 900px); height: auto; right: -10%; top: 50%; transform: translateY(-50%); }
+  .ht-in { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); }
+  .ht-side { grid-column: 1 / span 3; }
+  .ht-nav { display: none; }
+  .ht-phrases { grid-column: 4 / span 9; display: flex; flex-direction: column; gap: 34px; position: relative; }
+  .ht-ret { display: none; }
+  .ht-f { color: var(--d-ink); max-width: 30ch; text-wrap: pretty; }
+  .ht-q { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 4.8vw, 80px); line-height: 1.02; letter-spacing: -0.04em; max-width: 15ch; }
+  .ht-lead, .ht-close { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 2.5vw, 40px); line-height: 1.22; letter-spacing: -0.025em; }
+  .ht-body { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.38; letter-spacing: -0.015em; max-width: 40ch; color: var(--d-soft); }
+  .ht-close { color: var(--gold-hi); font-weight: 800; }
+  .ht-meter { display: none; }
+
+  /* Modo fixo (desktop, com JS e movimento permitido). A altura da seção é
+     calculada no home.ts: cada etapa ocupa 90vh + 1,2vh por palavra. */
+  :global(.ht-pin) .ht-stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0; }
+  :global(.ht-pin) .ht-in { width: 100%; }
+  :global(.ht-pin) .ht-nav { display: flex; flex-direction: column; gap: 8px; margin-top: 44px; }
+  :global(.ht-pin) .ht-phrases { display: grid; padding: 46px 52px; }
+  :global(.ht-pin) .ht-ret {
+    display: block; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(var(--lav-2), var(--lav-2)) left top / 20px 2px no-repeat,
+      linear-gradient(var(--lav-2), var(--lav-2)) left top / 2px 20px no-repeat,
+      linear-gradient(var(--lav-2), var(--lav-2)) right top / 20px 2px no-repeat,
+      linear-gradient(var(--lav-2), var(--lav-2)) right top / 2px 20px no-repeat,
+      linear-gradient(var(--lav-2), var(--lav-2)) left bottom / 20px 2px no-repeat,
+      linear-gradient(var(--lav-2), var(--lav-2)) left bottom / 2px 20px no-repeat,
+      linear-gradient(var(--lav-2), var(--lav-2)) right bottom / 20px 2px no-repeat,
+      linear-gradient(var(--lav-2), var(--lav-2)) right bottom / 2px 20px no-repeat;
+    opacity: 0.6;
+  }
+  :global(.ht-pin) .ht-f {
+    grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden;
+    clip-path: inset(0 0 100% 0); transform: translateY(36px);
+    transition: opacity 0.6s var(--e), clip-path 0.9s var(--e), transform 0.9s var(--e), visibility 0s 0.9s;
+  }
+  :global(.ht-pin) .ht-f:global(.is-on) { opacity: 1; visibility: visible; clip-path: inset(-10% -5% -10% -5%); transform: none; transition: opacity 0.6s var(--e), clip-path 0.9s var(--e), transform 0.9s var(--e), visibility 0s; }
+  :global(.ht-pin) .ht-f:global(.is-past) { transform: translateY(-36px); clip-path: inset(0 0 0 0); }
+  :global(.ht-pin) .ht-meter { display: flex; align-items: center; gap: 18px; position: absolute; left: 0; right: 0; bottom: 34px; }
+  .ht-meter i { flex: 1; height: 1px; background: var(--d-line); position: relative; overflow: hidden; }
+  .ht-meter b { position: absolute; inset: 0; background: linear-gradient(90deg, var(--lav-2), var(--gold-hi)); transform-origin: 0 50%; transform: scaleX(0); }
+  .ht-meter .hud-sys { color: var(--d-dim); }
+
+  /* Indicador de etapas (botões criados pelo home.ts) */
+  .ht-nav :global(button) {
+    all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 12px;
+    min-height: 44px; width: 150px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--d-dim);
+    transition: color 0.3s;
+  }
+  .ht-nav :global(button span) { display: block; height: 2px; background: var(--d-line); position: relative; overflow: hidden; }
+  .ht-nav :global(button span i) { position: absolute; inset: 0; background: var(--gold-hi); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  .ht-nav :global(button.is-on) { color: var(--d-ink); }
+  .ht-nav :global(button:hover) { color: var(--d-ink); }
+  .ht-nav :global(button:focus-visible) { outline: 2px solid var(--lav-2); outline-offset: 4px; border-radius: 4px; }
+
+  @media (max-width: 900px) {
+    .ht-side, .ht-phrases { grid-column: 1 / -1; }
+    .ht-phrases { margin-top: 30px; }
+    .ht :global(.ht-water) { width: 120vw; right: -50%; top: 18%; }
+  }
+</style>

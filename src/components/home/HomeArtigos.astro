@@ -1,0 +1,116 @@
+---
+// PENSAMENTO v5: Artigos como índice editorial. No desktop, lista grande em serifa;
+// ao passar o mouse (ou focar) uma linha, a capa real do artigo aparece na coluna
+// de prévia (CSS puro; a primeira capa fica visível por padrão). Abaixo de 900px
+// vira carrossel de cartões com a capa no topo (scroll-snap + arrasto).
+import { getCollection } from "astro:content";
+import { getContent, localizePath, normalizeLocale, articlesCollection, imgDims } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+import { splitLast } from "./util";
+import PostBits from "./PostBits.astro";
+
+const locale = normalizeLocale(Astro.currentLocale);
+const { articles } = getContent(locale);
+const ui = t(locale);
+const latest = (await getCollection(articlesCollection(locale)))
+  .sort((a, b) => b.data.dateISO.localeCompare(a.data.dateISO))
+  .slice(0, 3);
+const [head, last] = splitLast(articles.title);
+---
+
+<section class="hr hz-ch" id="artigos">
+  <div class="art hr-art" aria-hidden="true">
+    <img class="art-img" src="/assets/home-v6/riso-geometrico-1600.webp" srcset="/assets/home-v6/riso-geometrico-800.webp 800w, /assets/home-v6/riso-geometrico-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+  </div>
+  <div class="hx-wrap hr-in">
+    <div class="hr-head">
+      <div>
+        <div class="hx-kick" id="hr-k" data-rise>{ui.artigosKicker}</div>
+        <h2 class="hx-h2 hr-h2" data-mask>{head} <span class="hx-em">{last}</span></h2>
+      </div>
+      <div class="hr-meta" data-rise>{ui.artigosLatest}</div>
+    </div>
+    <p class="hr-intro" data-rise>{articles.intro}</p>
+  </div>
+  <div class="hx-car hr-car" data-hx-car>
+    <div class="hx-track hr-track" data-hx-track tabindex="0" role="region" aria-labelledby="hr-k">
+      {
+        latest.map((a, i) => (
+          <a class:list={["hr-card", "post", { "is-feat": i === 0 }]} href={localizePath(`/artigos/${a.id}`, locale)} style={`--i:${i}`}>
+            <PostBits part="head" />
+            <div class="hr-cover">
+              <img loading="lazy" src={a.data.cover} {...imgDims(a.data.cover)} alt={`Artigo de Ibson Junior: ${a.data.title}`} draggable="false" />
+            </div>
+            <div class="hr-body">
+              <span class="hr-idx" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <div class="hr-m">
+                <span class="hr-cat">{a.data.category}</span>
+                <span class="hr-time">{a.data.readingTime}</span>
+              </div>
+              <h3>{a.data.title}</h3>
+              <span class="hr-foot">
+                <span class="hr-read">{ui.readArticle}</span>
+              </span>
+            </div>
+            <PostBits part="react" />
+          </a>
+        ))
+      }
+    </div>
+    <div class="hx-wrap hr-ui-w">
+      <div class="hx-car-ui" aria-hidden="true">
+        <div class="hx-car-bar"><i data-hx-bar></i></div>
+        <div class="hx-arrows">
+          <button class="hx-arrow" data-hx-prev type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button class="hx-arrow" data-hx-next type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hx-wrap">
+    <div class="hr-all">
+      <a class="hx-btn hx-btn-gold" href={localizePath("/artigos", locale)}>{ui.artigosSeeAll} <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hr { position: relative; overflow: clip; }
+  .hr-art { left: auto; width: min(50vw, 760px); height: min(30vw, 440px); -webkit-mask: linear-gradient(90deg, transparent, #000 35%); mask: linear-gradient(90deg, transparent, #000 35%); }
+  .hr-art .art-img { object-position: 100% 0; opacity: 0.55; }
+  .hr-in, .hr-car { position: relative; z-index: 1; }
+  @media (max-width: 1100px) { .hr-art { display: none; } }
+  .hr-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .hr-h2 { margin-top: 22px; }
+  .hr-meta { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); padding: 8px 12px; background: var(--glass); border-bottom: 1px solid var(--hud-line-strong); }
+  .hr-intro { margin-top: 22px; font-size: 17px; line-height: 1.65; color: var(--soft); max-width: 62ch; }
+  .hr-car { margin-top: clamp(40px, 5vw, 72px); }
+
+  /* Cartões de postagem: grade de 3 no desktop, carrossel abaixo de 900 px */
+  @media (min-width: 901px) {
+    .hr-track { max-width: var(--maxw); margin: 0 auto; padding: 10px var(--hx-g) 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; overflow: visible; cursor: auto; }
+    .hr-ui-w { display: none; }
+  }
+  .hr-card { position: relative; }
+  .hr-cover { position: relative; aspect-ratio: 16 / 10; background: var(--bg-2); }
+  .hr-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .hr-body { position: relative; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .hr-idx { position: absolute; right: 18px; top: 18px; font-family: var(--font-mono); font-size: 11px; color: var(--dim); letter-spacing: 0.14em; }
+  .hr-body h3 { font-family: var(--display); font-weight: 700; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.25; letter-spacing: -0.02em; color: var(--ink); transition: color 0.3s; }
+  .hr-card:hover h3 { color: var(--accent); }
+  .hr-foot { margin-top: auto; padding-top: 6px; }
+  .hr-m { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hr-cat { color: var(--accent); }
+  .hr-time { color: var(--dim); }
+  .hr-read { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--ink); }
+  .hr-read::after { content: ""; width: 28px; height: 1px; background: var(--accent); transition: transform 0.5s var(--e); transform-origin: left; }
+  .hr-card:hover .hr-read::after { transform: scaleX(1.8); }
+  .hr-all { margin-top: clamp(36px, 4vw, 56px); }
+
+  /* Tablet e celular: carrossel */
+  @media (max-width: 900px) {
+    .hr-track { --car-pad: var(--pad); --car-gap: 14px; }
+    .hr-card { width: min(80vw, 380px); }
+    .hr-all .hx-btn { width: 100%; }
+  }
+</style>

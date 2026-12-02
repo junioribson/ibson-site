@@ -1,0 +1,20 @@
+---
+// Peças do cartão de postagem da home v6 (decorativas, aria-hidden):
+//  - part="head": avatar (retrato já existente) + nome + ícone do LinkedIn.
+//  - part="react": barra de reações sem números nem textos.
+// O nome repete o que o link do cartão já anuncia, por isso fica oculto para
+// leitores de tela e não altera a copy.
+interface Props { part: "head" | "react" }
+const { part } = Astro.props;
+---
+{
+  part === "head" ? (
+    <span class="post-head" aria-hidden="true">
+      <img class="post-av" src="/assets/home-v6/avatar-96.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
+      <span class="post-who"><b>Ibson Junior</b><i></i></span>
+      <span class="post-li"></span>
+    </span>
+  ) : (
+    <span class="post-react" aria-hidden="true"><span class="rx"></span><span class="ln"></span><span class="acts"></span></span>
+  )
+}
