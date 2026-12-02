@@ -7,6 +7,7 @@ import { getCollection } from "astro:content";
 import { getContent, localizePath, normalizeLocale, articlesCollection, imgDims } from "../../i18n/utils";
 import { t } from "../../i18n/ui";
 import { splitLast } from "./util";
+import PostBits from "./PostBits.astro";
 
 const locale = normalizeLocale(Astro.currentLocale);
 const { articles } = getContent(locale);
@@ -18,7 +19,10 @@ const [head, last] = splitLast(articles.title);
 ---
 
 <section class="hr hz-ch" id="artigos">
-  <div class="hx-wrap">
+  <div class="art hr-art" aria-hidden="true">
+    <img class="art-img" src="/assets/home-v6/riso-geometrico-1600.webp" srcset="/assets/home-v6/riso-geometrico-800.webp 800w, /assets/home-v6/riso-geometrico-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+  </div>
+  <div class="hx-wrap hr-in">
     <div class="hr-head">
       <div>
         <div class="hx-kick" id="hr-k" data-rise>{ui.artigosKicker}</div>
@@ -32,7 +36,8 @@ const [head, last] = splitLast(articles.title);
     <div class="hx-track hr-track" data-hx-track tabindex="0" role="region" aria-labelledby="hr-k">
       {
         latest.map((a, i) => (
-          <a class:list={["hr-card", { "is-feat": i === 0 }]} href={localizePath(`/artigos/${a.id}`, locale)} style={`--i:${i}`}>
+          <a class:list={["hr-card", "post", { "is-feat": i === 0 }]} href={localizePath(`/artigos/${a.id}`, locale)} style={`--i:${i}`}>
+            <PostBits part="head" />
             <div class="hr-cover">
               <img loading="lazy" src={a.data.cover} {...imgDims(a.data.cover)} alt={`Artigo de Ibson Junior: ${a.data.title}`} draggable="false" />
             </div>
@@ -47,6 +52,7 @@ const [head, last] = splitLast(articles.title);
                 <span class="hr-read">{ui.readArticle}</span>
               </span>
             </div>
+            <PostBits part="react" />
           </a>
         ))
       }
@@ -69,56 +75,42 @@ const [head, last] = splitLast(articles.title);
 </section>
 
 <style>
+  .hr { position: relative; overflow: clip; }
+  .hr-art { left: auto; width: min(62vw, 900px); height: min(36vw, 520px); -webkit-mask: linear-gradient(90deg, transparent, #000 35%); mask: linear-gradient(90deg, transparent, #000 35%); }
+  .hr-art .art-img { object-position: 100% 0; opacity: 0.55; }
+  .hr-in, .hr-car { position: relative; z-index: 1; }
+  @media (max-width: 760px) { .hr-art { width: 100%; height: 300px; opacity: 0.6; } }
   .hr-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
   .hr-h2 { margin-top: 22px; }
-  .hr-meta { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); padding-bottom: 12px; border-bottom: 1px solid var(--gold); }
+  .hr-meta { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); padding: 8px 12px; background: var(--glass); border-bottom: 1px solid var(--hud-line-strong); }
   .hr-intro { margin-top: 22px; font-size: 17px; line-height: 1.65; color: var(--soft); max-width: 62ch; }
   .hr-car { margin-top: clamp(40px, 5vw, 72px); }
 
-  /* Desktop: índice editorial com prévia da capa */
+  /* Cartões de postagem: grade de 3 no desktop, carrossel abaixo de 900 px */
   @media (min-width: 901px) {
-    .hr-track {
-      position: relative; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--hx-g);
-      display: block; overflow: visible; cursor: auto; border-top: 1px solid var(--gold);
-    }
+    .hr-track { max-width: var(--maxw); margin: 0 auto; padding: 10px var(--hx-g) 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; overflow: visible; cursor: auto; }
     .hr-ui-w { display: none; }
-    .hr-card { display: block; position: static; padding-right: 42%; }
-    .hr-body { display: grid; grid-template-columns: 70px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 20px; padding: 34px 0; border-bottom: 1px solid var(--line); transition: padding 0.6s var(--e); }
-    .hr-idx { grid-row: 1 / span 3; font-family: var(--serif); font-style: italic; font-size: 44px; line-height: 1; color: var(--gold); }
-    .hr-m { grid-column: 2; }
-    .hr-body h3 { grid-column: 2; margin-top: 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.9vw, 46px); line-height: 1.08; letter-spacing: -0.01em; color: var(--ink); transition: color 0.4s; }
-    .hr-foot { grid-column: 2; margin-top: 14px; }
-    .hr-card:hover .hr-body, .hr-card:focus-visible .hr-body { padding-left: 18px; }
-    .hr-card:hover h3, .hr-card:focus-visible h3 { color: var(--accent); }
-    .hr-cover {
-      position: absolute; right: var(--hx-g); top: 34px; width: calc(38% - var(--hx-g)); aspect-ratio: 4 / 3;
-      border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); background: var(--bg-2);
-      opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(16px);
-      transition: opacity 0.5s var(--e), clip-path 0.8s var(--e), transform 0.8s var(--e);
-      pointer-events: none;
-    }
-    .hr-cover img { width: 100%; height: 100%; object-fit: cover; }
-    .hr-track:not(:hover):not(:focus-within) .hr-card.is-feat .hr-cover,
-    .hr-card:hover .hr-cover, .hr-card:focus-visible .hr-cover { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
   }
+  .hr-card { position: relative; }
+  .hr-cover { position: relative; aspect-ratio: 16 / 10; background: var(--bg-2); }
+  .hr-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .hr-body { position: relative; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .hr-idx { position: absolute; right: 18px; top: 18px; font-family: var(--font-mono); font-size: 11px; color: var(--dim); letter-spacing: 0.14em; }
+  .hr-body h3 { font-family: var(--display); font-weight: 700; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.25; letter-spacing: -0.02em; color: var(--ink); transition: color 0.3s; }
+  .hr-card:hover h3 { color: var(--accent); }
+  .hr-foot { margin-top: auto; padding-top: 6px; }
   .hr-m { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
   .hr-cat { color: var(--accent); }
   .hr-time { color: var(--dim); }
   .hr-read { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--ink); }
-  .hr-read::after { content: ""; width: 28px; height: 1px; background: var(--gold); transition: transform 0.5s var(--e); transform-origin: left; }
+  .hr-read::after { content: ""; width: 28px; height: 1px; background: var(--accent); transition: transform 0.5s var(--e); transform-origin: left; }
   .hr-card:hover .hr-read::after { transform: scaleX(1.8); }
   .hr-all { margin-top: clamp(36px, 4vw, 56px); }
 
   /* Tablet e celular: carrossel */
   @media (max-width: 900px) {
     .hr-track { --car-pad: var(--pad); --car-gap: 14px; }
-    .hr-card { width: min(78vw, 380px); border-radius: var(--hx-r-md); overflow: hidden; background: var(--card); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
-    .hr-cover { aspect-ratio: 16 / 10; overflow: hidden; }
-    .hr-cover img { width: 100%; height: 100%; object-fit: cover; }
-    .hr-idx { display: none; }
-    .hr-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .hr-body h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.12; color: var(--ink); }
-    .hr-foot { margin-top: auto; }
+    .hr-card { width: min(80vw, 380px); }
     .hr-all .hx-btn { width: 100%; }
   }
 </style>

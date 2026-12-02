@@ -8,17 +8,35 @@ import { t } from "../../i18n/ui";
 import { normalizeLocale } from "../../i18n/utils";
 import MarcaIJ from "./MarcaIJ.astro";
 const ui = t(normalizeLocale(Astro.currentLocale));
+// Radar das frentes: um eixo por frente (nomes da própria lista), anéis de grade
+// e o polígono das frentes que se abre a partir do centro. Decorativo.
+const N = ui.credItems.length;
+const pt = (i: number, r: number) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+  return [150 + r * Math.cos(a), 150 + r * Math.sin(a)];
+};
+const ring = (r: number) => ui.credItems.map((_, i) => pt(i, r).map((v) => v.toFixed(1)).join(",")).join(" ");
+const shape = ui.credItems.map((_, i) => pt(i, [104, 92, 112, 80, 98][i % 5]).map((v) => v.toFixed(1)).join(",")).join(" ");
 ---
 
-<section class="hc hz-tint-lav hz-curtain" id="credenciais">
-  <MarcaIJ mode="line" class="hz-water hc-water hz-drift" stroke={1} />
+<section class="hc hz-tint-lav" id="credenciais">
+  <MarcaIJ mode="line" class="hz-water hc-water hz-drift" stroke={2} />
   <div class="hx-wrap hc-in">
     <div class="hc-head">
       <div>
         <div class="hx-kick" data-rise>{ui.credKicker}</div>
         <h2 class="hx-h2 hc-title" data-mask>{ui.credTitle}</h2>
       </div>
-      <p class="hc-note" data-rise>{ui.credNote}</p>
+      <div class="hc-side">
+        <p class="hc-note" data-rise>{ui.credNote}</p>
+        <svg class="hc-radar" viewBox="-70 -10 440 320" aria-hidden="true" data-rise>
+          {[40, 80, 120].map((r) => <polygon class="hc-ring" points={ring(r)} />)}
+          {ui.credItems.map((_, i) => { const [x, y] = pt(i, 120); return <line class="hc-axis" x1="150" y1="150" x2={x} y2={y} />; })}
+          <g class="hc-sweep"><path d="M150 150 L150 30 A120 120 0 0 1 220.5 52.9 Z" /></g>
+          <polygon class="hc-shape" points={shape} />
+          {ui.credItems.map((c, i) => { const [x, y] = pt(i, 136); const [nx, ny] = pt(i, [104, 92, 112, 80, 98][i % 5]); return (<g><circle class="hc-dot" cx={nx} cy={ny} r="4" /><text x={x} y={y + 4} text-anchor={x > 160 ? "start" : x < 140 ? "end" : "middle"}>{c.name}</text></g>); })}
+        </svg>
+      </div>
     </div>
 
     <ol class="hc-tl" data-tl>
@@ -48,25 +66,41 @@ const ui = t(normalizeLocale(Astro.currentLocale));
   .hc { padding: clamp(96px, 10vw, 150px) 0; overflow: clip; }
   .hc :global(.hc-water) { position: absolute; width: min(56vw, 760px); height: auto; left: -14%; bottom: -20%; }
   .hc-in { position: relative; z-index: 1; }
-  .hc-head { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+  .hc-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
   .hc-title { margin-top: 24px; max-width: 18ch; }
   .hc-note { font-size: 17px; line-height: 1.65; color: var(--soft); max-width: 40ch; }
+  .hc-side { display: grid; gap: 18px; }
+  .hc-radar { width: min(100%, 420px); height: auto; overflow: visible; }
+  .hc-ring { fill: none; stroke: var(--hud-line); }
+  .hc-ring:last-of-type { stroke: var(--hud-line-strong); }
+  .hc-axis { stroke: var(--hud-line); stroke-dasharray: 2 4; }
+  .hc-shape { fill: rgba(60, 9, 108, 0.14); stroke: var(--plum); stroke-width: 1.6; transform-origin: 150px 150px; }
+  .hc-dot { fill: var(--plum); stroke: var(--bg); stroke-width: 2; }
+  .hc-sweep { transform-origin: 150px 150px; opacity: 0; }
+  .hc-sweep path { fill: rgba(180, 155, 211, 0.28); }
+  .hc-radar text { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; fill: var(--soft); }
+  :global(:root[data-theme="dark"]) .hc-shape { fill: rgba(205, 184, 236, 0.14); stroke: var(--lav-2); }
+  :global(:root[data-theme="dark"]) .hc-dot { fill: var(--lav-2); }
+  :global(.hz-ready) .hc-radar:not(:global(.is-in)) .hc-shape { transform: scale(0.1); opacity: 0; }
+  :global(.hz-ready) .hc-shape { transition: transform 1.6s var(--e) 0.3s, opacity 0.8s 0.3s; }
+  :global(.hz-ready) .hc-radar:global(.is-in) .hc-sweep { animation: hc-sweep 2.4s var(--e) 0.2s both; }
+  @keyframes hc-sweep { 0% { opacity: 0; transform: rotate(0deg); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: rotate(360deg); } }
 
   /* Sem JS: lista vertical com fio dourado */
-  .hc-tl { list-style: none; margin-top: clamp(48px, 6vw, 88px); border-top: 1px solid var(--gold); }
+  .hc-tl { list-style: none; margin-top: clamp(48px, 6vw, 88px); border-top: 1px solid var(--hud-line-strong); }
   .hc-i { border-bottom: 1px solid var(--line); padding: 18px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; align-items: baseline; }
   .hc-b { all: unset; display: flex; align-items: center; gap: 16px; min-height: 44px; cursor: pointer; }
-  .hc-node { width: 9px; height: 16px; flex: 0 0 auto; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--gold); transition: transform 0.5s var(--e), background-color 0.3s; }
-  .hc-name { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 40px); line-height: 1.05; color: var(--ink); transition: color 0.3s; }
+  .hc-node { width: 9px; height: 16px; flex: 0 0 auto; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--hud-line-strong); transition: transform 0.5s var(--e), background-color 0.3s; }
+  .hc-name { font-family: var(--display); font-weight: 700; font-size: clamp(18.72px, 1.87vw, 28.8px); line-height: 1.05; color: var(--ink); transition: color 0.3s; }
   .hc-num { display: none; }
   .hc-role { font-size: 16px; line-height: 1.5; color: var(--soft); }
-  a.hc-role { color: var(--ink); background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat; }
+  a.hc-role { color: var(--ink); background: linear-gradient(var(--hud-line-strong), var(--hud-line-strong)) 0 100% / 100% 1px no-repeat; }
   a.hc-role:hover { color: var(--accent); }
 
   /* Com JS (desktop): fio horizontal, um painel por vez */
   @media (min-width: 900px) {
     :global(.tl-js) .hc-tl { display: grid; grid-template-columns: repeat(var(--tl-n, 5), minmax(0, 1fr)); grid-template-rows: auto minmax(220px, auto); border-top: 0; position: relative; }
-    :global(.tl-js) .hc-tl::before { content: ""; position: absolute; left: 0; right: 0; top: 37px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(176, 146, 94, 0.25)); }
+    :global(.tl-js) .hc-tl::before { content: ""; position: absolute; left: 0; right: 0; top: 37px; height: 1px; background: linear-gradient(90deg, var(--hud-line-strong), rgba(176, 146, 94, 0.25)); }
     :global(.tl-js) .hc-i { display: contents; }
     :global(.tl-js) .hc-b { grid-row: 1; flex-direction: column; align-items: flex-start; gap: 22px; padding: 30px 12px 26px 0; position: relative; }
     :global(.tl-js) .hc-node { transform: scale(0.8); }
@@ -79,8 +113,8 @@ const ui = t(normalizeLocale(Astro.currentLocale));
       padding: 36px 0 0; border-top: 1px solid var(--line);
     }
     :global(.tl-js) .hc-i:global(.is-on) .hc-p { display: flex; animation: hc-in 0.9s var(--e) both; }
-    :global(.tl-js) .hc-num { display: block; font-family: var(--serif); font-style: italic; font-size: clamp(110px, 12vw, 190px); line-height: 0.8; color: var(--accent); opacity: 0.9; }
-    :global(.tl-js) .hc-role { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 54px); line-height: 1.08; max-width: 22ch; padding-bottom: 10px; }
+    :global(.tl-js) .hc-num { display: block; font-family: var(--display); font-weight: 700; font-style: normal; font-weight: 800; font-size: clamp(79.2px, 8.64vw, 136.8px); line-height: 0.8; color: var(--accent); opacity: 0.9; }
+    :global(.tl-js) .hc-role { font-family: var(--display); font-weight: 700; font-size: clamp(21.6px, 2.45vw, 38.88px); line-height: 1.08; max-width: 22ch; padding-bottom: 10px; }
     :global(.tl-js) a.hc-role { background-position: 0 calc(100% - 4px); }
   }
   @keyframes hc-in { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(30px); } to { opacity: 1; clip-path: inset(0 0 -20% 0); transform: none; } }

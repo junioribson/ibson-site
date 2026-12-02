@@ -15,13 +15,16 @@ const ALT = {
   en: { dark: "Ibson Junior seated in a leather armchair, dark suit, editorial studio portrait", light: "Ibson Junior smiling, head and shoulders portrait on light background" },
 }[locale];
 const [head, last] = splitLast(about.title);
-import MarcaIJ from "./MarcaIJ.astro";
 ---
 
 <section class="hs hz-ch" id="sobre">
+  <div class="art hs-art" aria-hidden="true">
+    <img class="art-img" src="/assets/home-v6/aquarela-lavanda-1600.webp" srcset="/assets/home-v6/aquarela-lavanda-800.webp 800w, /assets/home-v6/aquarela-lavanda-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+  </div>
   <div class="hx-wrap hs-grid">
-    <div class="hs-photo">
-      <div class="hs-frame" data-mask="img">
+    <div class="hs-photo hud-photo" data-rise>
+      <span class="hud-photo-line" aria-hidden="true"></span>
+      <div class="hs-frame hud-photo-clip">
         <picture style="display:contents">
           <source srcset="/assets/retratos/ibson-poltrona.avif" type="image/avif" />
           <img class="hs-p-dark" src="/assets/retratos/ibson-poltrona.webp" alt={ALT.dark} width="1086" height="1448" loading="lazy" style="object-position:50% 32%" />
@@ -31,8 +34,8 @@ import MarcaIJ from "./MarcaIJ.astro";
           <img class="hs-p-light" src="/assets/retratos/ibson-colete.webp" alt={ALT.light} width="1024" height="1536" loading="lazy" style="object-position:50% 12%" />
         </picture>
       </div>
-      <div class="hs-cut hz-ijmask" aria-hidden="true" data-rise></div>
-      <MarcaIJ mode="line" class="hs-outline" stroke={1} />
+      <span class="hud-photo-ret" aria-hidden="true"></span>
+      <span class="hs-tag hud-sys" aria-hidden="true">02 / 12</span>
     </div>
     <div class="hs-text">
       <div class="hx-kick" data-rise>{ui.kickerSobre}</div>
@@ -42,7 +45,7 @@ import MarcaIJ from "./MarcaIJ.astro";
         {about.body.map((p) => <p set:html={p} />)}
       </div>
       <a class="hx-link hs-more" href={aboutMoreHref}>{ui.aboutMore} <span aria-hidden="true">→</span></a>
-      <div class="hs-proofs">
+      <div class="hs-proofs hud hud-blur">
         {
           about.microprovas.map((m, i) => (
             <div class="hs-pr" data-rise style={`--i:${i}`}>
@@ -57,43 +60,37 @@ import MarcaIJ from "./MarcaIJ.astro";
 </section>
 
 <style>
-  .hs-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; }
+  .hs { overflow: clip; }
+  .hs-art { -webkit-mask: linear-gradient(180deg, transparent, #000 18%, #000 75%, transparent); mask: linear-gradient(180deg, transparent, #000 18%, #000 75%, transparent); }
+  .hs-art .art-img { object-position: 0% 100%; opacity: 0.7; }
+  .hs-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; }
   .hs-photo { grid-column: 1 / span 5; position: sticky; top: 110px; }
-  .hs-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--sand); box-shadow: var(--shadow); }
-  .hs-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hs-frame { aspect-ratio: 4 / 5; }
   .hs-p-dark { display: none; }
   :global(:root[data-theme="dark"]) .hs-p-dark { display: block; }
   :global(:root[data-theme="dark"]) .hs-p-light { display: none; }
-  .hs-cut {
-    position: absolute; width: 46%; aspect-ratio: 754 / 662; right: -16%; bottom: -10%;
-    background-image: linear-gradient(160deg, rgba(60, 9, 108, 0.15), rgba(60, 9, 108, 0.55)), url("/assets/retratos/ibson-navy.webp");
-    background-position: 50% 22%; filter: drop-shadow(0 30px 40px rgba(60, 9, 108, 0.3));
-  }
-  .hs-photo :global(.hs-outline) { position: absolute; width: 46%; height: auto; right: -19%; bottom: -13%; color: var(--gold); opacity: 0.8; }
+  .hs-tag { position: absolute; left: 0; bottom: -34px; }
   .hs-text { grid-column: 7 / span 6; }
   .hs-h2 { margin-top: 26px; }
-  .hs-sub { margin-top: 26px; max-width: 34ch; }
-  .hs-body { margin-top: 30px; max-width: 58ch; }
+  .hs-sub { margin-top: 24px; max-width: 40ch; }
+  .hs-body { margin-top: 28px; max-width: 58ch; }
   .hs-body :global(p) { font-size: 16.5px; line-height: 1.8; color: var(--soft); margin-top: 18px; }
   .hs-body :global(p:first-child) { margin-top: 0; }
-  .hs-body :global(p:first-child::first-letter) {
-    float: left; font-family: var(--serif); font-size: 5.6em; line-height: 0.8; padding: 0.06em 0.12em 0 0; color: var(--accent);
-  }
   .hs-body :global(strong), .hs-body :global(b) { color: var(--ink); }
-  .hs-more { margin-top: 26px; }
-  .hs-proofs { margin-top: 48px; border-top: 1px solid var(--line); }
-  .hs-pr { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 20px; padding: 18px 0 18px 26px; border-bottom: 1px solid var(--line); position: relative; }
-  .hs-pr::before { content: ""; position: absolute; left: 2px; top: 24px; width: 7px; height: 12px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--gold); }
-  .hs-k { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-txt); padding-top: 3px; }
+  .hs-more { margin-top: 24px; }
+  .hs-proofs { margin-top: 44px; padding: 10px 26px; }
+  .hs-pr { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 20px; padding: 16px 0 16px 22px; position: relative; }
+  .hs-pr + .hs-pr { border-top: 1px solid var(--hud-line); }
+  .hs-pr::before { content: ""; position: absolute; left: 0; top: 22px; width: 7px; height: 12px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--accent); }
+  .hs-k { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
   .hs-v { font-size: 15.5px; line-height: 1.55; color: var(--ink); }
   @media (max-width: 960px) {
-    .hs-photo { grid-column: 1 / -1; position: relative; top: 0; max-width: 460px; margin-bottom: 72px; }
+    .hs-photo { grid-column: 1 / -1; position: relative; top: 0; width: min(100%, 460px); margin-bottom: 64px; }
     .hs-text { grid-column: 1 / -1; }
-    .hs-cut { right: -6%; }
-    .hs-photo :global(.hs-outline) { right: -9%; }
   }
   @media (max-width: 560px) {
-    .hs-photo { max-width: 82%; }
+    .hs-photo { width: 86%; }
     .hs-pr { grid-template-columns: 1fr; gap: 4px; }
+    .hs-proofs { padding: 8px 18px; }
   }
 </style>

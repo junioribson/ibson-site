@@ -1,7 +1,7 @@
 ---
 // Corpo da home (Nav + seções + Footer). Os componentes leem Astro.currentLocale,
 // então as 3 páginas (/, /es/, /en/) reaproveitam este mesmo conteúdo.
-// HOME v5 ("Revista de autor"): capítulos em src/components/home/*, estilos em
+// HOME v6 ("Interface de comando"; antes v5 "Revista de autor"): capítulos em src/components/home/*, estilos em
 // src/styles/home.css e interações em src/scripts/home.ts. As páginas internas
 // seguem com Nav/Footer e os componentes antigos, sem alteração visual.
 import "../styles/home.css";
@@ -36,19 +36,33 @@ const ui = t(locale);
        pensamento, repertório e prova, convite. O wrapper .hx-flow evita que regras
        antigas do tipo "main > section" alcancem as seções novas. -->
   <div class="hx-flow">
+    <div class="hz-circuit" aria-hidden="true"><i></i></div>
     <HomeHero />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeTese />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeSobre />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeCredenciais />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeArquitetura />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeCases />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeProliferArte />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeGaleria />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeLinkedin />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeArtigos />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeVideos />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeRepertorio />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeDepoimentos />
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <div class="hx-invites">
       <HomeTeaser
         id="mentoria"
@@ -69,6 +83,7 @@ const ui = t(locale);
         label={ui.lpSeeTalks}
       />
     </div>
+    <div class="hz-joint" aria-hidden="true"><i></i></div>
     <HomeContato />
   </div>
 </main>

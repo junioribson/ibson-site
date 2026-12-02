@@ -26,6 +26,9 @@ const SIZES = ["l", "s", "m", "s"];
     <div class="hx-kick" data-rise id="hg-k">{ui.kickerGaleria}</div>
     <p class="hg-intro" data-mask>{galIntro}</p>
   </div>
+  <div class="hx-wrap">
+  <div class="hg-screen">
+  <div class="hg-bar" aria-hidden="true"><i></i><i></i><i></i><span class="hud-sys">{String(fotos.length).padStart(2, "0")}</span></div>
   <div class="hx-car hg-car" data-hx-car>
     <div class="hx-track hg-track" data-hx-track tabindex="0" role="region" aria-labelledby="hg-k">
       {
@@ -37,7 +40,7 @@ const SIZES = ["l", "s", "m", "s"];
         ))
       }
     </div>
-    <div class="hx-wrap">
+    <div class="hg-ui-w">
       <div class="hx-car-ui" aria-hidden="true">
         <div class="hx-car-bar"><i data-hx-bar></i></div>
         <div class="hx-arrows">
@@ -46,6 +49,8 @@ const SIZES = ["l", "s", "m", "s"];
         </div>
       </div>
     </div>
+  </div>
+  </div>
   </div>
   {/* Lightbox (expandir a foto na própria página). Ativado só no desktop via JS. */}
   <div class="lightbox" id="gal-lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
@@ -59,26 +64,39 @@ const SIZES = ["l", "s", "m", "s"];
 <style>
   .hg-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; }
   .hg-head .hx-kick { grid-column: 1 / span 3; padding-top: 14px; }
-  .hg-intro { grid-column: 4 / span 9; font-family: var(--serif); font-size: clamp(30px, 3.6vw, 56px); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); max-width: 26ch; text-wrap: balance; }
-  .hg-car { margin-top: clamp(40px, 5vw, 72px); }
-  .hg-track { --car-pad: var(--pad); --car-gap: clamp(16px, 2vw, 28px); align-items: flex-start; }
+  .hg-intro { grid-column: 4 / span 9; font-family: var(--display); font-weight: 700; font-size: clamp(21.6px, 2.59vw, 40.32px); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); max-width: 26ch; text-wrap: balance; }
+  .hg-screen {
+    position: relative; margin-top: clamp(36px, 4vw, 64px); padding: 0 0 22px; overflow: hidden;
+    background: linear-gradient(160deg, var(--glass), var(--glass-2)); border: 1px solid var(--hud-line);
+    border-radius: 26px; box-shadow: var(--glow);
+  }
+  @media (min-width: 761px) { .hg-screen { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); } }
+  .hg-bar { display: flex; align-items: center; gap: 7px; padding: 14px 20px; border-bottom: 1px solid var(--hud-line); }
+  .hg-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--hud-line-strong); }
+  .hg-bar i:first-child { background: var(--plum); }
+  .hg-bar .hud-sys { margin-left: auto; }
+  .hg-car { margin-top: 4px; }
+  .hg-ui-w { padding: 0 24px; }
+  .hg-track { --car-pad: 24px; --car-gap: clamp(14px, 1.6vw, 24px); align-items: flex-start; }
   .hg-card { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-  .hg-ph { display: block; position: relative; overflow: hidden; border-radius: 6px; background: var(--sand); box-shadow: var(--shadow-sm); }
-  .hg-l .hg-ph { width: clamp(300px, 44vw, 680px); aspect-ratio: 4 / 3; }
-  .hg-m .hg-ph { width: clamp(240px, 30vw, 460px); aspect-ratio: 4 / 5; margin-top: 60px; }
-  .hg-s .hg-ph { width: clamp(200px, 22vw, 330px); aspect-ratio: 1; margin-top: 120px; }
+  .hg-ph { display: block; position: relative; overflow: hidden; background: var(--sand); clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px)); }
+  .hg-l .hg-ph { width: clamp(280px, 40vw, 600px); aspect-ratio: 4 / 3; }
+  .hg-m .hg-ph { width: clamp(220px, 26vw, 400px); aspect-ratio: 4 / 5; margin-top: 30px; }
+  .hg-s .hg-ph { width: clamp(190px, 20vw, 300px); aspect-ratio: 1; margin-top: 60px; }
   .hg-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--e); user-select: none; }
   .hg-card:hover img { transform: scale(1.05); }
   .hg-cap { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--dim); }
   .hg-cap b { font-weight: 400; color: var(--accent); }
-  .hg-cap i { width: 40px; height: 1px; background: var(--gold); }
+  .hg-cap i { width: 40px; height: 1px; background: var(--hud-line-strong); }
   .hg-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   @media (max-width: 760px) {
     .hg-head .hx-kick, .hg-intro { grid-column: 1 / -1; }
     .hg-intro { margin-top: 18px; }
-    .hg-l .hg-ph { width: 82vw; }
-    .hg-m .hg-ph { width: 64vw; margin-top: 40px; }
-    .hg-s .hg-ph { width: 52vw; margin-top: 80px; }
+    .hg-l .hg-ph { width: 74vw; }
+    .hg-m .hg-ph { width: 58vw; margin-top: 20px; }
+    .hg-s .hg-ph { width: 50vw; margin-top: 40px; }
+    .hg-track { --car-pad: 14px; }
+    .hg-ui-w { padding: 0 14px; }
   }
   /* Lightbox: só no desktop (>1100px) a foto vira clicável e expansível. */
   .lightbox { display: none; }
