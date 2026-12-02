@@ -12,7 +12,7 @@ import MarcaIJ from "./MarcaIJ.astro";
 const { hero } = getContent(Astro.currentLocale);
 const ui = t(Astro.currentLocale);
 const set = (ext: string) => [360, 540, 760, 1080].map((w) => `/assets/home-v6/ij-retrato-${w}.${ext} ${w}w`).join(", ");
-const sizes = "(max-width: 760px) 84vw, (max-width: 1100px) 34vw, 40vw";
+const sizes = "(max-width: 900px) 84vw, (max-width: 1100px) 40vw, 46vw";
 ---
 
 <section class="hh" id="hero">
@@ -105,6 +105,7 @@ const sizes = "(max-width: 760px) 84vw, (max-width: 1100px) 34vw, 40vw";
   @keyframes hh-fade { from { opacity: 0; } to { opacity: 1; } }
 
   .hh-band { width: 100%; position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 20px; padding-bottom: 24px; }
+  @media (max-width: 1360px) { .hh-band { padding-right: calc(var(--hx-g) + 64px); } }
   .hh-band::before { content: ""; position: absolute; top: 0; left: var(--hx-g); right: var(--hx-g); height: 1px; background: linear-gradient(90deg, var(--hud-line-strong), rgba(176, 146, 94, 0.5) 60%, transparent); }
   .hh-proof { font-family: var(--font-mono); font-size: 12px; line-height: 1.7; letter-spacing: 0.04em; color: var(--dim); max-width: 90ch; }
   .hh-scroll { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; flex: 0 0 auto; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--dim); }
@@ -116,10 +117,13 @@ const sizes = "(max-width: 760px) 84vw, (max-width: 1100px) 34vw, 40vw";
     .hh-text { grid-column: 1 / span 7; grid-row: 1; }
     .hh-art { grid-column: 8 / span 5; grid-row: 1; width: 100%; margin-right: 0; }
   }
-  @media (max-width: 760px) {
-    .hh { padding-top: 96px; min-height: 0; }
+  @media (max-width: 900px) {
+    .hh { padding-top: 100px; min-height: 0; }
     .hh-grid { display: flex; flex-direction: column-reverse; align-items: stretch; }
-    .hh-art { width: 84%; max-width: 420px; align-self: center; margin: 4px 0 30px; }
+    .hh-art { width: 84%; max-width: 440px; align-self: center; margin: 4px 0 34px; }
+  }
+  @media (max-width: 760px) {
+    .hh { padding-top: 96px; }
     .hh-h1 { font-size: clamp(30px, 8.9vw, 52px); }
     .hh-eye { font-size: 10.5px; letter-spacing: 0.14em; }
     .hh-cta .hx-btn { flex: 1 1 100%; }
