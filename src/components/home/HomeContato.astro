@@ -85,6 +85,7 @@ const [cHead, cLast] = splitLast(contact.title);
 
 <style>
   .hct { overflow: clip; }
+  :global(:root[data-theme="dark"]) .hct :global(.hct-water) { opacity: 0.03; }
   .hct :global(.hct-water) { position: absolute; width: min(90vw, 1200px); height: auto; right: -20%; top: 4%; opacity: 0.05; }
   .hct-in { position: relative; z-index: 1; }
   .hct-h2 { margin-top: 26px; font-family: var(--serif); font-weight: 400; font-size: clamp(64px, 11vw, 190px); line-height: 0.9; letter-spacing: -0.025em; color: var(--ink); max-width: 12ch; }

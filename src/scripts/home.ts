@@ -22,15 +22,22 @@ const entering = [...document.querySelectorAll<HTMLElement>("[data-rise], [data-
 if (!reduce && "IntersectionObserver" in window) {
   root.classList.add("hz-ready");
   // O que já está na tela ao carregar entra logo, sem esperar rolagem.
+  // [data-mask] começa recortado (área visível zero), então o observador olha
+  // para o elemento pai, que tem caixa real.
+  const watch = new Map<Element, HTMLElement[]>();
+  entering.forEach((el) => {
+    const t = el.hasAttribute("data-mask") && el.parentElement ? el.parentElement : el;
+    watch.set(t, [...(watch.get(t) || []), el]);
+  });
   const io = new IntersectionObserver(
     (ents) => ents.forEach((e) => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
-      e.target.classList.add("is-in");
+      (watch.get(e.target) || []).forEach((el) => el.classList.add("is-in"));
     }),
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    { rootMargin: "0px 0px -8% 0px", threshold: 0 }
   );
-  entering.forEach((el) => io.observe(el));
+  watch.forEach((_, t) => io.observe(t));
   window.addEventListener("beforeprint", () => entering.forEach((el) => el.classList.add("is-in")));
 }
 

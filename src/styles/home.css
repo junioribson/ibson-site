@@ -45,7 +45,8 @@
   line-gap-override: 0%;
 }
 
-.hx, .hnav, .hmenu, .hfoot {
+/* footer.hfoot reforçado: dark.css redefine --ink e --accent em "footer". */
+.hx, .hnav, .hmenu, .hfoot, :root[data-theme] footer.hfoot.hfoot {
   --serif: "Instrument Serif", "IS Fallback", Georgia, serif;
   /* Paleta fixa */
   --plum: #3C096C;
@@ -108,7 +109,8 @@
   --hx-e: cubic-bezier(0.22, 1, 0.36, 1);
   --e: cubic-bezier(0.22, 1, 0.36, 1);
 }
-:root[data-theme="dark"] :is(.hx, .hnav, .hmenu, .hfoot) {
+:root[data-theme="dark"] :is(.hx, .hnav, .hmenu, .hfoot),
+:root[data-theme="dark"] footer.hfoot.hfoot.hfoot {
   --bg: #16100B;
   --bg-2: #1D1510;
   --card: #221812;

@@ -42,7 +42,7 @@ const ui = t(Astro.currentLocale);
 </section>
 
 <style>
-  .hh { position: relative; overflow: hidden; padding: clamp(120px, 13vw, 168px) 0 0; min-height: 100svh; display: flex; flex-direction: column; }
+  .hh { position: relative; overflow: hidden; padding: clamp(112px, 10vw, 150px) 0 0; min-height: 100svh; display: flex; flex-direction: column; }
   .hh-light {
     position: absolute; inset: 0; pointer-events: none;
     background:
@@ -56,19 +56,20 @@ const ui = t(Astro.currentLocale);
       radial-gradient(30vw 26vw at 92% 82%, rgba(176, 146, 94, 0.14), transparent 70%);
   }
   .hh-grid { position: relative; flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: center; }
-  .hh-text { grid-column: 1 / span 8; position: relative; z-index: 2; padding-bottom: clamp(32px, 4vw, 56px); }
+  .hh-text { grid-column: 1 / span 7; position: relative; z-index: 2; padding-bottom: clamp(32px, 4vw, 56px); }
   .hh-eye { margin-bottom: clamp(26px, 3vw, 40px); max-width: 60ch; }
   .hh-h1 {
     font-family: var(--serif); font-weight: 400;
-    font-size: clamp(54px, 8.4vw, 150px); line-height: 0.93; letter-spacing: -0.022em;
+    font-size: clamp(54px, 7vw, 132px); line-height: 0.94; letter-spacing: -0.022em;
     color: var(--ink);
   }
   .hh-h1 .ln { display: block; }
+  @media (min-width: 1101px) { .hh-h1 .ln { white-space: nowrap; } }
   .hh-accent { font-style: italic; color: var(--accent); }
   .hh-sub { margin-top: clamp(28px, 3vw, 40px); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.6; color: var(--soft); max-width: 50ch; }
   .hh-cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
 
-  .hh-art { grid-column: 8 / span 5; position: relative; z-index: 1; align-self: center; aspect-ratio: 770 / 678; }
+  .hh-art { grid-column: 8 / span 5; max-height: 62vh; justify-self: center; width: min(100%, 62vh * 1.135); position: relative; z-index: 1; align-self: center; aspect-ratio: 770 / 678; }
   .hh-halo { position: absolute; inset: -18% -14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 253, 249, 0.9), rgba(236, 227, 244, 0.5) 55%, transparent); }
   :global(:root[data-theme="dark"]) .hh-halo { background: radial-gradient(closest-side, rgba(205, 184, 236, 0.16), transparent 70%); }
   .hh-art :global(.hh-ij) { position: relative; width: 100%; height: auto; color: var(--plum); overflow: visible; }
@@ -88,7 +89,7 @@ const ui = t(Astro.currentLocale);
   @keyframes hh-fill { to { opacity: 1; transform: none; } }
   @keyframes hh-lineout { to { opacity: 0.35; } }
 
-  .hh-band { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 22px; padding-bottom: 26px; }
+  .hh-band { width: 100%; position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 22px; padding-bottom: 26px; }
   .hh-band::before { content: ""; position: absolute; top: 0; left: var(--hx-g); right: var(--hx-g); height: 1px; background: linear-gradient(90deg, var(--gold), rgba(176, 146, 94, 0.1)); }
   .hh-proof { font-family: var(--font-mono); font-size: 12px; line-height: 1.7; letter-spacing: 0.04em; color: var(--dim); max-width: 90ch; }
   .hh-scroll { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; flex: 0 0 auto; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--dim); }
