@@ -199,3 +199,8 @@ body[data-o3] .shead .rule, .shead .rule { background: var(--line-strong); opaci
 .v3f__nav a { min-width: 44px; justify-content: center; }
 .v3f__lang a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 :root body .lp-tema-idx { background: #0B0A0C; color: #fff; border-radius: 2px; }
+/* Menu Traduzir do artigo: fundo e texto do tema (o token --cream foi reapontado) */
+:root body .art-langs { background: var(--bg); border-color: var(--line-strong); border-radius: 6px; backdrop-filter: none; }
+:root body .art-lang { color: var(--heading); min-height: 44px; border-radius: 2px; }
+:root body .art-lang.on { color: var(--accent); }
+:root body .art-translate summary { border-radius: 2px; font-family: var(--f-mono); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; min-height: 44px; display: inline-flex; align-items: center; }
