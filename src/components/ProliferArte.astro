@@ -84,8 +84,8 @@ const fmtCount = (to = 0, decimals = 0, suffix = "") =>
   }
   .pc-item {
     position: relative;
-    background: linear-gradient(160deg, rgba(219, 107, 255, 0.09), rgba(255, 255, 255, 0.015));
-    border: 1px solid rgba(219, 107, 255, 0.2);
+    background: linear-gradient(160deg, rgba(199, 178, 234, 0.09), rgba(255, 255, 255, 0.015));
+    border: 1px solid rgba(199, 178, 234, 0.2);
     border-radius: 12px;
     padding: 26px 20px 24px;
     overflow: hidden;
@@ -96,7 +96,7 @@ const fmtCount = (to = 0, decimals = 0, suffix = "") =>
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent) 45%, #f0a35c 55%, transparent);
+    background: linear-gradient(90deg, transparent, var(--accent) 45%, #A68BD3 55%, transparent);
     background-size: 220% 100%;
     animation: pc-sheen 3.6s linear infinite;
     opacity: 0.8;
@@ -104,13 +104,13 @@ const fmtCount = (to = 0, decimals = 0, suffix = "") =>
   @keyframes pc-sheen { 0% { background-position: 220% 0; } 100% { background-position: -220% 0; } }
   .pc-item:hover {
     transform: translateY(-5px);
-    border-color: rgba(219, 107, 255, 0.55);
+    border-color: rgba(199, 178, 234, 0.55);
     box-shadow: 0 20px 44px -22px var(--glow);
   }
   .pc-n {
     font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95;
     font-variant-numeric: tabular-nums; color: var(--accent);
-    background: linear-gradient(100deg, #b98bff 0%, var(--accent) 38%, #f0a35c 74%, #b98bff 100%);
+    background: linear-gradient(100deg, #3C096C 0%, var(--accent) 38%, #A68BD3 74%, #3C096C 100%);
     background-size: 220% 100%;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     animation: accent-slide 6s linear infinite;
@@ -135,7 +135,7 @@ const fmtCount = (to = 0, decimals = 0, suffix = "") =>
     box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.6);
   }
   .pro-fb-logo { height: 64px; width: auto; flex: 0 0 auto; }
-  .pro-fb-text h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #44026f; }
+  .pro-fb-text h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #3C096C; }
   .pro-fb-text p { font-size: 15px; margin-top: 4px; color: #6a4a86; }
   .pro-fb-btn {
     display: inline-flex; align-items: center; gap: 10px;

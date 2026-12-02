@@ -9,6 +9,7 @@
 // ============================================================================
 
 // Grafia oficial confirmada pelo Ibson (e no CLAUDE.md): Futmarketing.
+import LINKEDIN_POSTS from "./linkedin-posts.json";
 export const FUTMARKETING_NAME = "Futmarketing";
 
 // TODO(fato): confirmar o papel exato na operação (usando CEO conforme brief).
@@ -211,51 +212,8 @@ export const linkedinPosts = {
   subtitle:
     "Reflexões e artes que publico sobre liderança, IA, cultura, conteúdo e decisão. Clique para abrir o post no LinkedIn.",
   profileUrl: "https://www.linkedin.com/in/ibson-junior/recent-activity/all/",
-  // Posts reais do LinkedIn, do mais recente para o mais antigo (lidos da página de
-  // atividades). Atualizar a cada 3-4 dias pelo mesmo fluxo (navegador logado).
-  // Última atualização: 2026-11-21.
-  posts: [
-    {
-      image: "/assets/posts/ibson-junior-post-seja-bom-nunca-deixe-de-aprender.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7528130022407102464/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: seja bom no que você faz. Mas nunca tão bom que deixe de aprender com os outros.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-cargo-diz-o-que-voce-faz.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7523438184295464960/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: o cargo diz o que você faz. A forma como trata as pessoas diz quem você é.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-encerro-um-ciclo.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7521631571658006530/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: retrato de Ibson Junior de terno marrom e camisa verde, braços cruzados, sorrindo, sobre fundo escuro.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-cargos-diferentes-respeito-igual.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7518049640957648896/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: os cargos são diferentes. O respeito é o mesmo. Isso é cultura.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-visto-por-milhoes.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7516600103860862976/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: ilustração de pessoas conversando em várias redes sociais e ferramentas de IA, com um jovem pensativo ao centro diante do notebook.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-ser-bom-com-as-pessoas.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7514063328801947652/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: ser bom no que faz não dispensa ser bom com as pessoas. Firmeza para decidir, humildade para ouvir, respeito para discordar.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-explicar-pouco-omitir-contexto.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7510801849684484096/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: o que ficou claro na sua cabeça ainda precisa chegar à conversa.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-obvio-tambem-foi-aprendido.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7509578849328861184/",
-      alt: "Arte de post de Ibson Junior no LinkedIn: ter aprendido antes não torna menor quem está aprendendo agora.",
-    },
-  ] as Array<{ image: string; url: string; alt: string }>,
+  // Fonte única: src/data/linkedin-posts.json (atualizado por scripts/linkedin-add.mjs).
+  posts: LINKEDIN_POSTS.map((p) => ({ image: p.image, url: `https://www.linkedin.com/feed/update/urn:li:activity:${p.urn}/`, alt: p.alt.pt })) as Array<{ image: string; url: string; alt: string }>,
 };
 
 // Bloco de autoridade entre a biografia e os cases: mostra que os projetos que vêm

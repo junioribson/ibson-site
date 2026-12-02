@@ -9,6 +9,7 @@
 // ============================================================================
 
 // Official spelling confirmed by Ibson (and in CLAUDE.md): Futmarketing.
+import LINKEDIN_POSTS from "./linkedin-posts.json";
 export const FUTMARKETING_NAME = "Futmarketing";
 
 // TODO(fact): confirm the exact role in the operation (using CEO as per the brief).
@@ -206,51 +207,8 @@ export const linkedinPosts = {
   subtitle:
     "Reflections and artwork I publish on leadership, AI, culture, content and decision. Click to open the post on LinkedIn.",
   profileUrl: "https://www.linkedin.com/in/ibson-junior/recent-activity/all/",
-  // Real LinkedIn posts, from most recent to oldest (read from the activity
-  // page). Update every 3-4 days through the same flow (logged-in browser).
-  // Last update: 2026-11-21.
-  posts: [
-    {
-      image: "/assets/posts/ibson-junior-post-seja-bom-nunca-deixe-de-aprender.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7528130022407102464/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: be good at what you do. But never so good that you stop learning from others.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-cargo-diz-o-que-voce-faz.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7523438184295464960/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: your title says what you do. The way you treat people says who you are.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-encerro-um-ciclo.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7521631571658006530/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: portrait of Ibson Junior in a brown suit and green shirt, arms crossed, smiling, against a dark background.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-cargos-diferentes-respeito-igual.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7518049640957648896/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: the roles are different. The respect is the same. That is culture.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-visto-por-milhoes.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7516600103860862976/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: illustration of people talking across several social networks and AI tools, with a thoughtful young man at the center in front of a laptop.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-ser-bom-com-as-pessoas.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7514063328801947652/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: being good at what you do does not excuse you from being good to people. Firmness to decide, humility to listen, respect to disagree.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-explicar-pouco-omitir-contexto.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7510801849684484096/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: what became clear in your head still needs to reach the conversation.",
-    },
-    {
-      image: "/assets/posts/ibson-junior-post-obvio-tambem-foi-aprendido.webp",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7509578849328861184/",
-      alt: "Post artwork by Ibson Junior on LinkedIn: having learned first does not make the person learning now any smaller.",
-    },
-  ] as Array<{ image: string; url: string; alt: string }>,
+  // Fonte única: src/data/linkedin-posts.json (atualizado por scripts/linkedin-add.mjs).
+  posts: LINKEDIN_POSTS.map((p) => ({ image: p.image, url: `https://www.linkedin.com/feed/update/urn:li:activity:${p.urn}/`, alt: p.alt.en })) as Array<{ image: string; url: string; alt: string }>,
 };
 
 // Authority block between the biography and the cases. METRIC RIGOR: "people",

@@ -1,191 +1,96 @@
 ---
-import Logo from "./Logo.astro";
-import Icon from "./Icon.astro";
-import ThemeToggle from "./ThemeToggle.astro";
-import { getContent, localizePath, normalizeLocale, LANGS } from "../i18n/utils";
-import { t } from "../i18n/ui";
+// Navegação das páginas internas, na mesma linguagem da home v3 (pílula preta/branca,
+// seletor PT/ES/EN, tema, CTA em lilás). Mantém o nome e o id "nav" usados pelas páginas.
+import { localizePath, normalizeLocale, LANGS } from "../i18n/utils";
+import { HOME_V3 } from "../data/home-v3";
 
 const locale = normalizeLocale(Astro.currentLocale);
-const { nav } = getContent(locale);
-const ui = t(locale);
-const links = nav.links;
-const LINKEDIN = "https://www.linkedin.com/in/ibson-junior/";
+const h = HOME_V3[locale].nav;
 const here = Astro.url.pathname; // preserva a página atual ao trocar de idioma
-const homeHref = localizePath("/", locale);
+const home = localizePath("/", locale);
+const hash = (id: string) => `${home}${home.endsWith("/") ? "" : "/"}#${id}`;
+const links = [
+  { href: hash("trajetoria"), label: h.journey },
+  { href: hash("cases"), label: h.cases },
+  { href: localizePath("/artigos", locale), label: h.articles },
+  { href: localizePath("/mentoria", locale), label: h.mentoring },
+  { href: localizePath("/palestras", locale), label: h.talks },
+];
+const cur = stripSlash(here);
+function stripSlash(p: string) { return p.length > 1 ? p.replace(/\/$/, "") : p; }
+const isHere = (href: string) => !href.includes("#") && stripSlash(href) === cur || (href.endsWith("/artigos") && cur.includes("/artigos/")) || (href.endsWith("/artigos") && cur.includes("/temas/"));
 ---
 
-<nav id="nav">
-  <div class="nav-in">
-    <a class="brand" href={homeHref}>
-      <Logo class="brand-logo" surface="adaptive" />
-      <span><b>IBSON JUNIOR</b><span class="bs">{ui.brandTagline}</span></span>
-    </a>
-    <div class="nav-links">
-      {links.map((l) => <a href={localizePath(l.href, locale)} data-s={l.id}>{l.label}</a>)}
-    </div>
-    <div class="nav-r">
-      <div class="langsel" role="group" aria-label="Idioma / Language">
-        {
-          LANGS.map((lg) => (
-            <a
-              class:list={["lang", { on: lg.code === locale }]}
-              href={localizePath(here, lg.code)}
-              hreflang={lg.htmlLang}
-              lang={lg.htmlLang}
-              title={lg.label}
-              aria-label={lg.label}
-              data-lang={lg.code}
-            >
-              <span class="lang-flag">{lg.flag}</span>
-              <span class="lang-code">{lg.short}</span>
-            </a>
-          ))
-        }
-      </div>
-      <div class="nav-theme"><ThemeToggle /></div>
-      <a class="nav-li" href={LINKEDIN} target="_blank" rel="noopener" aria-label={ui.connectLinkedin} title={ui.connectLinkedin}>
-        <Icon name="linkedin" class="ic" />
-      </a>
-      <a class="nav-cta" href={localizePath(nav.cta.href, locale)}>{nav.cta.label}</a>
-      <button class="hamb" id="hamb" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<div class="mmenu" id="mmenu">
-  {links.map((l) => <a href={localizePath(l.href, locale)}><span>{l.label}</span></a>)}
-  <div class="mlangs">
-    {
-      LANGS.map((lg) => (
-        <a class:list={["mlang", { on: lg.code === locale }]} href={localizePath(here, lg.code)} data-lang={lg.code} hreflang={lg.htmlLang}>
-          <span class="lang-flag">{lg.flag}</span> {lg.label}
-        </a>
-      ))
-    }
-  </div>
-  <div class="mtheme"><span class="mtheme-lbl">{ui.themeLabel}</span><ThemeToggle /></div>
-  <a class="mmenu-li" href={LINKEDIN} target="_blank" rel="noopener">
-    <Icon name="linkedin" class="ic" /> {ui.connectLinkedin}
+<header class="v3n" id="v3nav">
+  <a class="v3n__marca" href={home} aria-label={h.brand}>
+    <svg viewBox="0 0 754 662" aria-hidden="true"><path fill="currentColor" d="M72.2 661.8 L0 662 L270 192.3 L293 155.8 L364 282.5 L144.5 661.5Z M462.1 661.3 L170 660.1 L241.8 536.5 L534.1 536 L535.2 533 L462 405.1 L417.2 473 L348 348.2 L461.3 155.9 L754.1 660.2Z M378 250 L306 123.7 L378.8 0 L450.3 123.5Z"/></svg>
+    <span class="v3n__nome">Ibson Junior</span>
   </a>
-  <div class="mfoot">{ui.menuTagline}</div>
+  <nav class="v3n__links" aria-label={h.main}>
+    {links.map((l) => <a href={l.href} aria-current={isHere(l.href) ? "page" : undefined}>{l.label}</a>)}
+  </nav>
+  <div class="v3n__util">
+    <nav class="v3n__lang" aria-label={h.lang}>
+      {
+        LANGS.map((lg) => (
+          <a href={localizePath(here, lg.code)} hreflang={lg.htmlLang} lang={lg.htmlLang} title={lg.label} aria-current={lg.code === locale ? "page" : undefined}>{lg.short}</a>
+        ))
+      }
+    </nav>
+    <button class="v3n__tema" type="button" data-v3-tema data-para-claro={h.toLight} data-para-escuro={h.toDark} aria-label={h.themeLabel} title={h.themeLabel}>
+      <svg class="v3n__sol" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+      <svg class="v3n__lua" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+  <a class="v3n__cta" href={hash("contato")}>{h.cta} <span aria-hidden="true">→</span></a>
+  <button class="v3n__burger" id="v3hamb" type="button" aria-label={h.menuOpen} aria-expanded="false" aria-controls="v3menu"><i></i><i></i></button>
+</header>
+
+<div class="v3m" id="v3menu" aria-hidden="true">
+  <ol>
+    {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    <li><a href={localizePath("/ibson-junior", locale)}>{HOME_V3[locale].rodape.sobre}</a></li>
+    <li><a href={hash("contato")}>{h.contact}</a></li>
+  </ol>
+  <div class="v3m__pe">
+    <nav class="v3m__lang" aria-label={h.lang}>
+      {LANGS.map((lg) => (<a href={localizePath(here, lg.code)} hreflang={lg.htmlLang} lang={lg.htmlLang} aria-current={lg.code === locale ? "page" : undefined}>{lg.label}</a>))}
+    </nav>
+    <span>@Ibson-Junior</span>
+  </div>
 </div>
 
-<style>
-  .brand-logo { color: var(--purple); }
-  .nav-li {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px; border-radius: 8px;
-    border: 1px solid var(--line-strong); color: var(--text);
-    transition: background 0.3s, color 0.3s, transform 0.25s var(--e), border-color 0.3s, box-shadow 0.3s;
-  }
-  .nav-li:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-    background: rgba(219, 107, 255, 0.1);
-    box-shadow: 0 0 20px -3px var(--glow);
-    transform: translateY(-2px);
-  }
-  .nav-li .ic { width: 18px; height: 18px; }
-
-  /* Seletor de idioma (bandeiras) */
-  .langsel { display: inline-flex; align-items: center; gap: 2px; margin-right: 4px; }
-  .lang {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 6px 8px; border-radius: 7px;
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em;
-    color: var(--text-dim, #b9aacb); opacity: 0.72;
-    transition: background 0.25s, color 0.25s, opacity 0.25s;
-  }
-  .lang .lang-flag { font-size: 15px; line-height: 1; }
-  .lang:hover { opacity: 1; background: var(--panel-2); color: var(--heading); }
-  .lang.on { opacity: 1; color: var(--heading); background: rgba(219, 107, 255, 0.16); }
-  .lang.on .lang-code { color: var(--accent); }
-  /* Bandeiras compactas no topo: só o ícone (o código PT/ES/EN aparece no menu mobile) */
-  .lang .lang-code { display: none; }
-  .lang { padding: 6px 7px; }
-  .nav-theme { display: inline-flex; align-items: center; }
-  @media (max-width: 1280px) {
-    /* O ícone do LinkedIn sai (fica no menu), mas o botão de TEMA continua
-       visível na barra: quem entra já vê como trocar a aparência. */
-    .nav-li { display: none; }
-  }
-  .mtheme { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
-  .mtheme-lbl { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.03em; color: var(--tint); }
-
-  /* Bandeiras no menu mobile */
-  .mlangs { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
-  .mlang {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.03em;
-    color: var(--tint);
-  }
-  .mlang .lang-flag { font-size: 20px; }
-  .mlang.on { color: var(--accent); }
-
-  .mmenu-li {
-    display: inline-flex; align-items: center; gap: 12px;
-    font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em;
-    color: var(--tint); margin-top: 16px;
-  }
-  .mmenu-li .ic { width: 20px; height: 20px; }
-
-  /* Telas bem estreitas (~360px): tudo cabe (logo + nome + bandeiras + tema +
-     hambúrguer) sem estourar nem sobrepor. */
-  @media (max-width: 400px) {
-    .nav-in { gap: 6px; padding-left: 14px; padding-right: 14px; }
-    .brand { min-width: 0; gap: 8px; }
-    .brand b { font-size: 12.5px; }
-    .brand svg, .brand img { height: 28px; }
-    .langsel { gap: 0; margin-right: 0; }
-    .lang { padding: 5px 4px; }
-    .lang .lang-flag { font-size: 14px; }
-    .hamb { width: 38px; height: 38px; }
-    .hamb span { left: 9px; }
-  }
-</style>
-
 <script>
-  const navEl = document.getElementById("nav");
-  const hamb = document.getElementById("hamb");
-  const mmenu = document.getElementById("mmenu");
-
-  const onScroll = () => {
-    if (navEl) navEl.classList.toggle("scrolled", window.scrollY > 24);
-  };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  const closeMenu = () => {
-    document.body.classList.remove("menu", "lock");
-    hamb?.setAttribute("aria-expanded", "false");
-  };
-  hamb?.addEventListener("click", () => {
-    const open = document.body.classList.toggle("menu");
+  const root = document.documentElement;
+  const nav = document.getElementById("v3nav");
+  const burger = document.getElementById("v3hamb");
+  const menu = document.getElementById("v3menu");
+  const setOpen = (open: boolean) => {
+    document.body.classList.toggle("v3-menu-aberto", open);
     document.body.classList.toggle("lock", open);
-    hamb.setAttribute("aria-expanded", String(open));
-    if (open && mmenu) mmenu.scrollTop = 0; // sempre abre pelo topo
+    burger?.setAttribute("aria-expanded", String(open));
+    menu?.setAttribute("aria-hidden", String(!open));
+  };
+  burger?.addEventListener("click", () => setOpen(!document.body.classList.contains("v3-menu-aberto")));
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  // Barra compacta depois de rolar um pouco.
+  const onScroll = () => nav?.classList.toggle("v3n--rolou", scrollY > 24);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  // Tema: mesma chave da home (localStorage.theme).
+  const btn = document.querySelector<HTMLButtonElement>("[data-v3-tema]");
+  const sync = () => {
+    const light = root.getAttribute("data-theme") === "light";
+    if (btn) { btn.setAttribute("aria-pressed", String(light)); btn.title = (light ? btn.dataset.paraEscuro : btn.dataset.paraClaro) || ""; }
+  };
+  sync();
+  btn?.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    const w = window as unknown as { __setTheme?: (t: string, save: boolean) => void };
+    if (w.__setTheme) w.__setTheme(next, true);
+    else { root.setAttribute("data-theme", next); try { localStorage.setItem("theme", next); } catch (e) {} }
+    sync();
   });
-  mmenu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeMenu();
-  });
-
-  // Link ativo conforme a seção visível (ids são iguais em todos os idiomas)
-  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>(".nav-links a")];
-  const ids = navLinks.map((l) => l.dataset.s).filter(Boolean) as string[];
-  const spy = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          navLinks.forEach((l) => l.classList.toggle("on", l.dataset.s === e.target.id));
-        }
-      }),
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  ids
-    .map((i) => document.getElementById(i))
-    .filter((el): el is HTMLElement => Boolean(el))
-    .forEach((s) => spy.observe(s));
+  addEventListener("ij:theme", sync);
 </script>

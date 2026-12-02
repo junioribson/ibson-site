@@ -101,7 +101,7 @@ const breadcrumb = isHome
         document.head.appendChild(m);
         function apply(t) {
           d.setAttribute("data-theme", t);
-          m.content = t === "light" ? "#f6f2ea" : "#09060f";
+          m.content = t === "light" ? "#F6F3EE" : "#0B0A0C";
         }
         apply(s === "light" || s === "dark" ? s : mq && mq.matches ? "dark" : "light");
         window.__setTheme = function (t, save) {
@@ -163,8 +163,8 @@ const breadcrumb = isHome
       </>
     ) : (
       <>
-        <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-800-latin.woff2" crossorigin />
-        <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-400-latin.woff2" crossorigin />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/v3/hubot-sans.woff2" crossorigin />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/v3/mona-sans.woff2" crossorigin />
       </>
     )}
 
@@ -266,7 +266,7 @@ const breadcrumb = isHome
   /* Skip-link: oculto até receber foco pelo teclado (acessibilidade). */
   .skip-link {
     position: fixed; top: -64px; left: 12px; z-index: 1000;
-    background: var(--accent, #5b2ee6); color: #fff;
+    background: var(--accent, #3C096C); color: var(--on-accent, #0B0A0C);
     font-family: var(--font-sans, system-ui, sans-serif); font-weight: 700; font-size: 14px;
     padding: 10px 18px; border-radius: 10px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
     transition: top 0.2s ease;
