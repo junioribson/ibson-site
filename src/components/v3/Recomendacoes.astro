@@ -1,0 +1,45 @@
+---
+// Recomendações na home v3 (PT, ES, EN): todas as falas de src/data/testimonials.ts,
+// texto original integral (nunca traduzido nem editado), na ordem do arquivo.
+// Os itens com `destaque` recebem selo e cartão maior; o primeiro é o maior.
+import "../../styles/carrossel-v3.css";
+import CarrosselCtrl from "./CarrosselCtrl.astro";
+import { testimonials, LINKEDIN_PROFILE } from "../../data/testimonials";
+import { normalizeLocale } from "../../i18n/utils";
+import { t } from "../../i18n/ui";
+
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = t(locale);
+// Idioma de cada fala, para leitores de tela (as falas ficam no original).
+const lingua = (q: string) => (/\b(the|and|he|his|with)\b/i.test(q) ? "en" : "pt-BR");
+---
+<section class="car rec" id="recomendacoes" data-cap="recomendacoes" data-carrossel aria-labelledby="rec-titulo">
+  <span id="depoimentos" class="ancora" aria-hidden="true"></span>
+  <div class="wrap car__topo">
+    <div>
+      <p class="rot car__rot">{ui.kickerDepoimentos}</p>
+      <h2 class="h2" id="rec-titulo">{ui.recTitle}</h2>
+      <p class="corpo car__sub">{ui.recSub}</p>
+      {locale !== "pt" && <p class="car__nota">{ui.recNote}</p>}
+    </div>
+    <CarrosselCtrl total={testimonials.length} prev={ui.galleryPrev} next={ui.galleryNext} />
+  </div>
+  <div class="car__trilho" data-trilho tabindex="0" role="region" aria-label={ui.recTitle}>
+    {testimonials.map((d, i) => (
+      <figure class:list={["rec__card", { "rec__card--d": d.destaque, "rec__card--top": d.destaque && i === 0 }]} data-item>
+        {d.destaque && <span class="rec__selo">{ui.recDestaque}</span>}
+        <blockquote lang={lingua(d.quote)}>{d.quote}</blockquote>
+        <figcaption>
+          <b>{d.name}</b>
+          <span lang={lingua(d.headline) === "en" ? "en" : undefined}>{d.headline}</span>
+          <a class="rec__orig" href={LINKEDIN_PROFILE} target="_blank" rel="noopener">{d.kind === "rec" ? ui.depoRec : ui.depoComment} · LinkedIn ↗</a>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="wrap car__pe">
+    <div class="car__prog" aria-hidden="true"><i data-prog></i></div>
+    <a class="btn btn--claro" href={LINKEDIN_PROFILE} target="_blank" rel="noopener">{ui.recPerfil}</a>
+  </div>
+</section>
+<script>import "../../scripts/carrossel";</script>

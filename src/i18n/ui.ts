@@ -19,6 +19,11 @@ type UIStrings = {
   depoRec: string;
   depoComment: string;
   depoCta: string;
+  recTitle: string;
+  recSub: string;
+  recNote: string;
+  recDestaque: string;
+  recPerfil: string;
   credKicker: string;
   credTitle: string;
   credNote: string;
@@ -133,6 +138,11 @@ const UI: Record<"pt" | "es" | "en", UIStrings> = {
     depoRec: "Recomendação",
     depoComment: "Comentário",
     depoCta: "Ver no LinkedIn",
+    recTitle: "Recomendações.",
+    recSub: "Recomendações e comentários publicados no LinkedIn por quem liderou, foi liderado ou dividiu projetos com o Ibson.",
+    recNote: "Depoimentos no idioma original",
+    recDestaque: "Destaque",
+    recPerfil: "Ver perfil no LinkedIn ↗",
     credKicker: "Trajetória comprovável",
     credTitle: "Operações reais: construídas, lideradas e vendidas.",
     credNote: "Não é retórica. Cada frente abaixo existe, e pode ser conferida.",
@@ -253,6 +263,11 @@ const UI: Record<"pt" | "es" | "en", UIStrings> = {
     depoRec: "Recomendación",
     depoComment: "Comentario",
     depoCta: "Ver en LinkedIn",
+    recTitle: "Recomendaciones.",
+    recSub: "Recomendaciones y comentarios publicados en LinkedIn por quienes lideraron, fueron liderados o compartieron proyectos con Ibson.",
+    recNote: "Testimonios en el idioma original",
+    recDestaque: "Destacado",
+    recPerfil: "Ver perfil en LinkedIn ↗",
     credKicker: "Trayectoria comprobable",
     credTitle: "Operaciones reales: construidas, lideradas y vendidas.",
     credNote: "No es retórica. Cada frente de abajo existe y se puede comprobar.",
@@ -373,6 +388,11 @@ const UI: Record<"pt" | "es" | "en", UIStrings> = {
     depoRec: "Recommendation",
     depoComment: "Comment",
     depoCta: "See on LinkedIn",
+    recTitle: "Recommendations.",
+    recSub: "Recommendations and comments posted on LinkedIn by people who led, were led by or shared projects with Ibson.",
+    recNote: "Testimonials in their original language",
+    recDestaque: "Featured",
+    recPerfil: "View LinkedIn profile ↗",
     credKicker: "Track record you can verify",
     credTitle: "Real operations: built, led and sold.",
     credNote: "Not rhetoric. Every item below is real, and you can check it.",

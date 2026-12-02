@@ -101,7 +101,7 @@ const pt: HomeV3 = {
   ideias: { h2: "O que estou pensando agora.", prev: "Anterior", next: "Próximo", fim: "Acompanhe as ideias enquanto ainda estão quentes.", seguir: "Seguir no LinkedIn", todos: "Ver todos os artigos" },
   social: {
     h2: "O que fica depois da reunião.",
-    p: "Recomendações reais do LinkedIn. As que foram escritas em outro idioma aparecem em tradução livre.",
+    p: "Conselhos, palcos e encontros em que o repertório vira conversa. As recomendações do LinkedIn, na íntegra e no idioma original, vêm logo abaixo.",
     deps: [
       { q: "Liderança que inspira foco nas equipes. Combina diálogo e criação de ambiente de alta performance. Essência de pioneiro que constrói, consolida e segue adiante.", nome: "Marcos Ortiz", cargo: "Mentor de liderança · Conselheiro · Governança" },
       { q: "À medida que o negócio evoluiu, o Ibson também evoluiu e continuou crescendo como líder, com foco em iniciativas estratégicas de longo prazo em vez de táticas de curto prazo.", nome: "Jordan Gnat", cargo: "CEO, executivo e conselheiro" },
@@ -193,7 +193,7 @@ const en: HomeV3 = {
   ideias: { h2: "What I am thinking about now.", prev: "Previous", next: "Next", fim: "Follow the ideas while they are still fresh.", seguir: "Follow on LinkedIn", todos: "See all articles" },
   social: {
     h2: "What stays after the meeting.",
-    p: "Real LinkedIn recommendations. Those written in another language appear in a free translation.",
+    p: "Boards, stages and gatherings where experience turns into conversation. The LinkedIn recommendations, in full and in their original language, follow below.",
     deps: [
       { q: "Leadership that inspires focus in teams. He combines dialogue with building a high-performance environment. A pioneer at heart, who builds, consolidates and moves forward.", nome: "Marcos Ortiz", cargo: "Leadership mentor · Board member · Governance" },
       { q: "As the business evolved, Ibson too evolved and continued to grow as a leader by focusing on longer term strategic initiatives rather than short term tactics.", nome: "Jordan Gnat", cargo: "CEO, Executive, Board Director" },
@@ -285,7 +285,7 @@ const es: HomeV3 = {
   ideias: { h2: "En qué estoy pensando ahora.", prev: "Anterior", next: "Siguiente", fim: "Sigue las ideas mientras todavía están frescas.", seguir: "Seguir en LinkedIn", todos: "Ver todos los artículos" },
   social: {
     h2: "Lo que queda después de la reunión.",
-    p: "Recomendaciones reales de LinkedIn. Las que fueron escritas en otro idioma aparecen en traducción libre.",
+    p: "Consejos, escenarios y encuentros en los que el repertorio se vuelve conversación. Las recomendaciones de LinkedIn, completas y en su idioma original, vienen a continuación.",
     deps: [
       { q: "Un liderazgo que inspira foco en los equipos. Combina diálogo y la creación de un ambiente de alto rendimiento. Esencia de pionero que construye, consolida y sigue adelante.", nome: "Marcos Ortiz", cargo: "Mentor de liderazgo · Consejero · Gobernanza" },
       { q: "A medida que el negocio evolucionó, Ibson también evolucionó y siguió creciendo como líder, con foco en iniciativas estratégicas de largo plazo en lugar de tácticas de corto plazo.", nome: "Jordan Gnat", cargo: "CEO, ejecutivo y consejero" },

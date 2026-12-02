@@ -1,0 +1,11 @@
+---
+// Contador e setas comuns aos carrosséis da home v3 (comportamento em src/scripts/carrossel.ts).
+interface Props { total: number; prev: string; next: string }
+const { total, prev, next } = Astro.props;
+const seta = (d: string) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+---
+<div class="car__ctrl">
+  <span class="car__cont" aria-hidden="true"><b data-cur>01</b><i>/</i><span>{String(total).padStart(2, "0")}</span></span>
+  <button class="car__bt" type="button" data-ant aria-label={prev} set:html={seta("M15 5l-7 7 7 7")} />
+  <button class="car__bt" type="button" data-prox aria-label={next} set:html={seta("M9 5l7 7-7 7")} />
+</div>
