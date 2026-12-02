@@ -5,6 +5,7 @@
 import { getContent, localizePath, normalizeLocale } from "../../i18n/utils";
 import { t } from "../../i18n/ui";
 import { splitLast } from "./util";
+import { curto } from "./curto";
 const locale = normalizeLocale(Astro.currentLocale);
 const { about } = getContent(locale);
 const ui = t(locale);
@@ -42,7 +43,7 @@ const [head, last] = splitLast(about.title);
       <h2 class="hx-h2 hs-h2" data-mask>{head} <span class="hx-em">{last}</span></h2>
       <p class="hs-sub hz-lead" data-rise>{about.subtitle}</p>
       <div class="hs-body" data-rise>
-        {about.body.map((p) => <p set:html={p} />)}
+        {curto(locale).sobre.map((p) => <p set:html={p} />)}
       </div>
       <a class="hx-link hs-more" href={aboutMoreHref}>{ui.aboutMore} <span aria-hidden="true">→</span></a>
       <div class="hs-proofs hud hud-blur">
@@ -77,6 +78,7 @@ const [head, last] = splitLast(about.title);
   .hs-body :global(p) { font-size: 16.5px; line-height: 1.8; color: var(--soft); margin-top: 18px; }
   .hs-body :global(p:first-child) { margin-top: 0; }
   .hs-body :global(strong), .hs-body :global(b) { color: var(--ink); }
+  .hs-body :global(em) { font-style: normal; font-weight: 700; color: var(--accent); }
   .hs-more { margin-top: 24px; }
   .hs-proofs { margin-top: 44px; padding: 10px 26px; }
   .hs-pr { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 20px; padding: 16px 0 16px 22px; position: relative; }

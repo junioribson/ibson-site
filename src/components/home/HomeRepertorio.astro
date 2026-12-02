@@ -104,8 +104,8 @@ const [repHead, repLast] = splitLast(rep.h2);
 
 <style>
   .hq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; }
-  .hq-left { grid-column: 6 / span 7; grid-row: 1; }
-  .hq-photo { grid-column: 1 / span 4; grid-row: 1; position: sticky; top: 110px; }
+  .hq-left { grid-column: 7 / span 6; grid-row: 1; }
+  .hq-photo { grid-column: 1 / span 5; grid-row: 1; position: sticky; top: 104px; }
   .hq-h2 { margin-top: 24px; font-size: clamp(40px, 4.8vw, 76px); }
   .hq-intro { margin-top: 24px; font-family: var(--display); font-weight: 600; font-size: clamp(18.92px, 1.55vw, 24.08px); line-height: 1.45; letter-spacing: -0.015em; color: var(--soft); max-width: 46ch; }
   .hq-list { margin-top: 40px; border-top: 1px solid var(--hud-line-strong); }
@@ -115,7 +115,8 @@ const [repHead, repLast] = splitLast(rep.h2);
   .hq-row:hover::before { transform: scale(1.4); }
   .hq-row dt { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; color: var(--ink); }
   .hq-row dd { font-size: 15px; line-height: 1.6; color: var(--soft); }
-  .hq-frame { aspect-ratio: 4 / 5; }
+  .hq-frame { aspect-ratio: 5 / 7; max-height: calc(100vh - 150px); }
+  @media (max-width: 900px) { .hq-frame { aspect-ratio: 4 / 5; max-height: none; } }
   .hq-p { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hq-p-light { display: block; } .hq-p-dark { display: none; }
   :global(:root[data-theme="dark"]) .hq-p-light { display: none; }

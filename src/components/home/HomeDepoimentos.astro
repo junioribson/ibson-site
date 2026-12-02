@@ -25,6 +25,7 @@ import MarcaIJ from "./MarcaIJ.astro";
   <div class="hx-wrap">
     <div class="hd-stage hud" data-hd>
       <MarcaIJ mode="fill" class="hd-seal" />
+      <div class="hd-main">
       <div class="hd-list" data-hd-list tabindex="0" role="region" aria-labelledby="hd-title" aria-live="polite">
         {
           testimonials.map((d, i) => (
@@ -44,11 +45,15 @@ import MarcaIJ from "./MarcaIJ.astro";
           ))
         }
       </div>
+      </div>
+      <div class="hd-side">
+      <MarcaIJ mode="fill" class="hd-big" />
       <div class="hd-ctrl">
         <button class="hx-arrow" type="button" data-hd-prev aria-labelledby="hl-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
         <span class="hd-timer" aria-hidden="true"><i data-hd-bar></i></span>
         <span class="hd-count" aria-hidden="true"><b data-hd-i>01</b><i></i><span>{String(testimonials.length).padStart(2, "0")}</span></span>
         <button class="hx-arrow" type="button" data-hd-next aria-labelledby="hl-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
       </div>
     </div>
     <a class="hx-btn hx-btn-ink hd-all" href={LINKEDIN_PROFILE} target="_blank" rel="noopener">
@@ -84,6 +89,24 @@ import MarcaIJ from "./MarcaIJ.astro";
   .hd-count { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--dim); }
   .hd-count b { font-weight: 400; color: var(--accent); }
   .hd-count i { width: 40px; height: 1px; background: var(--gold); }
+  .hd-side { display: none; }
+  @media (min-width: 1024px) {
+    .hd-stage { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+    .hd-stage :global(.hd-seal) { display: none; }
+    .hd-card blockquote { font-size: clamp(24px, 2.3vw, 36px); max-width: 30ch; }
+    .hd-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; align-self: stretch; padding: 36px 24px; border-left: 1px solid var(--hud-line); }
+    .hd-side :global(.hd-big) { width: min(78%, 240px); height: auto; color: var(--plum); filter: drop-shadow(0 24px 40px rgba(60, 9, 108, 0.25)); }
+    :global(:root[data-theme="dark"]) .hd-side :global(.hd-big) { color: var(--lav-2); }
+    .hd-side .hd-ctrl { margin-top: 0; flex-wrap: wrap; justify-content: center; }
+    .hd-side .hd-count { font-size: 15px; }
+    .hd-side .hd-count b { font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: -0.04em; }
+    .hd-side .hd-timer { order: 4; flex: 1 1 100%; max-width: 260px; }
+    .hd-list { padding-top: 0; }
+  }
+  @media (max-width: 1023px) {
+    .hd-side { display: contents; }
+    .hd-side :global(.hd-big) { display: none; }
+  }
   .hd-all { margin-top: clamp(32px, 4vw, 48px); }
   :global(.hd-js) .hd-ctrl { display: flex; }
   :global(.hd-js) .hd-list { display: grid; overflow: visible; }

@@ -4,6 +4,7 @@
 // cartões flutuantes com sombra macia. Todos contam ao entrar (home.ts).
 import { getContent, normalizeLocale } from "../../i18n/utils";
 import { splitLast } from "./util";
+import { curto } from "./curto";
 const locale = normalizeLocale(Astro.currentLocale);
 const { audienceArchitecture: a } = getContent(locale);
 const [head, last] = splitLast(a.title);
@@ -34,7 +35,7 @@ const [head, last] = splitLast(a.title);
     </div>
     <div class="ha-rest">
       <div class="ha-cols" data-rise>
-        {a.body.map((p) => <p class="ha-p">{p}</p>)}
+        {curto(locale).arquitetura.map((p) => <p class="ha-p">{p}</p>)}
       </div>
       <div class="ha-side" data-rise>
         <p class="ha-impact">

@@ -7,6 +7,8 @@
 import { getContent } from "../../i18n/utils";
 import { t as tr } from "../../i18n/ui";
 import { splitLast } from "./util";
+import { curto } from "./curto";
+import { normalizeLocale } from "../../i18n/utils";
 const { cases } = getContent(Astro.currentLocale);
 const ui = tr(Astro.currentLocale);
 const { wolflife: w, tiktok: t, footmarketing: f } = cases;
@@ -108,7 +110,7 @@ import MarcaIJ from "./MarcaIJ.astro";
           <div class="hk-step-in">
             <h3 class="hk-fut-h3">{f.name}</h3>
             <div class="hk-fut-body">
-              {f.body.map((p) => <p>{p}</p>)}
+              {curto(normalizeLocale(Astro.currentLocale)).futmarketing.map((p) => <p>{p}</p>)}
             </div>
             <a class="hx-btn hx-btn-ink hk-fut-cta" href={f.cta.href} target="_blank" rel="noopener">{f.cta.label} ↗</a>
           </div>
