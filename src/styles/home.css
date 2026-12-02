@@ -452,18 +452,18 @@
 .post-li { margin-left: auto; width: 20px; height: 20px; color: #0A66C2; flex: 0 0 auto; }
 :root[data-theme="dark"] .post-li { color: var(--lav-2); }
 .post-react { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--line-2); }
-.post-react .rx { display: inline-flex; }
-.post-react .rx span { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--card); }
-.post-react .rx span + span { margin-left: -5px; }
-.post-react .rx span:nth-child(1) { background: var(--plum); }
-.post-react .rx span:nth-child(2) { background: var(--gold); }
-.post-react .rx span:nth-child(3) { background: var(--lav-3); }
-.post-react .rx svg { width: 10px; height: 10px; fill: #fff; }
 .post-react .ln { flex: 1; height: 6px; border-radius: 3px; background: var(--line-2); max-width: 90px; }
-.post-react .acts { margin-left: auto; display: inline-flex; gap: 12px; color: var(--dim); }
-.post-react .acts svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 
 /* ---------- Celular (moldura em CSS, como mockup de aparelho) ---------- */
 .phone { position: relative; flex: 0 0 auto; aspect-ratio: 9 / 18.5; border-radius: 40px; padding: 9px; background: linear-gradient(150deg, #3a2a4a, #120a1c 60%); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), 0 44px 70px -34px rgba(28, 14, 4, 0.6), 0 0 0 1px rgba(60, 9, 108, 0.12); }
 .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 30%; height: 18px; transform: translateX(-50%); border-radius: 12px; background: #0b0612; z-index: 3; }
 .phone-screen { position: relative; height: 100%; border-radius: 31px; overflow: hidden; }
+
+/* Ícones do cartão de postagem definidos uma vez só (economiza HTML) */
+.post-li { background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9h3v10zM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.9c0-1.2 0-2.7-1.6-2.7S12.5 12.7 12.5 14v5h-3V9h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7V19z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9h3v10zM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.9c0-1.2 0-2.7-1.6-2.7S12.5 12.7 12.5 14v5h-3V9h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7V19z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.post-react .rx { width: 52px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 18'%3E%3Ccircle cx='9' cy='9' r='9' fill='%233C096C'/%3E%3Ccircle cx='26' cy='9' r='9' fill='%23B0925E'/%3E%3Ccircle cx='43' cy='9' r='9' fill='%23B49BD3'/%3E%3Cpath fill='%23fff' d='M5 13h1.6V8.5H5zm8-4a.8.8 0 0 0-.8-.8H9.7l.4-1.8V6l-.5-.6-2.7 2.7v4.1c0 .4.4.8.8.8h3.6l1.1-.6 1-2.6z'/%3E%3Cpath fill='%23fff' d='M26 4.2l1.2 2.8 3 .2-2.3 2 .7 2.9-2.6-1.5-2.6 1.5.7-2.9-2.3-2 3-.2z'/%3E%3Cpath fill='%23fff' d='M43 13.4l-.6-.5c-2.1-1.9-3.5-3.1-3.5-4.6 0-1.2 1-2.2 2.2-2.2.7 0 1.4.3 1.9.9.5-.6 1.2-.9 1.9-.9 1.2 0 2.2 1 2.2 2.2 0 1.5-1.4 2.7-3.5 4.6z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.post-react .acts { width: 72px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16' fill='none' stroke='%236F5C47' stroke-width='1.4'%3E%3Cpath d='M4.7 7.3v6H2.7v-6zm0 0l2.6-5.3c1 0 1.7.7 1.7 1.7V6h3.4c.7 0 1.2.6 1.1 1.3l-.9 4.9c-.1.6-.7 1.1-1.3 1.1H4.7'/%3E%3Cpath d='M42 8a5.3 5.3 0 0 1-7.8 4.7L30.7 13.3l.7-3A5.3 5.3 0 1 1 42 8z'/%3E%3Cpath d='M58.7 8v4.7h10.6V8M64 2v8M60.7 5.3L64 2l3.3 3.3'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0.8; }
+:root[data-theme="dark"] .post-react .acts { filter: invert(0.85); }
+
+/* Barra de progresso do topo na home: paleta roxo, lavanda e dourado (sem magenta) */
+#scrollbar { background: linear-gradient(90deg, #3C096C, #B49BD3, #B0925E); }

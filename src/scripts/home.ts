@@ -228,6 +228,21 @@ if (story) {
   window.addEventListener("resize", () => { if (story.classList.contains("hk-pin")) { measure(); update(); } });
 }
 
+/* ---------------- Barra de progresso do topo (antes feita pelo motion.ts) ---------------- */
+{
+  const bar = document.getElementById("scrollbar");
+  if (bar) {
+    let t = 0;
+    const upd = () => {
+      t = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
+    window.addEventListener("scroll", () => { if (!t) t = requestAnimationFrame(upd); }, { passive: true });
+    upd();
+  }
+}
+
 /* ---------------- Traço de circuito contínuo ---------------- */
 const circuit = document.querySelector<HTMLElement>(".hz-circuit");
 if (circuit && !reduce) {
