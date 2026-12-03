@@ -33,7 +33,7 @@ const pt: HomeV3 = {
   num: {
     h2: "Resultado que dá para auditar.",
     items: [
-      { v: { conta: "100", pre: "~", suf: " bi", txt: "~100 bi" }, l: "de impressões em redes sociais em quase uma década (audiências gerenciadas, não seguidores próprios)" },
+      { v: { conta: "125", suf: " bi+", txt: "125 bi+" }, l: "de impressões e alcance em 18 anos (audiências gerenciadas, não seguidores próprios)" },
       { v: { conta: "1", pre: "+", suf: " bi", txt: "+1 bi" }, l: "de sessões em 2022 só no Bolavip Brasil" },
       { v: { conta: "2", txt: "2" }, l: "operações digitais construídas e vendidas, que alcançaram mais de 120 milhões de pessoas" },
       { v: { conta: "18", suf: " anos", txt: "18 anos" }, l: "de cultura, comunidade, conteúdo e audiência" },
@@ -65,8 +65,10 @@ const pt: HomeV3 = {
     wolf: {
       p: "Pessoas se conectam primeiro por interesse, linguagem e pertencimento. Dessa leitura nasceu um ecossistema de comunidades com alcance nacional, fundado por Ibson e vendido em 2025.",
       pills: [
-        { b: "+120 mi", span: "pessoas alcançadas pelas duas operações construídas e vendidas", num: { conta: "120", pre: "+", suf: " mi", txt: "+120 mi" } },
-        { b: "2025", span: "ano da venda da operação" },
+        { b: "+15 Bi", span: "impressões", num: { conta: "15", pre: "+", suf: " Bi", txt: "+15 Bi" } },
+        { b: "+160 Mi", span: "seguidores na rede", num: { conta: "160", pre: "+", suf: " Mi", txt: "+160 Mi" } },
+        { b: "785 Mi", span: "alcance por mês", num: { conta: "785", suf: " Mi", txt: "785 Mi" } },
+        { b: "2025", span: "venda da operação" },
       ],
       link: "Ver a WolfLife",
     },
@@ -125,7 +127,7 @@ const en: HomeV3 = {
   num: {
     h2: "Results you can audit.",
     items: [
-      { v: { conta: "100", pre: "~", suf: "B", txt: "~100B" }, l: "social media impressions in almost a decade (managed audiences, not his own followers)" },
+      { v: { conta: "125", suf: "B+", txt: "125B+" }, l: "impressions and reach over 18 years (managed audiences, not his own followers)" },
       { v: { conta: "1", pre: "+", suf: "B", txt: "+1B" }, l: "sessions in 2022 on Bolavip Brasil alone" },
       { v: { conta: "2", txt: "2" }, l: "digital operations built and sold, which reached more than 120 million people" },
       { v: { conta: "18", suf: " years", txt: "18 years" }, l: "of culture, community, content and audience" },
@@ -157,8 +159,10 @@ const en: HomeV3 = {
     wolf: {
       p: "People connect first through interest, language and belonging. That insight gave rise to an ecosystem of communities with national reach, founded by Ibson and sold in 2025.",
       pills: [
-        { b: "+120M", span: "people reached by the two operations built and sold", num: { conta: "120", pre: "+", suf: "M", txt: "+120M" } },
-        { b: "2025", span: "year the operation was sold" },
+        { b: "+15B", span: "impressions", num: { conta: "15", pre: "+", suf: "B", txt: "+15B" } },
+        { b: "+160M", span: "followers on the network", num: { conta: "160", pre: "+", suf: "M", txt: "+160M" } },
+        { b: "785M", span: "reach per month", num: { conta: "785", suf: "M", txt: "785M" } },
+        { b: "2025", span: "sale of the operation" },
       ],
       link: "Visit WolfLife",
     },
@@ -217,7 +221,7 @@ const es: HomeV3 = {
   num: {
     h2: "Resultados que se pueden auditar.",
     items: [
-      { v: { conta: "100", pre: "~", suf: " mil M", txt: "~100 mil M" }, l: "de impresiones en redes sociales en casi una década (audiencias gestionadas, no seguidores propios)" },
+      { v: { conta: "125", suf: " MM+", txt: "125 MM+" }, l: "de impresiones y alcance en 18 años (audiencias gestionadas, no seguidores propios)" },
       { v: { conta: "1", pre: "+", suf: " mil M", txt: "+1 mil M" }, l: "de sesiones en 2022 solo en Bolavip Brasil" },
       { v: { conta: "2", txt: "2" }, l: "operaciones digitales construidas y vendidas, que alcanzaron a más de 120 millones de personas" },
       { v: { conta: "18", suf: " años", txt: "18 años" }, l: "de cultura, comunidad, contenido y audiencia" },
@@ -249,8 +253,10 @@ const es: HomeV3 = {
     wolf: {
       p: "Las personas se conectan primero por interés, lenguaje y pertenencia. De esa lectura nació un ecosistema de comunidades con alcance nacional, fundado por Ibson y vendido en 2025.",
       pills: [
-        { b: "+120 M", span: "personas alcanzadas por las dos operaciones construidas y vendidas", num: { conta: "120", pre: "+", suf: " M", txt: "+120 M" } },
-        { b: "2025", span: "año de la venta de la operación" },
+        { b: "+15 MM", span: "impresiones", num: { conta: "15", pre: "+", suf: " MM", txt: "+15 MM" } },
+        { b: "+160 M", span: "seguidores en la red", num: { conta: "160", pre: "+", suf: " M", txt: "+160 M" } },
+        { b: "785 M", span: "alcance por mes", num: { conta: "785", suf: " M", txt: "785 M" } },
+        { b: "2025", span: "venta de la operación" },
       ],
       link: "Ver WolfLife",
     },

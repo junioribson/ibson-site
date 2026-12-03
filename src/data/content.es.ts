@@ -234,9 +234,9 @@ export const audienceArchitecture = {
   // Todos los cards son CONSOLIDADOS (18 años), sin recorte mensual ni anual. La
   // única ventana corta es "+1 MM en un solo año", que entra por ser récord.
   featured: {
-    n: "~100 mil M",
-    label: "impresiones",
-    note: "cerca de 100.000 millones de impresiones en redes sociales en casi una década (audiencias gestionadas, no seguidores propios).",
+    n: "125 MM+",
+    label: "impresiones y alcance en 18 años",
+    note: "125 mil millones (125 MM+) de impresiones y alcance en 18 años: 100 mil millones en fútbol (Futmarketing y Futbol Sites), 10 mil millones en ProliferArte y 15 mil millones en WolfLife (audiencias gestionadas, no seguidores propios).",
   },
   metrics: [
     // Solo números autorizados (ver docs/numeros-autorizados.md).
@@ -265,7 +265,9 @@ export const cases = {
       "Ibson fundó la operación y participó en su venta en 2025, consolidando un ciclo de construcción, escala y realización de valor.",
     ],
     provas: [
-      { n: "+120 M", t: "personas alcanzadas por las dos operaciones construidas y vendidas" },
+      { n: "+15 MM", t: "impresiones" },
+      { n: "+160 M", t: "seguidores en la red" },
+      { n: "785 M", t: "alcance por mes" },
       { n: "2025", t: "venta de la operación" },
     ],
     aprendizado:
@@ -283,7 +285,7 @@ export const cases = {
     tag: "Medios deportivos · Operación digital · M&A",
     body: [
       `En ${FUTMARKETING_NAME}, Ibson cofundó la empresa, se desempeñó como CEO y CSO y participó en la construcción, el posicionamiento y la venta de una operación brasileña de medios deportivos digitales. La alianza con Futbol Sites comenzó en 2017, en paralelo a la alianza con 90min, y fue el origen de un ciclo de nueve años.`,
-      "Fueron 1.000 millones de sesiones en 2022 solo en Bolavip Brasil. En casi una década, cerca de 100.000 millones de impresiones en redes sociales (audiencias gestionadas, no seguidores propios).",
+      "Fueron 1.000 millones de sesiones en 2022 solo en Bolavip Brasil. En casi una década, en el fútbol, cerca de 100.000 millones de impresiones en redes sociales (audiencias gestionadas, no seguidores propios).",
       "La actuación incluyó la creación del sitio Antenados no Futebol, incluyendo la elección del nombre y la concepción inicial del proyecto, además de la participación directa en la llegada de Bolavip a Brasil, entre 2017 y 2018, cuando la marca ya existía en países de América del Sur, pero aún no se había consolidado en el mercado brasileño.",
       "El caso muestra una dimensión importante de su trayectoria: transformar visión editorial, audiencia y oportunidad de mercado en activo estratégico.",
       "La venta de la operación fue difundida por Yahoo Finance, funcionando como aval externo de la relevancia del movimiento dentro del mercado de medios y marketing deportivo.",
