@@ -50,7 +50,7 @@ Repertório, Mentoria, Palestras, Vídeos, Contato. Camada de conteúdo editáve
 2. Tese/Manifesto: intenção vs estratégia; atenção como ativo.
 3. Sobre: foto (retrato navy). Fio condutor: "de galerias de arte a comunidades de milhões, sempre lidei com audiência".
 4. Cases: WolfLife/TikTok (9 Bi+ de views; +150 Mi seguidores, +6 Bi impressões/ano, +100 Mi alcance/mês; vendida 2025; botão wolflife.com.br). Futmarketing M&A com botão "Ver a notícia" (Yahoo Finance).
-5. ProliferArte (desde 2008, 18 anos, 1,5 Mi+): movimento cultural que ele lidera. Estante de Publicações (capas em HD, título e link editáveis).
+5. ProliferArte (desde 2008, 18 anos, 1,5 mi+ de seguidores, 10 bi+ de alcance em 18 anos): movimento cultural que ele lidera. Estante de Publicações (capas em HD, título e link editáveis).
 6. Livros & Conselho: livro "Conselho Diário, 365 Insights Estratégicos" (coautor); Conselheiro Consultivo (Board Academy), preparado para administrativo/fiscal.
 7. Mentoria: 8 entregas (decisão e prioridades; organização da complexidade; estratégia+comunicação+execução; posicionamento de autoridade; LinkedIn estratégico; narrativa; crescimento com percepção de valor; visão executiva).
 8. Palestras: convite para palestrar; atmosfera de noite (lua cheia + estrelas).

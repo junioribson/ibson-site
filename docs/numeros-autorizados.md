@@ -8,9 +8,19 @@ Qualquer número novo precisa de documento-fonte e aprovação do Ibson antes de
 3. **Duas operações digitais construídas e vendidas que alcançaram mais de 120 milhões de pessoas.**
 4. **Futmarketing sempre como cofundada** (Ibson é cofundador; nunca "fundou" sozinho). ES: "cofundó/cofundador"; EN: "co-founded/co-founder".
 
-Números de contexto mantidos por constarem do briefing do projeto (CLAUDE.md), aguardando confirmação do Ibson:
-- "9 bi+ visualizações" do case TikTok no Brasil (home v3 e `cases.tiktok` em content*.ts).
-- "1,5 mi+ pessoas na comunidade" da ProliferArte.
+Confirmados pelo Ibson em 02/12/2026 (t622u):
+5. **9 bi+ visualizações** no case TikTok no Brasil (a WolfLife apoiou o crescimento da plataforma com distribuição em comunidades).
+6. **1,5 mi+ de seguidores** da ProliferArte (não "pessoas na comunidade": o número é de seguidores).
+7. **10 bi+ de alcance em 18 anos** da ProliferArte. Conta conservadora autorizada pelo Ibson: piso de 600 milhões de alcance por ano (ano mais fraco) vezes 18 anos = 10,8 bi, arredondado para baixo a 10 bi+.
+
+
+## Log de alterações (2026-12-02, confirmação t622u, branch feat/proliferarte-numeros)
+
+| Arquivo | Antes | Depois | Origem |
+|---|---|---|---|
+| src/data/home-v3.ts (case ProliferArte, PT/EN/ES) | "1,5 mi+" pessoas na comunidade; "Desde 2008", 18 anos de comunidade | "1,5 mi+ de seguidores"; "10 bi+ de alcance em 18 anos" (EN: 1.5M+ followers, 10B+ reach over 18 years; ES: 1,5 M+ de seguidores, 10 mil M+ de alcance en 18 años) | Ibson, 02/12/2026 (t622u). O 10 bi+ é o piso conservador: 600 mi/ano × 18 = 10,8 bi |
+| src/data/content.ts, content.en.ts, content.es.ts (`cases.proliferarte.provas`, componente antigo fora da home) | "1,5 Mi+" pessoas na comunidade; "30 Mi+" alcance mensal; "1,5 Mi+" engajamento mensal; "12 Mi+" impactados por ano | "1,5 Mi+ de seguidores"; "10 Bi+ de alcance em 18 anos". Os três números mensais/anuais saíram por não terem fonte no recorte autorizado | Ibson, 02/12/2026 (t622u) |
+| CLAUDE.md | "1,5 Mi+" sem especificar seguidores | "1,5 mi+ de seguidores, 10 bi+ de alcance em 18 anos" | mesma confirmação |
 
 ## Log de alterações (2026-12-02, branch feat/carrossel-linkedin-e-rotas)
 
