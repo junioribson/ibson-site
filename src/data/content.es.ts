@@ -306,10 +306,8 @@ export const cases = {
     provas: [
       { display: "Desde 2008", label: "inicio del movimiento", static: true },
       { to: 18, suffix: " años", label: "al frente del movimiento" },
-      { to: 1.5, decimals: 1, suffix: " M+", label: "personas en la comunidad" },
-      { to: 30, suffix: " M+", label: "alcance mensual" },
-      { to: 1.5, decimals: 1, suffix: " M+", label: "engagement mensual" },
-      { to: 12, suffix: " M+", label: "impactados por año" },
+      { to: 1.5, decimals: 1, suffix: " M+", label: "de seguidores" },
+      { to: 10, suffix: " mil M+", label: "de alcance en 18 años" },
     ] as Array<{ display?: string; label: string; static?: boolean; to?: number; decimals?: number; suffix?: string }>,
     // Portadas reales extraídas de los PDFs de Ibson (publicaciones y compilaciones).
     // TODO(link): apuntar `url` de cada publicación cuando haya página/tienda.

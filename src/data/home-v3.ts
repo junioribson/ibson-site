@@ -85,8 +85,8 @@ const pt: HomeV3 = {
     pro: {
       p: "Antes de algoritmo e economia da atenção virarem termos comuns, uma pergunta: como fazer a arte circular para além dos espaços tradicionais? Desde 2008, a comunidade responde.",
       pills: [
-        { b: "1,5 mi+", span: "pessoas na comunidade", num: { conta: "1.5", suf: " mi+", txt: "1,5 mi+" } },
-        { b: "Desde 2008", span: "18 anos de comunidade" },
+        { b: "1,5 mi+", span: "de seguidores", num: { conta: "1.5", suf: " mi+", txt: "1,5 mi+" } },
+        { b: "10 bi+", span: "de alcance em 18 anos", num: { conta: "10", suf: " bi+", txt: "10 bi+" } },
       ],
       link: "Conhecer a ProliferArte",
       anel: "ARTE EM CIRCULAÇÃO · DESDE 2008 · COMUNIDADE · CULTURA · AUDIÊNCIA · ",
@@ -177,8 +177,8 @@ const en: HomeV3 = {
     pro: {
       p: "Before algorithms and the attention economy became everyday words, there was a question: how do you get art to circulate beyond traditional spaces? Since 2008, the community has been answering it.",
       pills: [
-        { b: "1.5M+", span: "people in the community", num: { conta: "1.5", suf: "M+", txt: "1.5M+" } },
-        { b: "Since 2008", span: "18 years of community" },
+        { b: "1.5M+", span: "followers", num: { conta: "1.5", suf: "M+", txt: "1.5M+" } },
+        { b: "10B+", span: "reach over 18 years", num: { conta: "10", suf: "B+", txt: "10B+" } },
       ],
       link: "Discover ProliferArte",
       anel: "ART IN CIRCULATION · SINCE 2008 · COMMUNITY · CULTURE · AUDIENCE · ",
@@ -269,8 +269,8 @@ const es: HomeV3 = {
     pro: {
       p: "Antes de que algoritmo y economía de la atención fueran términos comunes, hubo una pregunta: ¿cómo hacer que el arte circule más allá de los espacios tradicionales? Desde 2008, la comunidad responde.",
       pills: [
-        { b: "1,5 M+", span: "personas en la comunidad", num: { conta: "1.5", suf: " M+", txt: "1,5 M+" } },
-        { b: "Desde 2008", span: "18 años de comunidad" },
+        { b: "1,5 M+", span: "de seguidores", num: { conta: "1.5", suf: " M+", txt: "1,5 M+" } },
+        { b: "10 mil M+", span: "de alcance en 18 años", num: { conta: "10", suf: " mil M+", txt: "10 mil M+" } },
       ],
       link: "Conocer ProliferArte",
       anel: "ARTE EN CIRCULACIÓN · DESDE 2008 · COMUNIDAD · CULTURA · AUDIENCIA · ",

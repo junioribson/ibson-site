@@ -306,10 +306,8 @@ export const cases = {
     provas: [
       { display: "Since 2008", label: "start of the movement", static: true },
       { to: 18, suffix: " years", label: "leading the movement" },
-      { to: 1.5, decimals: 1, suffix: "M+", label: "people in the community" },
-      { to: 30, suffix: "M+", label: "monthly reach" },
-      { to: 1.5, decimals: 1, suffix: "M+", label: "monthly engagement" },
-      { to: 12, suffix: "M+", label: "impacted per year" },
+      { to: 1.5, decimals: 1, suffix: "M+", label: "followers" },
+      { to: 10, suffix: "B+", label: "reach over 18 years" },
     ] as Array<{ display?: string; label: string; static?: boolean; to?: number; decimals?: number; suffix?: string }>,
     // Real covers extracted from Ibson's PDFs (publications and collections).
     // TODO(link): point the `url` of each publication when there is a page/store.
