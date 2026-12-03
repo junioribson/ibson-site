@@ -234,9 +234,9 @@ export const audienceArchitecture = {
   // All cards are CONSOLIDATED (18 years), with no monthly or annual slice. The only
   // short window is "+1B in a single year", which earns its place as a record.
   featured: {
-    n: "~100B",
-    label: "impressions",
-    note: "around 100 billion social media impressions in almost a decade (managed audiences, not his own followers).",
+    n: "125B+",
+    label: "impressions and reach over 18 years",
+    note: "125B+ in impressions and reach over 18 years: 100B in football (Futmarketing and Futbol Sites), 10B at ProliferArte and 15B at WolfLife (managed audiences, not his own followers).",
   },
   metrics: [
     // Authorized figures only (see docs/numeros-autorizados.md).
@@ -265,7 +265,9 @@ export const cases = {
       "Ibson founded the operation and took part in its sale in 2025, consolidating a cycle of building, scale and value realization.",
     ],
     provas: [
-      { n: "+120M", t: "people reached by the two operations built and sold" },
+      { n: "+15B", t: "impressions" },
+      { n: "+160M", t: "followers on the network" },
+      { n: "785M", t: "reach per month" },
       { n: "2025", t: "sale of the operation" },
     ],
     aprendizado:
@@ -283,7 +285,7 @@ export const cases = {
     tag: "Sports media · Digital operation · M&A",
     body: [
       `At ${FUTMARKETING_NAME}, Ibson co-founded the company, served as CEO and CSO and took part in the building, positioning and sale of a Brazilian digital sports media operation. The partnership with Futbol Sites began in 2017, alongside the partnership with 90min, and was the origin of a nine-year cycle.`,
-      "There were 1 billion sessions in 2022 on Bolavip Brasil alone. In almost a decade, around 100 billion social media impressions (managed audiences, not his own followers).",
+      "There were 1 billion sessions in 2022 on Bolavip Brasil alone. In almost a decade, in football, around 100 billion social media impressions (managed audiences, not his own followers).",
       "The work involved creating the site Antenados no Futebol, including choosing the name and the initial conception of the project, as well as direct involvement in bringing Bolavip to Brazil, between 2017 and 2018, when the brand already existed in South American countries but had not yet been consolidated in the Brazilian market.",
       "The case shows an important dimension of his journey: turning editorial vision, audience and market opportunity into a strategic asset.",
       "The sale of the operation was reported by Yahoo Finance, serving as external validation of the move's relevance within the sports media and marketing market.",

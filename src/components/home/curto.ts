@@ -27,7 +27,7 @@ const CURTO = {
     ],
     futmarketing: [
       "Na Futmarketing, Ibson cofundou a empresa, atuou como CEO e CSO e participou da construção, do posicionamento e da venda de uma operação brasileira de mídia esportiva digital. A parceria com a Futbol Sites, iniciada em 2017 em paralelo à da 90min, abriu um ciclo de nove anos.",
-      "Foram 1 bilhão de sessões em 2022 só no Bolavip Brasil. Em quase uma década, cerca de 100 bilhões de impressões em redes sociais (audiências gerenciadas, não seguidores próprios). Criou ainda o site Antenados no Futebol, do nome à concepção, e participou da chegada da Bolavip ao Brasil, entre 2017 e 2018.",
+      "Foram 1 bilhão de sessões em 2022 só no Bolavip Brasil. Em quase uma década, no futebol, cerca de 100 bilhões de impressões em redes sociais (audiências gerenciadas, não seguidores próprios). Criou ainda o site Antenados no Futebol, do nome à concepção, e participou da chegada da Bolavip ao Brasil, entre 2017 e 2018.",
       "A venda foi noticiada pelo Yahoo Finance, chancela externa da relevância do movimento.",
     ],
   },
@@ -45,7 +45,7 @@ const CURTO = {
     ],
     futmarketing: [
       "En Futmarketing, Ibson cofundó la empresa, fue CEO y CSO y participó en la construcción, el posicionamiento y la venta de una operación brasileña de medios deportivos digitales. La alianza con Futbol Sites, iniciada en 2017 en paralelo a la de 90min, abrió un ciclo de nueve años.",
-      "Fueron 1.000 millones de sesiones en 2022 solo en Bolavip Brasil. En casi una década, cerca de 100.000 millones de impresiones en redes sociales (audiencias gestionadas, no seguidores propios). Creó además el sitio Antenados no Futebol, del nombre a la concepción, y participó en la llegada de Bolavip a Brasil, entre 2017 y 2018.",
+      "Fueron 1.000 millones de sesiones en 2022 solo en Bolavip Brasil. En casi una década, en el fútbol, cerca de 100.000 millones de impresiones en redes sociales (audiencias gestionadas, no seguidores propios). Creó además el sitio Antenados no Futebol, del nombre a la concepción, y participó en la llegada de Bolavip a Brasil, entre 2017 y 2018.",
       "La venta fue difundida por Yahoo Finance, aval externo de la relevancia del movimiento.",
     ],
   },
@@ -63,7 +63,7 @@ const CURTO = {
     ],
     futmarketing: [
       "At Futmarketing, Ibson co-founded the company, served as CEO and CSO and took part in the building, positioning and sale of a Brazilian digital sports media operation. The partnership with Futbol Sites, begun in 2017 alongside the one with 90min, opened a nine-year cycle.",
-      "There were 1 billion sessions in 2022 on Bolavip Brasil alone. In almost a decade, around 100 billion social media impressions (managed audiences, not his own followers). He also created the site Antenados no Futebol, from the name to the conception, and took part in bringing Bolavip to Brazil, between 2017 and 2018.",
+      "There were 1 billion sessions in 2022 on Bolavip Brasil alone. In almost a decade, in football, around 100 billion social media impressions (managed audiences, not his own followers). He also created the site Antenados no Futebol, from the name to the conception, and took part in bringing Bolavip to Brazil, between 2017 and 2018.",
       "The sale was reported by Yahoo Finance, external validation of the move's relevance.",
     ],
   },

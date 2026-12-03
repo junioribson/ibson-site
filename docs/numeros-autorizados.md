@@ -4,7 +4,8 @@ Regra: só estes números podem aparecer no site (PT, ES, EN), com esta redaçã
 Qualquer número novo precisa de documento-fonte e aprovação do Ibson antes de entrar.
 
 1. **1 bilhão de sessões em 2022 só no Bolavip Brasil.**
-2. **Cerca de 100 bilhões de impressões em redes sociais em quase uma década** (audiências gerenciadas, não seguidores próprios).
+2. **125 bi+ de impressões e alcance em 18 anos** (agregado: 100 bi no futebol, Futmarketing e Futbol Sites, 10 bi na ProliferArte e 15 bi na WolfLife; audiências gerenciadas, não seguidores próprios). O recorte de "cerca de 100 bilhões em quase uma década" permanece só quando o texto trata exclusivamente do futebol.
+2b. **WolfLife (números do site anterior, confirmados em 02/12/2026):** +15 Bi de impressões, +160 Mi de seguidores na rede, 785 Mi de alcance por mês, além de 2025 como ano da venda.
 3. **Duas operações digitais construídas e vendidas que alcançaram mais de 120 milhões de pessoas.**
 4. **Futmarketing sempre como cofundada** (Ibson é cofundador; nunca "fundou" sozinho). ES: "cofundó/cofundador"; EN: "co-founded/co-founder".
 
@@ -13,6 +14,17 @@ Confirmados pelo Ibson em 02/12/2026 (t622u):
 6. **1,5 mi+ de seguidores** da ProliferArte (não "pessoas na comunidade": o número é de seguidores).
 7. **10 bi+ de alcance em 18 anos** da ProliferArte. Conta conservadora autorizada pelo Ibson: piso de 600 milhões de alcance por ano (ano mais fraco) vezes 18 anos = 10,8 bi, arredondado para baixo a 10 bi+.
 
+
+
+## Log de alterações (2026-12-02, confirmação t631u, branch feat/numeros-125bi)
+
+| Arquivo | Antes | Depois | Origem |
+|---|---|---|---|
+| src/data/home-v3.ts (bloco Números, PT/EN/ES) | "~100 bi" de impressões em redes sociais em quase uma década | "125 bi+" de impressões e alcance em 18 anos (EN: 125B+; ES: 125 MM+). Mantidos o +1 bi de sessões em 2022 só no Bolavip Brasil, a ressalva de audiências gerenciadas e o +120 mi das duas operações vendidas neste bloco | Ibson, 02/12/2026 (t631u). Conta: 100 bi (futebol) + 10 bi (ProliferArte) + 15 bi (WolfLife) = 125 bi |
+| src/data/home-v3.ts (case WolfLife, PT/EN/ES) | "+120 mi pessoas alcançadas pelas duas operações" e "2025" | Devolve os números do site anterior: "+15 Bi impressões", "+160 Mi seguidores na rede", "785 Mi alcance por mês", e "2025 venda da operação". O 9 bi+ do TikTok não muda | Ibson, 02/12/2026 (t631u); fonte visual: ibson-site-base-html (pt/en/es) |
+| src/data/content.ts, .en, .es (featured / audienceArchitecture) | "~100 Bi" como número de destaque | "125 Bi+" de impressões e alcance em 18 anos, com a composição 100+10+15 na nota. O +120 Mi permanece nas métricas deste bloco (fora do case WolfLife) | mesma confirmação |
+| src/data/content.ts, .en, .es (`cases.wolflife.provas`) | "+120 Mi" no case | mesmos quatro números do site anterior | mesma confirmação |
+| Parágrafo do case Futmarketing (content*.ts e home/curto.ts) | "cerca de 100 bilhões em quase uma década" no recorte de futebol | mantido, porque trata só do futebol; o agregado de 125 bi+ aparece no bloco de números | decisão do briefing t631u |
 
 ## Log de alterações (2026-12-02, confirmação t622u, branch feat/proliferarte-numeros)
 

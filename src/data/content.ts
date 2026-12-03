@@ -242,9 +242,9 @@ export const audienceArchitecture = {
   // Todos os cards são CONSOLIDADOS (18 anos), sem recorte mensal ou anual. A única
   // janela curta é o "+1 Bi em um único ano", que entra justamente por ser recorde.
   featured: {
-    n: "~100 Bi",
-    label: "impressões",
-    note: "cerca de 100 bilhões de impressões em redes sociais em quase uma década (audiências gerenciadas, não seguidores próprios).",
+    n: "125 Bi+",
+    label: "impressões e alcance em 18 anos",
+    note: "125 bi+ de impressões e alcance em 18 anos: 100 bi no futebol (Futmarketing e Futbol Sites), 10 bi na ProliferArte e 15 bi na WolfLife (audiências gerenciadas, não seguidores próprios).",
   },
   metrics: [
     // Somente números autorizados (ver docs/numeros-autorizados.md).
@@ -273,7 +273,9 @@ export const cases = {
       "Ibson fundou a operação e participou de sua venda em 2025, consolidando um ciclo de construção, escala e realização de valor.",
     ],
     provas: [
-      { n: "+120 Mi", t: "pessoas alcançadas pelas duas operações construídas e vendidas" },
+      { n: "+15 Bi", t: "impressões" },
+      { n: "+160 Mi", t: "seguidores na rede" },
+      { n: "785 Mi", t: "alcance por mês" },
       { n: "2025", t: "venda da operação" },
     ],
     aprendizado:
@@ -291,7 +293,7 @@ export const cases = {
     tag: "Mídia esportiva · Operação digital · M&A",
     body: [
       `Na ${FUTMARKETING_NAME}, Ibson cofundou a empresa, atuou como CEO e CSO e participou da construção, posicionamento e venda de uma operação brasileira de mídia esportiva digital. A parceria com a Futbol Sites começou em 2017, em paralelo à parceria com a 90min, e foi a origem de um ciclo de nove anos.`,
-      "Foram 1 bilhão de sessões em 2022 só no Bolavip Brasil. Em quase uma década, cerca de 100 bilhões de impressões em redes sociais (audiências gerenciadas, não seguidores próprios).",
+      "Foram 1 bilhão de sessões em 2022 só no Bolavip Brasil. Em quase uma década, no futebol, cerca de 100 bilhões de impressões em redes sociais (audiências gerenciadas, não seguidores próprios).",
       "A atuação envolveu a criação do site Antenados no Futebol, incluindo a escolha do nome e a concepção inicial do projeto, além da participação direta na chegada da Bolavip ao Brasil, entre 2017 e 2018, quando a marca já existia em países da América do Sul, mas ainda não havia sido consolidada no mercado brasileiro.",
       "O case mostra uma dimensão importante da sua trajetória: transformar visão editorial, audiência e oportunidade de mercado em ativo estratégico.",
       "A venda da operação foi noticiada pelo Yahoo Finance, funcionando como chancela externa da relevância do movimento dentro do mercado de mídia e marketing esportivo.",
