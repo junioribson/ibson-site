@@ -89,13 +89,12 @@ const breadcrumb = isHome
     <meta charset="UTF-8" />
     <script is:inline>
       // Aplica o tema (claro/escuro) antes da renderização, sem flash.
-      // Quem já escolheu um tema (localStorage "theme") continua com o dele; sem escolha,
-      // segue a preferência do sistema (prefers-color-scheme) e acompanha se ela mudar.
+      // Quem já escolheu um tema (localStorage "theme") continua com o dele;
+      // sem escolha, o padrão é ESCURO (independente da preferência do sistema).
       // Também mantém o theme-color (cor da barra do navegador) alinhado ao tema.
       (function () {
-        var d = document.documentElement, mq = null, s = null;
+        var d = document.documentElement, s = null;
         try { s = localStorage.getItem("theme"); } catch (e) {}
-        try { mq = matchMedia("(prefers-color-scheme: dark)"); } catch (e) {}
         var m = document.createElement("meta");
         m.name = "theme-color";
         document.head.appendChild(m);
@@ -103,17 +102,12 @@ const breadcrumb = isHome
           d.setAttribute("data-theme", t);
           m.content = t === "light" ? "#F6F3EE" : "#0B0A0C";
         }
-        apply(s === "light" || s === "dark" ? s : mq && mq.matches ? "dark" : "light");
+        apply(s === "light" || s === "dark" ? s : "dark");
         window.__setTheme = function (t, save) {
           apply(t);
           if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
           try { window.dispatchEvent(new CustomEvent("ij:theme", { detail: t })); } catch (e) {}
         };
-        if (mq && mq.addEventListener) mq.addEventListener("change", function (e) {
-          var saved = null;
-          try { saved = localStorage.getItem("theme"); } catch (x) {}
-          if (saved !== "light" && saved !== "dark") window.__setTheme(e.matches ? "dark" : "light", false);
-        });
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
