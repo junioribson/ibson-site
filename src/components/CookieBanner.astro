@@ -64,6 +64,11 @@ const privacyHref = localizePath("/politica-de-privacidade", locale);
   .ckb-accept:hover { filter: brightness(1.08); }
   .ckb-refuse { background: transparent; color: var(--heading, #1c0e04); border-color: var(--line-strong, rgba(28,14,4,0.28)); }
   .ckb-refuse:hover { background: rgba(28, 14, 4, 0.05); }
+  :root:not([data-theme="light"]) .ckb-text { color: #f3ebdd; }
+  :root:not([data-theme="light"]) .ckb-link { color: #c7b2ea; }
+  :root:not([data-theme="light"]) .ckb-refuse { color: #f3ebdd; border-color: #a68bd3; }
+  :root:not([data-theme="light"]) .ckb-refuse:hover { background: rgba(243, 235, 221, 0.1); }
+  :root:not([data-theme="light"]) .ckb-accept { background: #c7b2ea; color: #1b1030; }
   @media (max-width: 560px) {
     .ckb { left: 10px; right: 10px; bottom: 10px; }
     .ckb-card { padding: 14px 16px; }
