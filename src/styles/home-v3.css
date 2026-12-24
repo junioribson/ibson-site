@@ -164,15 +164,15 @@ html.sem-pre .pre{display:none}
 .traj__pin{height:100vh;min-height:640px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--gut);max-width:1440px;margin:0 auto;padding:calc(var(--nav-h) + 40px) var(--m) 48px}
 .traj__rot{color:var(--roxo);margin-bottom:20px}
 .traj__h{font-size:clamp(34px,4.2vw,64px);margin-bottom:clamp(20px,3vw,40px);max-width:11em}
-.traj__ano{height:clamp(76px,10vw,150px);overflow:hidden;position:relative;font-family:var(--f-display);font-weight:800;font-stretch:118%;font-size:clamp(76px,10vw,150px);line-height:1;letter-spacing:-.05em;color:var(--roxo)}
+.traj__ano{height:clamp(94px,12.4vw,186px);overflow:hidden;position:relative;font-family:var(--f-display);font-weight:800;font-stretch:118%;font-size:clamp(76px,10vw,150px);line-height:1;letter-spacing:-.05em;color:var(--roxo)}
 .traj__ano-col{display:flex;flex-direction:column}
-.traj__ano-col span{height:clamp(76px,10vw,150px);display:block}
+.traj__ano-col span{height:clamp(94px,12.4vw,186px);display:block}
 .traj__caps{position:relative;margin-top:22px;min-height:190px}
 .traj__cap{position:absolute;inset:0 0 auto 0;opacity:0;visibility:hidden}
 .traj__cap:first-child{opacity:1;visibility:visible}
 .traj__cap h3{font-family:var(--f-display);font-weight:760;font-stretch:108%;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;line-height:1.1;margin-bottom:12px}
 .traj__cap p{color:var(--tinta-2);max-width:44ch}
-.traj__barra{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:28px;max-width:520px}
+.traj__barra{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:8px;margin-top:28px;max-width:520px}
 .traj__barra div{height:3px;background:#D9D2E3;position:relative;overflow:hidden}
 .traj__barra div i{position:absolute;inset:0;background:var(--roxo);transform:scaleX(0);transform-origin:left}
 .traj__barra-rot{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin-top:10px;color:var(--tinta-2)}
@@ -282,7 +282,7 @@ html.sem-pre .pre{display:none}
   .traj__pin{grid-template-columns:1fr;align-content:start;gap:14px;padding-top:calc(var(--nav-h) + 26px);padding-bottom:20px}
   .traj__h{font-size:26px;margin-bottom:8px}
   .traj__barra-rot{display:none}
-  .traj__ano,.traj__ano-col span{height:64px}
+  .traj__ano,.traj__ano-col span{height:80px}
   .traj__ano{font-size:64px}
   .traj__rot{margin-bottom:10px}
   .traj__caps{min-height:142px;margin-top:8px}
@@ -370,8 +370,8 @@ html.sem-pre .pre{display:none}
 @keyframes giro-r{to{transform:rotate(-360deg)}}
 .cs *{animation-play-state:paused}
 .cs.ativo *{animation-play-state:running}
-.cs__dots{position:absolute;z-index:6;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
-.cs__dots i{display:block;width:10px;height:10px;border-radius:99px;background:#fff;mix-blend-mode:difference;opacity:.5;transition:height .5s var(--e-out),opacity .3s}
+.cs__dots{position:absolute;z-index:7;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.cs__dots i{display:block;cursor:pointer;width:10px;height:10px;border-radius:99px;background:#fff;mix-blend-mode:difference;opacity:.5;transition:height .5s var(--e-out),opacity .3s}
 .cs__dots i.on{height:30px;opacity:1}
 
 /* WolfLife: azul da marca, logo viva */
@@ -454,6 +454,26 @@ html.sem-pre .pre{display:none}
 .capa img{width:100%;height:100%;object-fit:cover;object-position:50% 56%;transform:scale(1.5)}
 @keyframes flutua2{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 .cs__vis--pro .marca{position:absolute;right:-5%;bottom:3%;width:27%;height:auto;aspect-ratio:1;object-fit:contain;background:#1C0E04;border-radius:50%;padding:5%;animation:flutua 6s ease-in-out infinite}
+
+/* VELLONOR: preto grafite, luz dourada, o portal no ar numa moldura editorial com o selo oficial */
+.cs--vel{background:radial-gradient(90% 80% at 74% 50%,#2A2214 0%,#14120E 46%,#09090B 100%);color:#fff}
+.cs--vel .bl1{width:52vw;height:52vw;right:-12vw;top:-18vw;background:radial-gradient(circle,rgba(226,194,117,.22),rgba(226,194,117,0) 66%)}
+.cs--vel .bl2{width:40vw;height:40vw;left:-16vw;bottom:-20vw;background:radial-gradient(circle,rgba(200,164,93,.14),rgba(200,164,93,0) 68%)}
+.cs--vel .bl3{width:1px;height:70vh;left:50%;top:15vh;border-radius:0;background:linear-gradient(transparent,rgba(226,194,117,.28),transparent)}
+.cs--vel .cs__nome{color:#fff}
+.cs--vel .cs__p{color:#ECE6D8}
+.cs--vel .cs__pills li{background:rgba(20,18,14,.9);box-shadow:inset 0 0 0 1px rgba(226,194,117,.42)}
+.cs--vel .cs__pills b{color:#E2C275}
+.cs--vel .cs__pills span{color:#EDE6D6}
+.cs--vel .cs__lnk{background:#E2C275;color:#14120E}
+.cs__vis--vel{width:min(100%,700px,calc(100vh * 1.05));perspective:1600px}
+.vel__halo{position:absolute;inset:-14% -10%;border-radius:50%;background:radial-gradient(closest-side,rgba(226,194,117,.26),rgba(226,194,117,0));filter:blur(10px);animation:respira 9s ease-in-out infinite;pointer-events:none}
+.vel__tela{position:relative;border-radius:18px;overflow:hidden;background:#0E0D0B;box-shadow:0 0 0 1px rgba(226,194,117,.38),0 50px 90px -30px rgba(0,0,0,.9),0 0 70px -20px rgba(226,194,117,.35);transform:rotateY(-7deg) rotateX(2deg);transform-origin:60% 50%}
+.vel__barra{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#151310;border-bottom:1px solid rgba(226,194,117,.2)}
+.vel__barra i{width:9px;height:9px;border-radius:50%;background:#3A342A}
+.vel__barra span{margin-left:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:#BFB49C}
+.vel__tela img{display:block;width:100%;height:auto}
+.vel__selo{position:absolute;right:-5%;bottom:-11%;width:25%;height:auto;aspect-ratio:1;object-fit:contain;background:#0B0A08;border-radius:50%;padding:3.2%;box-shadow:0 0 0 1px rgba(226,194,117,.55),0 26px 50px -14px rgba(0,0,0,.85),0 0 40px -6px rgba(226,194,117,.4);animation:flutua2 7s ease-in-out infinite}
 
 /* ---- PORTAS ---- */
 .portas{background:var(--papel);color:var(--preto);padding:clamp(96px,11vw,160px) 0}
@@ -566,6 +586,14 @@ html.sem-pre .pre{display:none}
   .cs--wolf{background:radial-gradient(110% 55% at 50% 12%,#1C5FE8 0%,#0B2FA6 62%,#061A5C 100%)}
   .cs--pro{background:linear-gradient(170deg,#FFA323 0%,#FF8A3C 55%,#FF7C9A 100%)}
   .anel-txt text{font-size:30px}
+  .cs__vis.cs__vis--vel{height:auto;aspect-ratio:auto;width:min(100%,46svh);margin-bottom:22px}
+  .vel__tela{transform:none;border-radius:12px}
+  .vel__barra{height:22px;gap:5px;padding:0 9px}
+  .vel__barra i{width:6px;height:6px}
+  .vel__barra span{font-size:9px;margin-left:6px}
+  .vel__selo{right:2%;bottom:-14%;width:20%}
+  .cs--vel .bl3{display:none}
+  .cs--vel{background:radial-gradient(110% 55% at 50% 16%,#2A2214 0%,#14120E 55%,#09090B 100%)}
   .porta{min-height:0;padding-bottom:0;border-radius:28px}
   .porta__txt{max-width:100%;height:auto;flex:none}
   .porta .btn{margin-top:26px}

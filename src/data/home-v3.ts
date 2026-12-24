@@ -17,6 +17,7 @@ export type HomeV3 = {
     tik: { nome: string; p: string; pills: Pill[]; mega: Num; leg: string };
     fut: { p: string; pills: Pill[]; link: string };
     pro: { p: string; pills: Pill[]; link: string; anel: string };
+    vel: { p: string; pills: Pill[]; link: string; marcaAlt: string };
   };
   tese: { t: string; fecho: string };
   portas: { h2: string; mentoria: { h3: string; l: string; li: string[]; btn: string; alt: string; etq: string }; palestras: { h3: string; l: string; li: string[]; btn: string; alt: string; etq: string } };
@@ -41,15 +42,16 @@ const pt: HomeV3 = {
     marq: ["Cultura", "Audiência", "Liderança", "Decisão", "Reputação"],
   },
   traj: {
-    h2: "Dezoito anos. Quatro territórios. Um critério.",
-    anos: ["2008", "2017", "2021", "Hoje"],
+    h2: "Dezoito anos. Cinco territórios. Um critério.",
+    anos: ["2008", "2017", "2021", "Hoje", "Agora"],
     caps: [
       { h3: "Cultura · ProliferArte", p: "Uma comunidade para fazer a arte circular além dos espaços tradicionais. O primeiro laboratório sobre audiência, pertencimento e impacto." },
       { h3: "Audiência · WolfLife e Futmarketing", p: "Comunidades digitais com alcance nacional e uma operação de mídia esportiva construída do zero. As duas, vendidas." },
       { h3: "Liderança · Futbol Sites", p: "Head of Digital Product e depois Diretor de Conteúdo no Brasil, à frente de uma operação de grande escala por três mudanças de controle." },
       { h3: "Decisão · Conselho e advisory", p: "Conselheiro consultivo e executivo independente. O repertório de quem construiu vira critério para quem precisa decidir." },
+      { h3: "Reputação · Vellonor", p: "A construção de um novo negócio de reputação. Conteúdo, método e presença editorial contínua transformados em plataforma." },
     ],
-    alts: ["Capa da revista ProliferArte, edição Retrato", "Ibson Junior sentado, de terno cinza", "Ibson Junior de terno preto e gravata verde, sentado em poltrona de couro", "Ibson Junior no palco do Board Academy"],
+    alts: ["Capa da revista ProliferArte, edição Retrato", "Ibson Junior sentado, de terno cinza", "Ibson Junior de terno preto e gravata verde, sentado em poltrona de couro", "Ibson Junior no palco do Board Academy", "Marca da Vellonor em dourado num painel preto fosco, com luz quente de galeria"],
   },
   terr: {
     h2: "Onde eu sei o caminho porque já andei nele.",
@@ -94,6 +96,12 @@ const pt: HomeV3 = {
       link: "Conhecer a ProliferArte",
       anel: "ARTE EM CIRCULAÇÃO · DESDE 2008 · COMUNIDADE · CULTURA · AUDIÊNCIA · ",
     },
+    vel: {
+      p: "Um ecossistema de reputação, conteúdo e inteligência editorial construído para executivos e empresas que decidem em público. Do portal de notícias à plataforma de produção autoral.",
+      pills: [{ b: "Portal & Plataforma", span: "Ecossistema de reputação" }, { b: "3 idiomas", span: "PT, EN e ES no ar" }],
+      link: "CONHECER A VELLONOR",
+      marcaAlt: "Página de notícias do portal Vellonor",
+    },
   },
   tese: { t: "Estratégia começa quando a pressão chega. Em um mundo que produz mais conteúdo do que capacidade de interpretação, o diferencial não está em aparecer mais. Está em decidir melhor.", fecho: "A velocidade pode abrir caminhos. Mas é o critério que define se eles levam a algum lugar." },
   portas: {
@@ -136,15 +144,16 @@ const en: HomeV3 = {
     marq: ["Culture", "Audience", "Leadership", "Decision", "Reputation"],
   },
   traj: {
-    h2: "Eighteen years. Four territories. One way of judging.",
-    anos: ["2008", "2017", "2021", "Today"],
+    h2: "Eighteen years. Five territories. One way of judging.",
+    anos: ["2008", "2017", "2021", "Today", "Now"],
     caps: [
       { h3: "Culture · ProliferArte", p: "A community built to get art circulating beyond traditional spaces. The first lab on audience, belonging and impact." },
       { h3: "Audience · WolfLife and Futmarketing", p: "Digital communities with national reach and a sports media operation built from scratch. Both were sold." },
       { h3: "Leadership · Futbol Sites", p: "Head of Digital Product, then Director of Content in Brazil, leading a large-scale operation through three changes of control." },
       { h3: "Decision · Boards and advisory", p: "Advisory board member and independent executive. What I learned building companies becomes judgment for those who have to decide." },
+      { h3: "Reputation · Vellonor", p: "Building a new reputation business. Content, method, and consistent editorial presence turned into a platform." },
     ],
-    alts: ["Cover of ProliferArte magazine, Portrait issue", "Ibson Junior seated, in a gray suit", "Ibson Junior in a black suit and green tie, seated in a leather armchair", "Ibson Junior on stage at Board Academy"],
+    alts: ["Cover of ProliferArte magazine, Portrait issue", "Ibson Junior seated, in a gray suit", "Ibson Junior in a black suit and green tie, seated in a leather armchair", "Ibson Junior on stage at Board Academy", "Vellonor logo in gold on a matte black panel, in warm gallery light"],
   },
   terr: {
     h2: "Where I know the way because I have walked it.",
@@ -189,6 +198,12 @@ const en: HomeV3 = {
       link: "Discover ProliferArte",
       anel: "ART IN CIRCULATION · SINCE 2008 · COMMUNITY · CULTURE · AUDIENCE · ",
     },
+    vel: {
+      p: "A reputation, content, and editorial intelligence ecosystem built for executives and companies leading in public. From the news portal to the authorial publishing platform.",
+      pills: [{ b: "Portal & Platform", span: "Reputation ecosystem" }, { b: "3 languages", span: "PT, EN and ES live" }],
+      link: "EXPLORE VELLONOR",
+      marcaAlt: "News page of the Vellonor portal",
+    },
   },
   tese: { t: "Strategy begins when the pressure arrives. In a world that produces more content than it can interpret, the edge is not in showing up more. It is in deciding better.", fecho: "Speed can open paths. But judgment is what decides whether they lead anywhere." },
   portas: {
@@ -231,15 +246,16 @@ const es: HomeV3 = {
     marq: ["Cultura", "Audiencia", "Liderazgo", "Decisión", "Reputación"],
   },
   traj: {
-    h2: "Dieciocho años. Cuatro territorios. Un criterio.",
-    anos: ["2008", "2017", "2021", "Hoy"],
+    h2: "Dieciocho años. Cinco territorios. Un criterio.",
+    anos: ["2008", "2017", "2021", "Hoy", "Ahora"],
     caps: [
       { h3: "Cultura · ProliferArte", p: "Una comunidad para que el arte circule más allá de los espacios tradicionales. El primer laboratorio sobre audiencia, pertenencia e impacto." },
       { h3: "Audiencia · WolfLife y Futmarketing", p: "Comunidades digitales con alcance nacional y una operación de medios deportivos construida desde cero. Las dos, vendidas." },
       { h3: "Liderazgo · Futbol Sites", p: "Head of Digital Product y luego Director de Contenido en Brasil, al frente de una operación de gran escala durante tres cambios de control." },
       { h3: "Decisión · Consejo y advisory", p: "Consejero consultivo y ejecutivo independiente. El repertorio de quien construyó se convierte en criterio para quien necesita decidir." },
+      { h3: "Reputación · Vellonor", p: "La construcción de un nuevo negocio de reputación. Contenido, método y presencia editorial continua convertidos en plataforma." },
     ],
-    alts: ["Portada de la revista ProliferArte, edición Retrato", "Ibson Junior sentado, con traje gris", "Ibson Junior con traje negro y corbata verde, sentado en un sillón de cuero", "Ibson Junior en el escenario de Board Academy"],
+    alts: ["Portada de la revista ProliferArte, edición Retrato", "Ibson Junior sentado, con traje gris", "Ibson Junior con traje negro y corbata verde, sentado en un sillón de cuero", "Ibson Junior en el escenario de Board Academy", "Marca de Vellonor en dorado sobre un panel negro mate, con luz cálida de galería"],
   },
   terr: {
     h2: "Donde conozco el camino porque ya lo recorrí.",
@@ -283,6 +299,12 @@ const es: HomeV3 = {
       ],
       link: "Conocer ProliferArte",
       anel: "ARTE EN CIRCULACIÓN · DESDE 2008 · COMUNIDAD · CULTURA · AUDIENCIA · ",
+    },
+    vel: {
+      p: "Un ecosistema de reputación, contenido e inteligencia editorial construido para ejecutivos y empresas que lideran en público. Del portal de noticias a la plataforma de producción autoral.",
+      pills: [{ b: "Portal y Plataforma", span: "Ecosistema de reputación" }, { b: "3 idiomas", span: "PT, EN y ES al aire" }],
+      link: "CONOCER VELLONOR",
+      marcaAlt: "Página de noticias del portal Vellonor",
     },
   },
   tese: { t: "La estrategia empieza cuando llega la presión. En un mundo que produce más contenido que capacidad de interpretarlo, la diferencia no está en aparecer más. Está en decidir mejor.", fecho: "La velocidad puede abrir caminos. Pero es el criterio el que define si llevan a algún lugar." },

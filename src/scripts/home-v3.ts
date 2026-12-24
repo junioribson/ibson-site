@@ -209,22 +209,23 @@ function marquee() {
   }});
 }
 
-/* ---------- trajetória: pin com 4 capítulos ---------- */
+/* ---------- trajetória: pin com um capítulo por etapa (hoje cinco, de 2008 a Agora) ---------- */
 function trajetoria() {
-  const caps = $$('.traj__cap'), cartas = $$('.carta'), barras = $$('.traj__barra i');
-  const rots = [-3, 2.5, -1.5, 3];
+  const caps = $$('.traj__cap'), cartas = $$('.carta'), barras = $$('.traj__barra i'), N = caps.length;
+  const rots = [-3, 2.5, -1.5, 3, -2];
   cartas.forEach((c, i) => gsap.set(c, { rotate: rots[i], x: i * 10, y: i * 8, scale: 1 - i * .03 }));
   if (reduz) { gsap.set(barras, { scaleX: 1 }); return; }
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '.traj', start: 'top top', end: '+=320%', pin: '.traj__pin', scrub: .7 } });
+  // 80% de rolagem por capítulo, o mesmo passo de quando eram quatro (320%)
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '.traj', start: 'top top', end: '+=' + (80 * N) + '%', pin: '.traj__pin', scrub: .7 } });
   tl.to(barras[0], { scaleX: 1, duration: 1, ease: 'none' }, 0);
-  for (let i = 1; i < 4; i++) {
+  for (let i = 1; i < N; i++) {
     const t = i * 1;
-    tl.to('#anoCol', { yPercent: -25 * i, duration: .6, ease: 'power3.inOut' }, t - .5)
+    tl.to('#anoCol', { yPercent: -100 / N * i, duration: .6, ease: 'power3.inOut' }, t - .5)
       .to(caps[i - 1], { autoAlpha: 0, y: -18, duration: .3 }, t - .5)
       .fromTo(caps[i], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .35 }, t - .2)
       .to(cartas[i - 1], { xPercent: 30, y: () => -innerHeight * 1.15, rotate: 14, duration: .7, ease: 'power3.in' }, t - .6)
       .to(cartas[i], { x: 0, y: 0, scale: 1, rotate: rots[i] * .4, duration: .6, ease: 'power3.out' }, t - .25);
-    for (let j = i + 1; j < 4; j++) tl.to(cartas[j], { x: (j - i) * 10, y: (j - i) * 8, scale: 1 - (j - i) * .03, duration: .5 }, t - .25);
+    for (let j = i + 1; j < N; j++) tl.to(cartas[j], { x: (j - i) * 10, y: (j - i) * 8, scale: 1 - (j - i) * .03, duration: .5 }, t - .25);
     tl.to(barras[i], { scaleX: 1, duration: 1, ease: 'none' }, t);
   }
 }
@@ -237,7 +238,7 @@ function territorios() {
   });
 }
 
-/* ---------- cases: quatro capítulos fixados, revelação em círculo (forma curva), cada marca com seu movimento ---------- */
+/* ---------- cases: um capítulo fixado por case, revelação em círculo (forma curva), cada marca com seu movimento ---------- */
 function cases() {
   const cs = $$('.cs'), dots = $$('.cs__dots i'), N = cs.length;
   // posiciona os pontos que orbitam a logo da WolfLife
@@ -251,7 +252,8 @@ function cases() {
   if (reduz) { cs.forEach(c => { c.classList.add('ativo'); }); return; }
   $$('.cs [data-conta]').forEach(el => el.textContent = (el.dataset.pre || '') + '0' + (el.dataset.suf || ''));
   const mob = () => innerWidth < 761;
-  const T = 1.6, tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#casesPin', start: 'top top', end: () => '+=' + (innerHeight * 4.2), pin: true, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true,
+  // 1,4 tela de rolagem por passagem de case (eram 4,2 telas para três passagens)
+  const T = 1.6, tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#casesPin', start: 'top top', end: () => '+=' + (innerHeight * 1.4 * (N - 1)), pin: true, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true,
     onUpdate: s => ativa(Math.max(0, Math.min(N - 1, Math.floor((s.progress * (T * (N - 1) + .6) + .5) / T)))) } });
   tl.set({}, {}, T * (N - 1) + .6);
   cs.forEach((c, k) => {
@@ -263,6 +265,12 @@ function cases() {
       .fromTo($$('.cs__txt > *', c), { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .08, ease: 'power3.out' }, s0 + .4)
       .to($('.cs__in', ant), { scale: .93, opacity: .35, duration: 1, ease: 'power2.in' }, s0);
   });
+  // clique num ponto lateral: rola até o case dele já revelado por inteiro
+  const st = tl.scrollTrigger, dur = T * (N - 1) + .6;
+  dots.forEach((d, k) => d.addEventListener('click', () => {
+    const y = st.start + (st.end - st.start) * Math.min(1, (T * k + (k ? .05 : 0)) / dur);
+    lenis ? lenis.scrollTo(Math.round(y), { duration: 1.2 }) : window.scrollTo({ top: Math.round(y), behavior: 'smooth' });
+  }));
   ativa(0);
 }
 

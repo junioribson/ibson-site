@@ -24,6 +24,14 @@ const artigos = (await getCollection(articlesCollection(locale)))
   .slice(0, 6);
 const total = String(artigos.length).padStart(2, "0");
 const langs = LANGS.map((l) => ({ ...l, href: l.code === "pt" ? "/" : `/${l.code}/` }));
+// cartas da Trajetória, na ordem dos capítulos de h.traj.caps
+const CARTAS = [
+  { src: "revista-retrato.webp" },
+  { src: "ibson-cinza-real.webp", pos: "50% 20%" },
+  { src: "ibson-poltrona-real.webp", pos: "50% 30%" },
+  { src: "board-academy.webp" },
+  { src: "vellonor-agora.webp", pos: "50% 46%" },
+];
 const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => ({ "data-conta": n.conta, "data-pre": n.pre, "data-suf": n.suf });
 ---
 
@@ -127,13 +135,10 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
       <div class="traj__caps">
         {h.traj.caps.map((c, i) => (<div class="traj__cap"><h3 data-ano={h.traj.anos[i]}>{c.h3}</h3><p>{c.p}</p></div>))}
       </div>
-      <div class="traj__barra" aria-hidden="true"><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div></div>
+      <div class="traj__barra" aria-hidden="true" style={`--n:${h.traj.caps.length}`}>{h.traj.caps.map(() => (<div><i></i></div>))}</div>
     </div>
     <div class="traj__cartas" id="cartas">
-      <figure class="carta" style="z-index:4"><div class="carta__img"><img src={`${IMG}revista-retrato.webp`} alt={h.traj.alts[0]} loading="lazy" /></div></figure>
-      <figure class="carta" style="z-index:3"><div class="carta__img"><img src={`${IMG}ibson-cinza-real.webp`} alt={h.traj.alts[1]} loading="lazy" style="object-position:50% 20%" /></div></figure>
-      <figure class="carta" style="z-index:2"><div class="carta__img"><img src={`${IMG}ibson-poltrona-real.webp`} alt={h.traj.alts[2]} loading="lazy" style="object-position:50% 30%" /></div></figure>
-      <figure class="carta" style="z-index:1"><div class="carta__img"><img src={`${IMG}board-academy.webp`} alt={h.traj.alts[3]} loading="lazy" /></div></figure>
+      {CARTAS.map((c, i) => (<figure class="carta" style={`z-index:${CARTAS.length - i}`}><div class="carta__img"><img src={`${IMG}${c.src}`} alt={h.traj.alts[i]} loading="lazy" style={c.pos ? `object-position:${c.pos}` : undefined} /></div></figure>))}
     </div>
   </div>
 </section>
@@ -224,7 +229,27 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
       </div>
     </article>
 
-    <div class="cs__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <article class="cs cs--vel" data-i="4">
+      <div class="cs__bg" aria-hidden="true"><i class="bl bl1"></i><i class="bl bl2"></i><i class="bl bl3"></i></div>
+      <div class="cs__in">
+        <div class="cs__txt">
+          <h3 class="cs__nome" data-nome>Vellonor</h3>
+          <p class="cs__p">{h.cases.vel.p}</p>
+          <ul class="cs__pills">{h.cases.vel.pills.map((p) => (<li><b>{p.b}</b><span>{p.span}</span></li>))}</ul>
+          <a class="cs__lnk" href="https://vellonor.com.br" target="_blank" rel="noopener noreferrer">{h.cases.vel.link} <span>→</span></a>
+        </div>
+        <div class="cs__vis cs__vis--vel">
+          <span class="vel__halo" aria-hidden="true"></span>
+          <figure class="vel__tela">
+            <div class="vel__barra" aria-hidden="true"><i></i><i></i><i></i><span>vellonor.com.br/noticias</span></div>
+            <img src={`${IMG}vellonor-portal-case.webp`} alt={h.cases.vel.marcaAlt} width="1600" height="1000" loading="lazy" />
+          </figure>
+          <img class="vel__selo" src={`${IMG}vellonor-selo.webp`} alt="" width="354" height="354" loading="lazy" aria-hidden="true" />
+        </div>
+      </div>
+    </article>
+
+    <div class="cs__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
