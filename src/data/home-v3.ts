@@ -97,8 +97,8 @@ const pt: HomeV3 = {
       anel: "ARTE EM CIRCULAÇÃO · DESDE 2008 · COMUNIDADE · CULTURA · AUDIÊNCIA · ",
     },
     vel: {
-      p: "Um ecossistema de reputação, conteúdo e inteligência editorial construído para executivos e empresas que decidem em público. Do portal de notícias à plataforma de produção autoral.",
-      pills: [{ b: "Portal & Plataforma", span: "Ecossistema de reputação" }, { b: "3 idiomas", span: "PT, EN e ES no ar" }],
+      p: "Ecossistema de reputação, conteúdo e inteligência editorial para executivos e conselheiros que decidem em público. Une um portal de notícias trilíngue em operação contínua a uma plataforma própria de diagnóstico, estratégia e produção autoral.",
+      pills: [{ b: "Portal + Plataforma", span: "Diagnóstico, bússola e estúdio" }, { b: "3 idiomas no ar", span: "PT, EN e ES com verificação editorial" }],
       link: "CONHECER A VELLONOR",
       marcaAlt: "Página de notícias do portal Vellonor",
     },
@@ -199,8 +199,8 @@ const en: HomeV3 = {
       anel: "ART IN CIRCULATION · SINCE 2008 · COMMUNITY · CULTURE · AUDIENCE · ",
     },
     vel: {
-      p: "A reputation, content, and editorial intelligence ecosystem built for executives and companies leading in public. From the news portal to the authorial publishing platform.",
-      pills: [{ b: "Portal & Platform", span: "Reputation ecosystem" }, { b: "3 languages", span: "PT, EN and ES live" }],
+      p: "A reputation, content, and editorial intelligence ecosystem for executives and board members who lead in public. It pairs a live trilingual news portal with a proprietary platform for diagnosis, strategy, and authorial publishing.",
+      pills: [{ b: "Portal + Platform", span: "Diagnosis, compass and studio" }, { b: "3 live languages", span: "PT, EN and ES with editorial verification" }],
       link: "EXPLORE VELLONOR",
       marcaAlt: "News page of the Vellonor portal",
     },
@@ -301,8 +301,8 @@ const es: HomeV3 = {
       anel: "ARTE EN CIRCULACIÓN · DESDE 2008 · COMUNIDAD · CULTURA · AUDIENCIA · ",
     },
     vel: {
-      p: "Un ecosistema de reputación, contenido e inteligencia editorial construido para ejecutivos y empresas que lideran en público. Del portal de noticias a la plataforma de producción autoral.",
-      pills: [{ b: "Portal y Plataforma", span: "Ecosistema de reputación" }, { b: "3 idiomas", span: "PT, EN y ES al aire" }],
+      p: "Ecosistema de reputación, contenido e inteligencia editorial para ejecutivos y consejeros que deciden en público. Une un portal de noticias trilingüe en operación continua con una plataforma propia de diagnóstico, estrategia y producción autoral.",
+      pills: [{ b: "Portal + Plataforma", span: "Diagnóstico, brújula y estudio" }, { b: "3 idiomas al aire", span: "PT, EN y ES con verificación editorial" }],
       link: "CONOCER VELLONOR",
       marcaAlt: "Página de noticias del portal Vellonor",
     },
