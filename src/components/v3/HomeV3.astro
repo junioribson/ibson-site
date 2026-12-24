@@ -246,6 +246,7 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
           <a class="cs__lnk vel__cta" href="https://vellonor.com.br" target="_blank" rel="noopener noreferrer">{h.cases.vel.link} <span>→</span></a>
         </div>
         <div class="cs__vis cs__vis--vel">
+          <div class="vel__cena">
           <span class="vel__halo" aria-hidden="true"></span>
           <div class="vel__orbita" aria-hidden="true">
             <svg class="vel__anel" viewBox="0 0 600 600"><defs><path id="velp" d="M300 300m-262 0a262 262 0 1 1 524 0a262 262 0 1 1 -524 0"/></defs><text><textPath href="#velp" startOffset="0" textLength="1640" lengthAdjust="spacing">{h.cases.vel.anel}</textPath></text></svg>
@@ -262,6 +263,7 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
           </div>
           <ul class="vel__chips" aria-hidden="true">{h.cases.vel.frentes.map((fr, k) => (<li style={`--k:${k}`}><i></i>{fr}</li>))}</ul>
           <div class="vel__selo-w" aria-hidden="true"><span class="vel__selo-anel"></span><img class="vel__selo" src={`${IMG}vellonor-selo.webp`} alt="" width="354" height="354" loading="lazy" /></div>
+          </div>
         </div>
       </div>
     </article>
