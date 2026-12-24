@@ -99,7 +99,7 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
       <div class="hero__tri" id="heroTri"><svg viewBox="0 0 754 662" aria-hidden="true"><use href="#ij"/></svg></div>
       <div class="hero__foto" id="heroFoto">
         <canvas id="heroPontos" aria-hidden="true"></canvas>
-        <img id="heroImg" src={`${IMG}ibson-preto-pb-contorno-lilas.webp`} alt={h.hero.alt} width="915" height="1600" fetchpriority="high" />
+        <img id="heroImg" src={`${IMG}ibson-preto-pb-contorno-lilas.webp`} alt={h.hero.alt} width="1194" height="1251" fetchpriority="high" />
       </div>
       <div class="hero__etq" id="heroEtq"><b>Ibson Junior</b><span>@Ibson-Junior</span></div>
     </div>
@@ -146,7 +146,7 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
     </div>
     <ol class="terr__lista">
       {h.terr.items.map((it, i) => (
-        <li class="terr__item"><span class="terr__w">{it.w}</span><div class="terr__img"><img src={`${IMG}${["revista-retrato", "ibson-junior-post-visto-por-milhoes", "board-grupo", "board-conselheiros"][i]}.webp`} alt="" loading="lazy" /></div><p class="terr__d">{it.d}</p></li>
+        <li class="terr__item"><span class="terr__w">{it.w}</span><div class="terr__img"><img src={`${IMG}${["revista-retrato", "ibson-junior-post-visto-por-milhoes", "futbolsites-1bi", "board-conselheiros", "vellonor-reputacao"][i]}.webp`} alt="" loading="lazy" /></div><p class="terr__d">{it.d}</p></li>
       ))}
     </ol>
   </div>
@@ -309,7 +309,28 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
   <div class="wrap">
     <div class="contato__topo">
       <h2 class="disp" data-linhas>{h.contato.h2}</h2>
-      <div class="contato__sticker" aria-hidden="true"><img src={`${IMG}sticker-poltrona.webp`} alt="" loading="lazy" width="857" height="1132" /><svg class="dd d1"><use href="#faisca"/></svg><svg class="dd d2"><use href="#onda"/></svg><svg class="dd d3"><use href="#faisca"/></svg></div>
+      <div class="contato__sticker" aria-hidden="true">
+        {/* Apoio do sticker sentado: banco em camadas roxas no mesmo viewBox da foto (857x1132), assento na linha do quadril (y 700) e degrau sob o sapato (y 1074 a 1112). */}
+        <svg class="contato__apoio" viewBox="0 0 857 1132" preserveAspectRatio="xMidYMax meet">
+          <defs>
+            <linearGradient id="apoioFrente" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+            <linearGradient id="apoioTopo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ddd6fe"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+            <filter id="apoioBlur" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+            <filter id="apoioBlurP" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+          </defs>
+          <ellipse class="contato__apoio-chao" cx="455" cy="1146" rx="420" ry="26" filter="url(#apoioBlur)"/>
+          <path class="contato__apoio-degrau" d="M60 1112 H810 V1124 Q810 1138 796 1138 H74 Q60 1138 60 1124 Z"/>
+          <path fill="#4c1d95" d="M810 1112 L850 1074 V1088 Q850 1098 842 1106 L810 1138 Z"/>
+          <path d="M60 1112 L100 1074 H850 L810 1112 Z" style="fill:url(#apoioTopo)"/>
+          <ellipse class="contato__apoio-sombra" cx="452" cy="1094" rx="330" ry="11" filter="url(#apoioBlurP)"/>
+          <path d="M182 700 H728 V1078 Q728 1092 714 1092 H196 Q182 1092 182 1078 Z" style="fill:url(#apoioFrente)"/>
+          <path fill="#4c1d95" d="M728 700 L778 652 V1044 L728 1092 Z"/>
+          <path d="M182 700 L232 652 H778 L728 700 Z" style="fill:url(#apoioTopo)"/>
+          <path fill="none" stroke="#ede9fe" stroke-opacity=".55" stroke-width="3" d="M184 701 H727 L777 653"/>
+          <ellipse class="contato__apoio-sombra" cx="450" cy="704" rx="285" ry="20" filter="url(#apoioBlurP)"/>
+          <ellipse class="contato__apoio-sombra" cx="466" cy="1100" rx="96" ry="10" filter="url(#apoioBlurP)"/>
+        </svg>
+        <img src={`${IMG}sticker-poltrona.webp`} alt="" loading="lazy" width="857" height="1132" /><svg class="dd d1"><use href="#faisca"/></svg><svg class="dd d2"><use href="#onda"/></svg><svg class="dd d3"><use href="#faisca"/></svg></div>
     </div>
     <div class="contato__lin">
       <div>

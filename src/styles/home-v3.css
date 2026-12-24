@@ -125,9 +125,10 @@ html.sem-pre .pre{display:none}
 .hero__grade{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(199,178,234,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(199,178,234,.06) 1px,transparent 1px);background-size:calc((100% - 2*var(--m))/12) 100%, calc((100% - 2*var(--m))/12) 100%;background-position:var(--m) 0;mask-image:linear-gradient(90deg,transparent 0 46%,#000 60%)}
 .hero__tri{position:absolute;z-index:1;right:calc(var(--m) - 1vw);bottom:-1px;width:min(44vw,640px);color:var(--roxo);will-change:transform}
 .hero__tri svg{width:100%;height:auto;display:block}
-.hero__foto{position:absolute;z-index:2;right:calc(var(--m) + min(6vw,90px));bottom:0;height:min(90vh,860px,62vw);width:auto;aspect-ratio:915/1600}
+/* Foto com o ombro inteiro (recorte de 24/12/2026): quase quadrada, a base fecha o contorno sem corte lateral. */
+.hero__foto{position:absolute;z-index:2;right:calc(var(--m) - 1vw);bottom:0;height:min(78vh,740px,45vw);width:auto;aspect-ratio:1194/1251}
 .hero__foto img,.hero__foto canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
-.hero__etq{position:absolute;z-index:3;right:calc(var(--m) + 2vw);bottom:12vh;transform:rotate(-4deg);background:var(--roxo-300);color:var(--preto);padding:12px 16px 10px;box-shadow:6px 6px 0 var(--preto),6px 6px 0 1px var(--roxo-300)}
+.hero__etq{position:absolute;z-index:3;right:calc(var(--m) + 2vw);bottom:min(12vh,8vw);transform:rotate(-4deg);background:var(--roxo-300);color:var(--preto);padding:12px 16px 10px;box-shadow:6px 6px 0 var(--preto),6px 6px 0 1px var(--roxo-300)}
 .hero__etq b{display:block;font-family:var(--f-display);font-weight:800;font-stretch:112%;font-size:22px;letter-spacing:-.02em;line-height:1.05}
 .hero__etq span{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
 .hero__txt{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--nav-h) + 20px);max-width:1440px;margin:0 auto;padding-left:var(--m);padding-right:var(--m)}
@@ -264,7 +265,7 @@ html.sem-pre .pre{display:none}
   .hero__sub{margin-top:20px}
   .hero__ctas{margin-top:26px}
   .hero__ctas .btn{width:100%;justify-content:space-between}
-  .hero__vis{position:relative;height:118vw;max-height:620px;margin-top:36px}
+  .hero__vis{position:relative;height:100vw;max-height:600px;margin-top:36px}
   .hero__tri{right:auto;left:50%;width:108vw;margin-left:-54vw}
   .hero__foto{right:auto;left:50%;height:100%;transform:translateX(-50%)}
   .hero__etq{right:16px;bottom:24px}
@@ -316,6 +317,8 @@ html.sem-pre .pre{display:none}
   .marq__trilho span{font-size:28px}
 }
 @media (min-width:761px){.hero__vis{position:absolute;inset:0;pointer-events:none}}
+/* Tela deitada estreita: a foto desce para o ombro não encostar nos botões (a base some sob a borda do hero). */
+@media (min-width:761px) and (max-width:1250px) and (orientation:landscape){.hero__foto{bottom:-7vh}}
 
 /* ===== MOVIMENTO REDUZIDO ===== */
 @media (prefers-reduced-motion:reduce){
@@ -520,8 +523,13 @@ html.sem-pre .pre{display:none}
 /* ---- CONTATO ---- */
 .contato__topo{position:relative}
 .contato__sticker{position:absolute;right:0;top:-10%;width:clamp(190px,23vw,330px)}
-.contato__sticker img{width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55));animation:flutua2 8s ease-in-out infinite}
-.contato__sticker .dd{color:var(--roxo-300)}
+.contato__sticker img{position:relative;z-index:1;display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+/* Banco roxo sob o sticker sentado (24/12/2026): ele se apoia na peça, sem flutuar. */
+.contato__apoio{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:0}
+.contato__apoio-degrau{fill:#5b21b6}
+.contato__apoio-chao{fill:#000;opacity:.6}
+.contato__apoio-sombra{fill:#1e0a3c;opacity:.55}
+.contato__sticker .dd{color:var(--roxo-300);z-index:2}
 .contato__sticker .d1{left:-12%;top:16%}
 .contato__sticker .d2{left:-26%;bottom:30%;width:90px}
 .contato__sticker .d3{right:-6%;top:-6%;width:44px;height:44px}
@@ -719,7 +727,8 @@ html.sem-pre .pre{display:none}
 :root[data-theme="light"] .contato .btn--linha{color:var(--preto)}
 :root[data-theme="light"] .contato__mail{border-color:var(--roxo)}
 :root[data-theme="light"] .contato__sticker .dd{color:var(--roxo)}
-:root[data-theme="light"] .contato__sticker img{filter:drop-shadow(0 24px 30px rgba(26,5,48,.28))}
+:root[data-theme="light"] .contato__sticker img{filter:drop-shadow(0 14px 18px rgba(26,5,48,.25))}
+:root[data-theme="light"] .contato__apoio-chao{fill:#3c096c;opacity:.28}
 :root[data-theme="light"] .form{background:var(--branco);box-shadow:inset 0 0 0 1px rgba(60,9,108,.16),0 24px 50px -34px rgba(26,5,48,.4)}
 :root[data-theme="light"] .form label{color:var(--tinta-2)}
 :root[data-theme="light"] .form input,:root[data-theme="light"] .form select,:root[data-theme="light"] .form textarea{color:var(--preto);background:var(--papel);border-color:rgba(60,9,108,.28)}

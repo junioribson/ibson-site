@@ -38,7 +38,7 @@ const pt: HomeV3 = {
       { v: { conta: "2", txt: "2" }, l: "operações digitais construídas e vendidas, que alcançaram mais de 120 milhões de pessoas" },
       { v: { conta: "18", suf: " anos", txt: "18 anos" }, l: "de cultura, comunidade, conteúdo e audiência" },
     ],
-    marq: ["Cultura", "Audiência", "Liderança", "Decisão"],
+    marq: ["Cultura", "Audiência", "Liderança", "Decisão", "Reputação"],
   },
   traj: {
     h2: "Dezoito anos. Quatro territórios. Um critério.",
@@ -59,6 +59,7 @@ const pt: HomeV3 = {
       { w: "Audiência", d: "Distribuição, formato e leitura de comportamento em escala de bilhões." },
       { w: "Liderança", d: "Times grandes, processos que escalam e gente que cresce junto." },
       { w: "Decisão", d: "Governança, conselho e critério quando a pressão chega." },
+      { w: "Reputação", d: "Ecossistema de reputação construído por meio de conteúdo, método e presença editorial contínua." },
     ],
   },
   cases: {
@@ -132,7 +133,7 @@ const en: HomeV3 = {
       { v: { conta: "2", txt: "2" }, l: "digital operations built and sold, which reached more than 120 million people" },
       { v: { conta: "18", suf: " years", txt: "18 years" }, l: "of culture, community, content and audience" },
     ],
-    marq: ["Culture", "Audience", "Leadership", "Decision"],
+    marq: ["Culture", "Audience", "Leadership", "Decision", "Reputation"],
   },
   traj: {
     h2: "Eighteen years. Four territories. One way of judging.",
@@ -153,6 +154,7 @@ const en: HomeV3 = {
       { w: "Audience", d: "Distribution, format and reading of behavior at a scale of billions." },
       { w: "Leadership", d: "Large teams, processes that scale and people who grow together." },
       { w: "Decision", d: "Governance, boards and judgment when the pressure arrives." },
+      { w: "Reputation", d: "A reputation ecosystem built through content, method, and consistent editorial presence." },
     ],
   },
   cases: {
@@ -226,7 +228,7 @@ const es: HomeV3 = {
       { v: { conta: "2", txt: "2" }, l: "operaciones digitales construidas y vendidas, que alcanzaron a más de 120 millones de personas" },
       { v: { conta: "18", suf: " años", txt: "18 años" }, l: "de cultura, comunidad, contenido y audiencia" },
     ],
-    marq: ["Cultura", "Audiencia", "Liderazgo", "Decisión"],
+    marq: ["Cultura", "Audiencia", "Liderazgo", "Decisión", "Reputación"],
   },
   traj: {
     h2: "Dieciocho años. Cuatro territorios. Un criterio.",
@@ -247,6 +249,7 @@ const es: HomeV3 = {
       { w: "Audiencia", d: "Distribución, formato y lectura de comportamiento a escala de miles de millones." },
       { w: "Liderazgo", d: "Equipos grandes, procesos que escalan y personas que crecen juntas." },
       { w: "Decisión", d: "Gobernanza, consejo y criterio cuando llega la presión." },
+      { w: "Reputación", d: "Ecosistema de reputación construido mediante contenido, método y presencia editorial continua." },
     ],
   },
   cases: {
