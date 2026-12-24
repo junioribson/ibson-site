@@ -17,7 +17,7 @@ export type HomeV3 = {
     tik: { nome: string; p: string; pills: Pill[]; mega: Num; leg: string };
     fut: { p: string; pills: Pill[]; link: string };
     pro: { p: string; pills: Pill[]; link: string; anel: string };
-    vel: { p: string; pills: Pill[]; link: string; marcaAlt: string };
+    vel: { etq: string; p: string; pills: Pill[]; link: string; marcaAlt: string; anel: string; frentes: string[] };
   };
   tese: { t: string; fecho: string };
   portas: { h2: string; mentoria: { h3: string; l: string; li: string[]; btn: string; alt: string; etq: string }; palestras: { h3: string; l: string; li: string[]; btn: string; alt: string; etq: string } };
@@ -97,10 +97,13 @@ const pt: HomeV3 = {
       anel: "ARTE EM CIRCULAÇÃO · DESDE 2008 · COMUNIDADE · CULTURA · AUDIÊNCIA · ",
     },
     vel: {
-      p: "Ecossistema de reputação, conteúdo e inteligência editorial para executivos e conselheiros que decidem em público. Une um portal de notícias trilíngue em operação contínua a uma plataforma própria de diagnóstico, estratégia e produção autoral.",
-      pills: [{ b: "Portal + Plataforma", span: "Diagnóstico, bússola e estúdio" }, { b: "3 idiomas no ar", span: "PT, EN e ES com verificação editorial" }],
+      etq: "EM OPERAÇÃO · AGORA",
+      p: "Ecossistema de reputação que une conteúdo, experiência, dados e inteligência artificial para elevar trajetórias e multiplicar oportunidades. Conecta método, plataforma proprietária, mídia própria, leitura diária de mercado, revista por convite e network qualificado em torno de um só ativo: a reputação que abre as salas certas.",
+      pills: [{ b: "5 frentes integradas", span: "Authority, Notícias, Radar, Review e Network" }, { b: "IA com direção humana", span: "método, dados, mídia trilíngue e relacionamento" }],
       link: "CONHECER A VELLONOR",
       marcaAlt: "Página de notícias do portal Vellonor",
+      anel: "AUTHORITY · NOTÍCIAS · RADAR · REVIEW · NETWORK · REPUTAÇÃO · ",
+      frentes: ["Authority", "Notícias", "Radar", "Review", "Network"],
     },
   },
   tese: { t: "Estratégia começa quando a pressão chega. Em um mundo que produz mais conteúdo do que capacidade de interpretação, o diferencial não está em aparecer mais. Está em decidir melhor.", fecho: "A velocidade pode abrir caminhos. Mas é o critério que define se eles levam a algum lugar." },
@@ -199,10 +202,13 @@ const en: HomeV3 = {
       anel: "ART IN CIRCULATION · SINCE 2008 · COMMUNITY · CULTURE · AUDIENCE · ",
     },
     vel: {
-      p: "A reputation, content, and editorial intelligence ecosystem for executives and board members who lead in public. It pairs a live trilingual news portal with a proprietary platform for diagnosis, strategy, and authorial publishing.",
-      pills: [{ b: "Portal + Platform", span: "Diagnosis, compass and studio" }, { b: "3 live languages", span: "PT, EN and ES with editorial verification" }],
+      etq: "LIVE NOW · CURRENT",
+      p: "A reputation ecosystem uniting content, experience, data, and artificial intelligence to elevate trajectories and multiply opportunities. It connects method, proprietary platform, owned media, daily market intelligence, an invitation-only magazine, and a curated network around a single asset: the reputation that opens the right rooms.",
+      pills: [{ b: "5 integrated fronts", span: "Authority, News, Radar, Review, and Network" }, { b: "Human-led AI", span: "method, data, trilingual media, and relationships" }],
       link: "EXPLORE VELLONOR",
       marcaAlt: "News page of the Vellonor portal",
+      anel: "AUTHORITY · NEWS · RADAR · REVIEW · NETWORK · REPUTATION · ",
+      frentes: ["Authority", "News", "Radar", "Review", "Network"],
     },
   },
   tese: { t: "Strategy begins when the pressure arrives. In a world that produces more content than it can interpret, the edge is not in showing up more. It is in deciding better.", fecho: "Speed can open paths. But judgment is what decides whether they lead anywhere." },
@@ -301,10 +307,13 @@ const es: HomeV3 = {
       anel: "ARTE EN CIRCULACIÓN · DESDE 2008 · COMUNIDAD · CULTURA · AUDIENCIA · ",
     },
     vel: {
-      p: "Ecosistema de reputación, contenido e inteligencia editorial para ejecutivos y consejeros que deciden en público. Une un portal de noticias trilingüe en operación continua con una plataforma propia de diagnóstico, estrategia y producción autoral.",
-      pills: [{ b: "Portal + Plataforma", span: "Diagnóstico, brújula y estudio" }, { b: "3 idiomas al aire", span: "PT, EN y ES con verificación editorial" }],
+      etq: "EN OPERACIÓN · AHORA",
+      p: "Ecosistema de reputación que une contenido, experiencia, datos e inteligencia artificial para elevar trayectorias y multiplicar oportunidades. Conecta método, plataforma propia, medio propio, lectura diaria de mercado, revista por invitación y network calificado en torno a un solo activo: la reputación que abre las salas correctas.",
+      pills: [{ b: "5 frentes integrados", span: "Authority, Noticias, Radar, Review y Network" }, { b: "IA con dirección humana", span: "método, datos, medio trilingüe y relacionamiento" }],
       link: "CONOCER VELLONOR",
       marcaAlt: "Página de noticias del portal Vellonor",
+      anel: "AUTHORITY · NOTICIAS · RADAR · REVIEW · NETWORK · REPUTACIÓN · ",
+      frentes: ["Authority", "Noticias", "Radar", "Review", "Network"],
     },
   },
   tese: { t: "La estrategia empieza cuando llega la presión. En un mundo que produce más contenido que capacidad de interpretarlo, la diferencia no está en aparecer más. Está en decidir mejor.", fecho: "La velocidad puede abrir caminos. Pero es el criterio el que define si llevan a algún lugar." },

@@ -16,6 +16,8 @@ const ui = t(locale);
 const { contact } = getContent(locale);
 const L = (p: string) => localizePath(p, locale);
 const IMG = "/assets/home-v3/";
+// Fagulhas douradas do case Vellonor: [posição x %, duração s, atraso s, tamanho px, deriva px]. Fixas para o HTML ser estável.
+const VEL_FAG: [number, number, number, number, number][] = [[6,14,0,3,18],[14,18,-6,2,-12],[23,12,-3,4,10],[31,20,-11,2,-20],[39,15,-8,3,14],[47,17,-2,2,-8],[55,13,-9,3,22],[62,19,-4,4,-16],[70,16,-12,2,12],[77,14,-7,3,-10],[84,21,-1,2,18],[91,15,-10,3,-14],[96,18,-5,2,8],[52,22,-15,4,-18]];
 const LINKEDIN = "https://www.linkedin.com/in/ibson-junior/";
 const EMAIL = "contato@ibsonjunior.com.br";
 
@@ -230,21 +232,36 @@ const fmtN = (n: { conta: string; pre?: string; suf?: string; txt: string }) => 
     </article>
 
     <article class="cs cs--vel" data-i="4">
-      <div class="cs__bg" aria-hidden="true"><i class="bl bl1"></i><i class="bl bl2"></i><i class="bl bl3"></i></div>
+      <div class="cs__bg" aria-hidden="true">
+        <i class="bl bl1"></i><i class="bl bl2"></i><i class="bl bl3"></i>
+        <span class="vel__grade"></span>
+        <span class="vel__fag">{VEL_FAG.map((f) => (<i style={`--x:${f[0]}%;--t:${f[1]}s;--d:${f[2]}s;--s:${f[3]}px;--dx:${f[4]}px`}></i>))}</span>
+      </div>
       <div class="cs__in">
         <div class="cs__txt">
-          <h3 class="cs__nome" data-nome>Vellonor</h3>
+          <p class="vel__etq"><span class="vel__ponto" aria-hidden="true"></span><span>{h.cases.vel.etq}</span></p>
+          <h3 class="cs__nome" data-nome><span class="vel__nome">Vellonor</span></h3>
           <p class="cs__p">{h.cases.vel.p}</p>
           <ul class="cs__pills">{h.cases.vel.pills.map((p) => (<li><b>{p.b}</b><span>{p.span}</span></li>))}</ul>
-          <a class="cs__lnk" href="https://vellonor.com.br" target="_blank" rel="noopener noreferrer">{h.cases.vel.link} <span>→</span></a>
+          <a class="cs__lnk vel__cta" href="https://vellonor.com.br" target="_blank" rel="noopener noreferrer">{h.cases.vel.link} <span>→</span></a>
         </div>
         <div class="cs__vis cs__vis--vel">
           <span class="vel__halo" aria-hidden="true"></span>
-          <figure class="vel__tela">
-            <div class="vel__barra" aria-hidden="true"><i></i><i></i><i></i><span>vellonor.com.br/noticias</span></div>
-            <img src={`${IMG}vellonor-portal-case.webp`} alt={h.cases.vel.marcaAlt} width="1600" height="1000" loading="lazy" />
-          </figure>
-          <img class="vel__selo" src={`${IMG}vellonor-selo.webp`} alt="" width="354" height="354" loading="lazy" aria-hidden="true" />
+          <div class="vel__orbita" aria-hidden="true">
+            <svg class="vel__anel" viewBox="0 0 600 600"><defs><path id="velp" d="M300 300m-262 0a262 262 0 1 1 524 0a262 262 0 1 1 -524 0"/></defs><text><textPath href="#velp" startOffset="0" textLength="1640" lengthAdjust="spacing">{h.cases.vel.anel}</textPath></text></svg>
+            <svg class="vel__aro" viewBox="0 0 600 600"><circle cx="300" cy="300" r="292" /><circle class="vel__aro-p" cx="300" cy="8" r="4" /></svg>
+          </div>
+          <div class="vel__palco" data-vel-palco>
+            <div class="vel__flut">
+              <figure class="vel__tela">
+                <div class="vel__barra" aria-hidden="true"><i></i><i></i><i></i><span>vellonor.com.br/noticias</span><b class="vel__live"><em></em><em></em><em></em></b></div>
+                <img src={`${IMG}vellonor-portal-case.webp`} alt={h.cases.vel.marcaAlt} width="1600" height="1000" loading="lazy" />
+                <span class="vel__sheen" aria-hidden="true"></span>
+              </figure>
+            </div>
+          </div>
+          <ul class="vel__chips" aria-hidden="true">{h.cases.vel.frentes.map((fr, k) => (<li style={`--k:${k}`}><i></i>{fr}</li>))}</ul>
+          <div class="vel__selo-w" aria-hidden="true"><span class="vel__selo-anel"></span><img class="vel__selo" src={`${IMG}vellonor-selo.webp`} alt="" width="354" height="354" loading="lazy" /></div>
         </div>
       </div>
     </article>

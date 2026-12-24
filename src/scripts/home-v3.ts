@@ -271,6 +271,16 @@ function cases() {
     const y = st.start + (st.end - st.start) * Math.min(1, (T * k + (k ? .05 : 0)) / dur);
     lenis ? lenis.scrollTo(Math.round(y), { duration: 1.2 }) : window.scrollTo({ top: Math.round(y), behavior: 'smooth' });
   }));
+  // Vellonor: o palco 3D acompanha o mouse de leve (só no computador)
+  const vel = $('.cs--vel'), palco = $('[data-vel-palco]');
+  if (vel && palco && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let raf = 0, mx = 0, my = 0;
+    const aplica = () => { raf = 0; palco.style.setProperty('--mx', mx.toFixed(3)); palco.style.setProperty('--my', my.toFixed(3)); };
+    vel.addEventListener('pointermove', e => { if (!desk()) return; const r = vel.getBoundingClientRect();
+      mx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2)); my = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - .5) * 2));
+      if (!raf) raf = requestAnimationFrame(aplica); });
+    vel.addEventListener('pointerleave', () => { mx = my = 0; if (!raf) raf = requestAnimationFrame(aplica); });
+  }
   ativa(0);
 }
 
